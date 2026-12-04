@@ -21,6 +21,8 @@ from xml.etree import ElementTree as ET
 
 import httpx
 
+from . import tree as _tree_data
+
 
 POBBIN_HOST_RE = re.compile(r"^(?:www\.)?(pobb\.in|pob\.cool|poe2db\.tw|poe\.ninja)$", re.I)
 
@@ -203,9 +205,13 @@ class Skill:
 class TreeSpec:
     class_name: str = ""
     ascendancy: str = ""
+    # Game tree the build was made on ("0_4", "1_0", ...). Node ids are only
+    # meaningful within a version, so this decides which tree data renders it.
+    version: str = ""
     nodes: list[int] = field(default_factory=list)
     mastery_effects: list[int] = field(default_factory=list)
     jewel_sockets: dict[int, str] = field(default_factory=dict)
+    jewels: list[dict] = field(default_factory=list)
     url: str = ""
 
 
@@ -547,6 +553,7 @@ def parse(root: ET.Element, *, item_set_id: str | None = None,
         if spec is not None:
             b.tree.class_name = spec.get("className", "") or b.class_name
             b.tree.ascendancy = spec.get("ascendClassName", "") or b.ascendancy
+            b.tree.version = _tree_data.normalize_version(spec.get("treeVersion", ""))
             nodes_str = spec.get("nodes", "")
             if nodes_str:
                 b.tree.nodes = [int(x) for x in nodes_str.split(",") if x.strip().isdigit()]
@@ -561,6 +568,10 @@ def parse(root: ET.Element, *, item_set_id: str | None = None,
                     except ValueError:
                         continue
                     b.tree.jewel_sockets[nid] = s.get("itemId", "")
+            # Socketed jewels, with the radius each projects. Needed to explain
+            # passives allocated with no connected path: a "From Nothing" style
+            # jewel allocates everything in radius of a named node.
+            b.tree.jewels = _tree_data.parse_socketed_jewels(spec, root.find("Items"))
 
     notes_el = root.find("Notes")
     if notes_el is not None and notes_el.text:

@@ -36,8 +36,21 @@ def _require_user(request: Request) -> str | None:
 # --- Tree -----------------------------------------------------------------
 
 @router.get("/api/tree")
-async def get_tree():
-    return tree.load_layout()
+async def get_tree(v: str = ""):
+    """Layout for tree version `v` (the build's treeVersion).
+
+    Unknown or missing versions fall back per tree.resolve_version(); the
+    response's own "version" says what was actually used, so the client can
+    warn when it had to approximate.
+    """
+    return tree.load_layout_for(v)
+
+
+@router.get("/api/tree/versions")
+async def get_tree_versions():
+    return {"available": tree.available_versions(),
+            "latest": tree.latest_version(),
+            "default": tree.DEFAULT_TREE_VERSION}
 
 
 # --- Builds ---------------------------------------------------------------
@@ -431,6 +444,55 @@ async def set_tree_viewer_url(build_id: str, request: Request):
     b.tree_viewer_url = url
     store.save(s)
     return {"ok": True, "url": url}
+
+
+@router.put("/api/builds/{build_id}/tree-nodes")
+async def set_tree_nodes(build_id: str, request: Request):
+    """Save a hand-edited passive allocation for the active variant.
+
+    Written to `tree.nodes_planned`, never over `tree.nodes`, so the imported
+    PoB allocation survives and the client can always revert to it. An empty
+    / null list clears the edit.
+    """
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    body = await request.json()
+    raw_nodes = body.get("nodes")
+    if raw_nodes is None:
+        planned: list[int] = []
+    elif isinstance(raw_nodes, list):
+        seen: set[int] = set()
+        planned = []
+        for x in raw_nodes:
+            try:
+                nid = int(x)
+            except (TypeError, ValueError):
+                continue
+            if nid not in seen:
+                seen.add(nid)
+                planned.append(nid)
+        # Reject ids that are not in the tree rather than storing junk.
+        valid = {n["id"] for n in tree.load_layout()["nodes"]}
+        bad = [n for n in planned if n not in valid]
+        if bad:
+            return JSONResponse(
+                {"error": f"{len(bad)} node id(s) not in the tree, e.g. {bad[:5]}"},
+                status_code=400)
+    else:
+        return JSONResponse({"error": "nodes must be a list or null"}, status_code=400)
+
+    s = store.load()
+    b = s.builds.get(build_id)
+    if not b:
+        return JSONResponse({"error": "not found"}, status_code=404)
+    variant_id = (body.get("variant_id") or b.active_build_variant_id or "").strip()
+    target = next((v for v in b.build_variants if v.id == variant_id), None)
+    if target is not None:
+        target.tree.nodes_planned = list(planned)
+    b.tree.nodes_planned = list(planned)
+    store.save(s)
+    return {"ok": True, "count": len(planned), "cleared": not planned}
 
 
 @router.put("/api/builds/{build_id}")

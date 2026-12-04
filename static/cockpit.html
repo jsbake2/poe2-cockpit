@@ -121,7 +121,22 @@
   .node.keystone.allocated { fill: #f0c850; stroke: #fff; stroke-width: 3; }
   .node.jewel { fill: #1a1428; stroke: #5c6ab8; stroke-width: 2; }
   .node.jewel.allocated { fill: #8888ff; stroke: #fff; stroke-width: 2.5; }
-  .node.class_start { fill: #5a4020; stroke: #c8a84b; stroke-width: 2; }
+  .node.mastery { fill: #241a2e; stroke: #7a5ea8; stroke-width: 1.5; }
+  .node.mastery.allocated { fill: #b48ae8; stroke: #fff; stroke-width: 2; }
+  .node.attribute { fill: #22201a; stroke: #6a6450; stroke-width: 1; }
+  .node.attribute.allocated { fill: #e8e0c0; stroke: #fff; stroke-width: 1.5; }
+  .node.ascendancy_start { fill: #3a2a14; stroke: #c8a84b; stroke-width: 2; }
+  .node.ascendancy_start.allocated { fill: #f0c850; stroke: #fff; stroke-width: 2.5; }
+  /* Jewel radius rings. "granting" = a jewel that allocates passives in its
+     radius without a connected path (From Nothing / Thread of Hope style). */
+  .jewel-radius { fill: rgba(120,140,216,0.045); stroke: #6a7ac8; stroke-width: 1.5;
+                  stroke-dasharray: 14 10; pointer-events: none; }
+  .jewel-radius.granting { fill: rgba(200,168,75,0.07); stroke: var(--gold); stroke-dasharray: 10 7; }
+  .jewel-socket-ring { fill: none; stroke: #8888ff; stroke-width: 2; pointer-events: none; }
+  /* Allocated but deliberately unconnected, courtesy of a radius jewel. */
+  .node.jewel-granted { stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 5 3; }
+  /* Allocated, unreachable, and no jewel explains it — a real gap. */
+  .node.orphaned { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 3 3; }
   .node:hover { stroke: #fff !important; stroke-width: 3 !important; }
   #node-tooltip {
     position: fixed; pointer-events: none;
@@ -417,6 +432,34 @@
 
   <main>
     <section class="tree-panel">
+      <!-- Native passive-tree render. Primary view: built from /v2/api/tree
+           plus the build's allocated node ids, so no third-party embed. -->
+      <svg id="tree-svg" style="display:none;width:100%;height:100%;background:#050403;cursor:grab">
+        <g id="tree-vp">
+          <path id="tree-group-bgs" fill="none" stroke="#2a1f10" stroke-width="1" opacity="0.55"/>
+          <path id="tree-edges-long" class="edge" stroke-dasharray="22 20" opacity="0.25" style="display:none"/>
+          <path id="tree-edges-base" class="edge"/>
+          <path id="tree-smalls-base" class="node"/>
+          <g id="tree-nodes-base"></g>
+          <path id="tree-edges-alloc" class="edge allocated"/>
+          <g id="tree-jewel-radii"></g>
+          <g id="tree-nodes-alloc"></g>
+          <circle id="tree-hover-ring" r="0" fill="none" stroke="#fff" stroke-width="2"
+                  pointer-events="none" style="display:none"/>
+        </g>
+      </svg>
+      <div class="tree-overlay" id="tree-tools" style="display:none;pointer-events:auto">
+        <span id="tree-summary" style="color:var(--text);margin-right:8px"></span>
+        <button id="btn-tree-fit" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit">Fit</button>
+        <button id="btn-tree-fit-all" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit">All</button>
+        <button id="btn-tree-jewels" title="Show socketed jewels and the radius they project" style="background:var(--panel-2);color:var(--gold);border:1px solid var(--border);border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit">Jewels</button>
+        <button id="btn-tree-links" title="Show PoB's cross-tree connections (long attribute/ascendancy links)" style="background:var(--panel-2);color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit">Links</button>
+        <button id="btn-tree-edit" title="Click nodes to allocate or remove them" style="display:none;background:var(--panel-2);color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit">Edit</button>
+        <button id="btn-tree-save" title="Save this allocation to the build" style="display:none;background:var(--gold-dim);color:#080600;border:none;border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:700">Save</button>
+        <button id="btn-tree-revert" title="Discard edits, back to the imported PoB" style="display:none;background:var(--panel-2);color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit">Revert</button>
+        <span id="tree-zoom-label" style="margin-left:6px;font-size:10px;color:var(--muted)"></span>
+        <div id="tree-edit-hint" style="font-size:10px;color:var(--muted);margin-top:4px"></div>
+      </div>
       <!-- Wrap + negative margin crops poe.ninja's top navbar out of view -->
       <div id="tree-iframe-wrap" style="display:none;width:100%;height:100%;overflow:hidden;position:relative">
         <iframe id="tree-iframe"
@@ -440,12 +483,13 @@
       </div>
       <div id="tree-placeholder" style="padding:40px;text-align:center;color:var(--muted)">
         <h2 style="color:var(--gold);margin-bottom:12px">No tree viewer URL set</h2>
-        <p style="margin-bottom:12px">Paste a <b>poe.ninja</b> or <b>pob.cool</b> passive-tree URL for this build.</p>
+        <p style="margin-bottom:12px">Import a PoB for this build and the passive tree renders here automatically. A viewer URL is only needed for a guide page.</p>
         <p style="margin-bottom:16px;font-size:11px">Example: <code>https://poe.ninja/poe2/passive-skill-tree/84ywvt2GJMaEubAz2Tha268EDzdTyy</code></p>
         <button id="btn-set-tree-url" style="background:var(--gold-dim);color:#080600;border:none;border-radius:3px;padding:8px 16px;font-weight:700;cursor:pointer;display:none">Edit build</button>
       </div>
       <div class="tree-overlay" id="tree-controls" style="display:none;left:auto;right:8px;pointer-events:auto">
         <a id="tree-open-tab" href="#" target="_blank" rel="noopener" style="background:var(--gold-dim);color:#080600;border:none;border-radius:3px;padding:4px 10px;font-size:11px;cursor:pointer;text-decoration:none;font-weight:700;margin-right:4px">Open ↗</a>
+        <button id="btn-tree-mode" style="display:none;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:4px 8px;font-size:11px;cursor:pointer;margin-right:4px">Guide</button>
         <button id="btn-edit-build" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:4px 8px;font-size:11px;cursor:pointer">Edit Build</button>
       </div>
       <div id="iframe-blocked-notice" style="display:none;position:absolute;bottom:10px;left:10px;right:10px;background:rgba(20,15,10,0.95);border:1px solid var(--border);border-radius:4px;padding:10px 14px;font-size:12px;color:var(--text);text-align:center">
@@ -1349,6 +1393,9 @@ const IFRAME_BLOCKED_HOSTS = [
   'maxroll.gg',
   'www.pathofexile.com',
   'pathofexile.com',
+  // poe.ninja added X-Frame-Options: SAMEORIGIN + CSP frame-ancestors 'self'
+  // (confirmed 2026-12-03); it used to frame fine, hence the crop hack below.
+  'poe.ninja',
 ];
 function hostIsBlocked(url) {
   try {
@@ -1357,22 +1404,592 @@ function hostIsBlocked(url) {
   } catch { return false; }
 }
 
+// --- Native passive-tree renderer -------------------------------------
+// Renders the tree inline from /v2/api/tree + the build's allocated node
+// ids. No third-party embed, so no X-Frame-Options surprises and no new tab.
+const TREE_NODE_R = {small: 30, attribute: 34, notable: 58, keystone: 82, jewel: 46, mastery: 52, ascendancy_start: 70};
+// PoB's tree JSON carries "connections" that span the whole tree (duplicate
+// "Attribute" nodes across groups, class-start -> ascendancy). Drawn raw they
+// turn the tree into a spiderweb, so anything longer than this is moved to a
+// separate dashed layer that's off by default.
+const TREE_MAX_EDGE = 2500;
+
+let _treeLayout = null;      // cached /v2/api/tree payload (current version)
+let _treeLayoutVer = null;   // version key _treeLayout was fetched for
+// Node ids only mean anything within one game tree version, so every layout
+// is cached and keyed separately and switching versions invalidates the
+// adjacency map, the hover grid and the current scene.
+const _treeLayoutCache = new Map();     // version key -> layout
+const _treeLayoutInflight = new Map();  // version key -> in-flight promise
+let _treeGrid = null;        // spatial index for hover, keyed to _treeLayout
+let _treeView = {k: 1, tx: 0, ty: 0};
+let _treeShowLinks = false;
+let _treeShown = null;      // nodes actually drawn (this ascendancy only)
+let _treeShowJewels = true;
+let _treeLastScene = null;
+// --- allocation editing ---
+let _treeEdit = false;        // click-to-allocate mode
+let _treePlanned = null;      // edited allocation (null = using the PoB's own)
+let _treeDirty = false;       // unsaved edits
+let _treeAdjAll = null;       // id -> [neighbour ids], whole tree
+let _treeGranting = [];       // {x,y,r} from allocation-granting jewels
+let _treeEditFor = null;      // build|variant the current edit belongs to
+let _treeJewelByNode = new Map();   // socket node id -> jewel record
+let _treeForceUrl = false;   // user clicked "Guide" to see the external page
+let _treeSceneFor = null;    // build+variant the current SVG scene was built for
+
+function _useTreeLayout(layout, verKey) {
+  if (_treeLayout === layout && _treeLayoutVer === verKey) return layout;
+  _treeLayout = layout;
+  _treeLayoutVer = verKey;
+  _treeAdjAll = new Map();
+  for (const n of layout.nodes) _treeAdjAll.set(n.id, []);
+  for (const e of layout.edges) {
+    const a = _treeAdjAll.get(e.a), b = _treeAdjAll.get(e.b);
+    if (a) a.push(e.b);
+    if (b) b.push(e.a);
+  }
+  _treeGrid = null;       // hover index is keyed to this layout's nodes
+  _treeSceneFor = null;   // force a redraw against the new tree
+  return layout;
+}
+
+// treeVer is the build's own PoB treeVersion ('0_4', '1_0', ...). Empty asks
+// the server for its default. The server may answer with a different version
+// than asked for when it has no exact data; layout.version says which.
+async function ensureTreeLayout(treeVer) {
+  const want = treeVer || '';
+  if (_treeLayout && _treeLayoutVer === want) return _treeLayout;
+  if (_treeLayoutCache.has(want)) return _useTreeLayout(_treeLayoutCache.get(want), want);
+  let p = _treeLayoutInflight.get(want);
+  if (!p) {
+    p = (async () => {
+      const r = await fetch('/v2/api/tree' + (want ? '?v=' + encodeURIComponent(want) : ''),
+                            {credentials: 'same-origin'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const layout = await r.json();
+      _treeLayoutCache.set(want, layout);
+      return layout;
+    })();
+    _treeLayoutInflight.set(want, p);
+  }
+  try {
+    return _useTreeLayout(await p, want);
+  } finally {
+    _treeLayoutInflight.delete(want);
+  }
+}
+
+// The allocation currently on screen: the hand-edited one when present,
+// otherwise whatever the imported PoB specified.
+function currentAllocIds() {
+  const b = state.build;
+  if (_treePlanned) return _treePlanned;
+  const t = (b && b.tree) || {};
+  if (t.nodes_planned && t.nodes_planned.length) return t.nodes_planned;
+  return (t.nodes && Array.isArray(t.nodes)) ? t.nodes : [];
+}
+
+function pobAllocIds() {
+  const t = (state.build && state.build.tree) || {};
+  return (t.nodes && Array.isArray(t.nodes)) ? t.nodes : [];
+}
+
+// A node may be allocated when it touches the existing allocation, when a
+// radius jewel grants it outright, or when it is a legal starting point.
+// Matches the game: you cannot strand a passive in open space.
+function canAllocate(id, allocSet) {
+  if (!_treeLayout || !_treeAdjAll) return false;
+  const layout = _treeLayout;
+  if (allocSet.size === 0) return true;          // first point of a fresh tree
+  if ((layout.class_starts || []).includes(id)) return true;
+  for (const nb of (_treeAdjAll.get(id) || [])) if (allocSet.has(nb)) return true;
+  const n = (_treeLastScene && _treeLastScene.byId && _treeLastScene.byId.get(id))
+            || layout.nodes.find(x => x.id === id);
+  if (n && _treeGranting.some(g => Math.hypot(n.x - g.x, n.y - g.y) <= g.r)) return true;
+  // The ascendancy start for THIS build's ascendancy is reachable on its own.
+  const myAsc = (state.build && state.build.tree && state.build.tree.ascendancy) || '';
+  if (n && n.kind === 'ascendancy_start' && n.asc && n.asc === myAsc) return true;
+  return false;
+}
+
+function _circlePath(x, y, r) {
+  return 'M' + (x - r) + ',' + y + 'a' + r + ',' + r + ' 0 1,0 ' + (2 * r) + ',0a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0';
+}
+
+// Bucket nodes into a coarse grid so hover can find the nearest one without
+// scanning all ~4700 every mousemove.
+function _buildTreeGrid(nodeList) {
+  const CELL = 500;
+  const g = {cell: CELL, map: new Map()};
+  for (const n of nodeList) {
+    const key = Math.floor(n.x / CELL) + ':' + Math.floor(n.y / CELL);
+    let arr = g.map.get(key);
+    if (!arr) { arr = []; g.map.set(key, arr); }
+    arr.push(n);
+  }
+  return g;
+}
+
+function _nearestTreeNode(tx, ty, maxDist) {
+  if (!_treeGrid) return null;
+  const CELL = _treeGrid.cell;
+  const cx = Math.floor(tx / CELL), cy = Math.floor(ty / CELL);
+  const span = Math.max(1, Math.ceil(maxDist / CELL));
+  let best = null, bestD = maxDist * maxDist;
+  for (let ix = cx - span; ix <= cx + span; ix++) {
+    for (let iy = cy - span; iy <= cy + span; iy++) {
+      const arr = _treeGrid.map.get(ix + ':' + iy);
+      if (!arr) continue;
+      for (const n of arr) {
+        const dx = n.x - tx, dy = n.y - ty, d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; best = n; }
+      }
+    }
+  }
+  return best;
+}
+
+// Build the SVG contents for one build's allocation. Merges every static
+// layer into a single <path> each; only nodes that need hover/colour get
+// their own element.
+function buildTreeScene(layout, allocIds, myAsc, jewels) {
+  const byId = new Map(layout.nodes.map(n => [n.id, n]));
+
+  // The tree carries all 20 ascendancies, each parked ~15k units from the
+  // main tree. Showing the other 19 just scatters someone else's nodes across
+  // the view, so keep only this build's.
+  const shown = layout.nodes.filter(n => !n.asc || n.asc === myAsc);
+  const visible = new Set(shown.map(n => n.id));
+
+  const alloc = new Set(allocIds.filter(id => byId.has(id)));
+
+  const baseE = [], allocE = [], longE = [];
+  for (const e of layout.edges) {
+    if (!visible.has(e.a) || !visible.has(e.b)) continue;
+    const a = byId.get(e.a), b = byId.get(e.b);
+    if (Math.hypot(a.x - b.x, a.y - b.y) > TREE_MAX_EDGE) { longE.push(e.d); continue; }
+    (alloc.has(e.a) && alloc.has(e.b) ? allocE : baseE).push(e.d);
+  }
+
+  // --- Socketed jewels and the radius they project ------------------------
+  // A jewel's radius is centred on its socket, EXCEPT where the jewel names a
+  // node ("Passives in Radius of Resolute Technique ..."), which centres the
+  // ring on that node instead — often thousands of units from the socket.
+  const byName = new Map();
+  for (const n of layout.nodes) if (n.name && !byName.has(n.name)) byName.set(n.name, n);
+  _treeJewelByNode = new Map();
+  const rings = [];
+  const granting = [];
+  for (const j of (jewels || [])) {
+    _treeJewelByNode.set(j.node_id, j);
+    if (!j.radius_units) continue;
+    const centre = (j.radius_of && byName.get(j.radius_of)) || byId.get(j.node_id);
+    if (!centre) continue;
+    const grants = !!j.radius_of;
+    if (grants) granting.push({x: centre.x, y: centre.y, r: j.radius_units});
+    // kept for the allocation rules, which run outside this function
+    rings.push('<circle class="jewel-radius' + (grants ? ' granting' : '') + '" cx="'
+               + centre.x + '" cy="' + centre.y + '" r="' + j.radius_units + '"/>');
+  }
+  // Mark the socket itself so an empty socket reads differently from a filled one.
+  for (const j of (jewels || [])) {
+    const sn = byId.get(j.node_id);
+    if (sn && visible.has(j.node_id)) {
+      rings.push('<circle class="jewel-socket-ring" cx="' + sn.x + '" cy="' + sn.y
+                 + '" r="' + (TREE_NODE_R.jewel * 1.6) + '"/>');
+    }
+  }
+  $('tree-jewel-radii').innerHTML = rings.join('');
+  $('tree-jewel-radii').style.display = _treeShowJewels ? '' : 'none';
+
+  // Split the allocation into connected islands. The biggest is the real tree;
+  // anything else is only legitimate if a radius jewel grants it (From Nothing,
+  // Thread of Hope and friends allocate passives with no connected path).
+  // Islands that no jewel explains are flagged so a genuine gap stays visible.
+  const allocAdj = new Map();
+  for (const id of alloc) allocAdj.set(id, []);
+  for (const e of layout.edges) {
+    if (!alloc.has(e.a) || !alloc.has(e.b)) continue;
+    allocAdj.get(e.a).push(e.b);
+    allocAdj.get(e.b).push(e.a);
+  }
+  const islands = [];
+  const seenC = new Set();
+  for (const id of alloc) {
+    if (seenC.has(id)) continue;
+    const stack = [id], comp = [];
+    seenC.add(id);
+    while (stack.length) {
+      const x = stack.pop();
+      comp.push(x);
+      for (const y of allocAdj.get(x)) if (!seenC.has(y)) { seenC.add(y); stack.push(y); }
+    }
+    islands.push(comp);
+  }
+  islands.sort((a, b2) => b2.length - a.length);
+  const jewelGranted = new Set();
+  const orphaned = new Set();
+  for (const comp of islands.slice(1)) {
+    // An ascendancy cluster is its own island by design: you reach it through
+    // the ascendancy start, not by pathing from the class start, so it is
+    // never "unreachable" even though the graph says it is disconnected.
+    const isAscendancy = comp.some(id => {
+      const n = byId.get(id);
+      return n && (n.asc || n.kind === 'ascendancy_start');
+    });
+    if (isAscendancy) continue;
+    for (const id of comp) {
+      const n = byId.get(id);
+      if (!n) continue;
+      if (granting.some(g => Math.hypot(n.x - g.x, n.y - g.y) <= g.r)) jewelGranted.add(id);
+      else orphaned.add(id);
+    }
+  }
+
+  const smalls = [];
+  let baseNodes = '', allocNodes = '';
+  for (const n of shown) {
+    const r = TREE_NODE_R[n.kind] || TREE_NODE_R.small;
+    const on = alloc.has(n.id);
+    // Plain filler nodes collapse into one path; everything else keeps its
+    // own element so it can carry a colour.
+    if (!on && (n.kind === 'small' || n.kind === 'attribute')) {
+      smalls.push(_circlePath(n.x, n.y, r));
+      continue;
+    }
+    const c = '<circle class="node ' + n.kind + (on ? ' allocated' : '')
+            + (jewelGranted.has(n.id) ? ' jewel-granted' : '')
+            + (orphaned.has(n.id) ? ' orphaned' : '') + '" cx="' + n.x
+            + '" cy="' + n.y + '" r="' + r + '" data-id="' + n.id + '"/>';
+    if (on) allocNodes += c; else baseNodes += c;
+  }
+
+  const bgs = layout.group_bgs.map(g => _circlePath(g.x, g.y, g.r)).join('');
+  $('tree-group-bgs').setAttribute('d', bgs || 'M0,0');
+  $('tree-edges-long').setAttribute('d', longE.join('') || 'M0,0');
+  $('tree-edges-base').setAttribute('d', baseE.join('') || 'M0,0');
+  $('tree-edges-alloc').setAttribute('d', allocE.join('') || 'M0,0');
+  $('tree-smalls-base').setAttribute('d', smalls.join('') || 'M0,0');
+  $('tree-nodes-base').innerHTML = baseNodes;
+  $('tree-nodes-alloc').innerHTML = allocNodes;
+  $('tree-edges-long').style.display = _treeShowLinks ? '' : 'none';
+
+  // Hover should only ever find a node that is actually on screen.
+  _treeGrid = _buildTreeGrid(shown);
+  _treeShown = shown;
+  _treeGranting = granting;
+  return {alloc, jewelGranted, orphaned, islands, byId};
+}
+
+function updateTreeSummary() {
+  const b = state.build;
+  if (!b) return;
+  const sc = _treeLastScene;
+  const jewels = (b.tree && b.tree.jewels) || [];
+  const withRadius = jewels.filter(j => j.radius_units).length;
+  const granted = (sc && sc.jewelGranted.size) || 0;
+  const orphans = (sc && sc.orphaned.size) || 0;
+  const n = currentAllocIds().length;
+  const basis = pobAllocIds().length;
+  const delta = n - basis;
+  $('tree-summary').innerHTML =
+      '<b>' + n + '</b> points'
+    + (delta ? ' <span style="color:var(--gold)">(' + (delta > 0 ? '+' : '') + delta + ' vs PoB)</span>' : '')
+    + (b.tree.class_name ? ' · ' + escHtml(b.tree.class_name) : '')
+    + (b.tree.ascendancy ? ' / ' + escHtml(b.tree.ascendancy) : '')
+    + (jewels.length ? ' · ' + jewels.length + ' jewel' + (jewels.length > 1 ? 's' : '')
+        + (withRadius ? ' (' + withRadius + ' w/ radius)' : '') : '')
+    + (granted ? ' · <span style="color:var(--gold)">' + granted + ' jewel-granted</span>' : '')
+    + (orphans ? ' · <span style="color:var(--red)">' + orphans + ' unreachable</span>' : '')
+    + treeVersionNote()
+    + (_treeDirty ? ' · <span style="color:var(--red)">unsaved</span>' : '');
+}
+
+// Which tree data the drawing actually used. Normally just context; when it
+// differs from the build's own treeVersion it is a warning, because node ids
+// are renumbered between game versions and the allocation will look wrong.
+function treeVersionNote() {
+  const b = state.build;
+  const used = (_treeLayout && _treeLayout.version) || '';
+  if (!used) return '';
+  const want = (b && b.tree && b.tree.version) || '';
+  const show = used.replace(/_/g, '.');
+  if (want && want !== used) {
+    return ' · <span style="color:var(--red)" title="This build was made on tree '
+         + escHtml(want.replace(/_/g, '.')) + ', which this cockpit does not have. '
+         + 'Node ids are renumbered between game versions, so the allocation shown '
+         + 'may be wrong. Run update_tree_data.py to add it.">tree ' + escHtml(show)
+         + ' ≠ build ' + escHtml(want.replace(/_/g, '.')) + '</span>';
+  }
+  return ' · <span style="color:var(--muted)">tree ' + escHtml(show) + '</span>';
+}
+
+// Redraw the allocation layers after an edit. refit=false keeps the viewport
+// where the user left it, which matters when clicking node after node.
+function refreshTreeScene(refit) {
+  const b = state.build;
+  if (!b || !_treeLayout) return;
+  const myAsc = (b.tree && b.tree.ascendancy) || b.ascendancy || '';
+  const jewels = (b.tree && b.tree.jewels) || [];
+  _treeLastScene = buildTreeScene(_treeLayout, currentAllocIds(), myAsc, jewels);
+  if (refit) fitTree([..._treeLastScene.alloc]);
+  updateTreeSummary();
+}
+
+function toggleTreeNode(id) {
+  const cur = currentAllocIds();
+  const set = new Set(cur);
+  if (set.has(id)) {
+    set.delete(id);
+  } else {
+    if (!canAllocate(id, set)) {
+      const el = $('tree-edit-hint');
+      if (el) {
+        el.textContent = 'Not connected — allocate a neighbour first, or socket a jewel that grants it.';
+        el.style.color = 'var(--red)';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.textContent = _treeEdit ? 'Click a node to allocate or remove it.' : ''; el.style.color = 'var(--muted)'; }, 2600);
+      }
+      return;
+    }
+    set.add(id);
+  }
+  _treePlanned = [...set];
+  _treeDirty = true;
+  _treeSceneFor = null;   // force a rebuild on the next full render
+  refreshTreeScene(false);
+  $('btn-tree-save').style.display = 'inline-block';
+  $('btn-tree-revert').style.display = 'inline-block';
+}
+
+async function saveTreeNodes() {
+  const b = state.build;
+  if (!b || !b.id) return;
+  const btn = $('btn-tree-save');
+  btn.disabled = true;
+  try {
+    const r = await fetch('/v2/api/builds/' + b.id + '/tree-nodes', {
+      method: 'PUT', credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({nodes: currentAllocIds(),
+                            variant_id: b.active_build_variant_id || ''}),
+    });
+    const d = await r.json();
+    if (!r.ok) { alert(d.error || ('HTTP ' + r.status)); return; }
+    if (b.tree) b.tree.nodes_planned = currentAllocIds().slice();
+    _treeDirty = false;
+    updateTreeSummary();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function revertTreeNodes() {
+  const b = state.build;
+  if (!b || !b.id) return;
+  if (!confirm('Discard your edits and go back to the allocation from the imported PoB?')) return;
+  const r = await fetch('/v2/api/builds/' + b.id + '/tree-nodes', {
+    method: 'PUT', credentials: 'same-origin',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({nodes: null, variant_id: b.active_build_variant_id || ''}),
+  });
+  const d = await r.json();
+  if (!r.ok) { alert(d.error || ('HTTP ' + r.status)); return; }
+  if (b.tree) b.tree.nodes_planned = [];
+  _treePlanned = null;
+  _treeDirty = false;
+  _treeSceneFor = null;
+  refreshTreeScene(true);
+  $('btn-tree-save').style.display = 'none';
+  $('btn-tree-revert').style.display = 'none';
+}
+
+function _applyTreeTransform() {
+  const vp = $('tree-vp');
+  if (vp) vp.setAttribute('transform', 'translate(' + _treeView.tx + ',' + _treeView.ty + ') scale(' + _treeView.k + ')');
+}
+
+function fitTree(ids) {
+  const svg = $('tree-svg');
+  const layout = _treeLayout;
+  if (!svg || !layout) return;
+  const rect = svg.getBoundingClientRect();
+  const W = rect.width || 800, H = rect.height || 600;
+  const byId = new Map(layout.nodes.map(n => [n.id, n]));
+  let pts = (ids || []).map(id => byId.get(id)).filter(Boolean);
+  if (pts.length < 2) pts = _treeShown || layout.nodes;
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+  _treeView.k = Math.min(W / w, H / h) * 0.9;
+  _treeView.tx = W / 2 - ((x0 + x1) / 2) * _treeView.k;
+  _treeView.ty = H / 2 - ((y0 + y1) / 2) * _treeView.k;
+  _applyTreeTransform();
+  _updateZoomLabel();
+}
+
+function _updateZoomLabel() {
+  const el = $('tree-zoom-label');
+  if (el) el.textContent = Math.round(_treeView.k * 1000) / 10 + '%';
+}
+
+let _treeWired = false;
+function _wireTreeInteractions() {
+  if (_treeWired) return;
+  _treeWired = true;
+  const svg = $('tree-svg');
+  const tip = $('node-tooltip');
+  let dragging = false, moved = false, sx = 0, sy = 0;
+
+  svg.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    const f = Math.exp(-ev.deltaY * 0.0015);
+    const nk = Math.min(4, Math.max(0.004, _treeView.k * f));
+    const ratio = nk / _treeView.k;
+    _treeView.tx = mx - (mx - _treeView.tx) * ratio;
+    _treeView.ty = my - (my - _treeView.ty) * ratio;
+    _treeView.k = nk;
+    _applyTreeTransform();
+    _updateZoomLabel();
+  }, {passive: false});
+
+  svg.addEventListener('pointerdown', (ev) => {
+    dragging = true; moved = false; sx = ev.clientX; sy = ev.clientY;
+    svg.style.cursor = 'grabbing';
+    svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener('pointerup', (ev) => {
+    dragging = false; svg.style.cursor = _treeEdit ? 'crosshair' : 'grab';
+    try { svg.releasePointerCapture(ev.pointerId); } catch (e) {}
+    if (!_treeEdit || moved) return;
+    const rect = svg.getBoundingClientRect();
+    const tx = (ev.clientX - rect.left - _treeView.tx) / _treeView.k;
+    const ty = (ev.clientY - rect.top - _treeView.ty) / _treeView.k;
+    const n = _nearestTreeNode(tx, ty, Math.max(40, 18 / _treeView.k));
+    // Mastery entries are background art, not allocatable passives.
+    if (n && !n.deco) toggleTreeNode(n.id);
+  });
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+
+  svg.addEventListener('pointermove', (ev) => {
+    if (dragging) {
+      moved = true;
+      _treeView.tx += ev.clientX - sx;
+      _treeView.ty += ev.clientY - sy;
+      sx = ev.clientX; sy = ev.clientY;
+      _applyTreeTransform();
+      tip.style.display = 'none';
+      return;
+    }
+    const rect = svg.getBoundingClientRect();
+    const tx = (ev.clientX - rect.left - _treeView.tx) / _treeView.k;
+    const ty = (ev.clientY - rect.top - _treeView.ty) / _treeView.k;
+    // Keep the hover radius a constant ~16px on screen.
+    const n = _nearestTreeNode(tx, ty, Math.max(30, 16 / _treeView.k));
+    const ring = $('tree-hover-ring');
+    if (!n) {
+      tip.style.display = 'none';
+      if (ring) ring.style.display = 'none';
+      return;
+    }
+    if (ring) {
+      ring.setAttribute('cx', n.x); ring.setAttribute('cy', n.y);
+      ring.setAttribute('r', (TREE_NODE_R[n.kind] || TREE_NODE_R.small) * 1.5);
+      ring.style.display = '';
+    }
+    let html = '';
+    if (n.name) html += '<div class="tt-name">' + escHtml(n.name) + '</div>';
+    html += '<div class="tt-kind">' + escHtml(n.kind.replace('_', ' ')) + '</div>';
+    for (const s of (n.stats || [])) html += '<div class="tt-stat">' + escHtml(s) + '</div>';
+    const jw = _treeJewelByNode.get(n.id);
+    if (jw) {
+      html += '<div style="margin-top:6px;border-top:1px solid var(--border);padding-top:6px">'
+            + '<div class="tt-name">' + escHtml(jw.name || 'Jewel') + '</div>'
+            + '<div class="tt-kind">' + escHtml(jw.base || '')
+            + (jw.radius_units ? ' · radius ' + escHtml(jw.radius) + ' (' + jw.radius_units + ')' : '')
+            + '</div>';
+      for (const m of (jw.mods || [])) html += '<div class="tt-stat">' + escHtml(m) + '</div>';
+      html += '</div>';
+    }
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    // Flip the tooltip so it never runs off the right/bottom edge.
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = ev.clientX + 16, top = ev.clientY + 16;
+    if (left + tw > window.innerWidth - 8) left = ev.clientX - tw - 16;
+    if (top + th > window.innerHeight - 8) top = ev.clientY - th - 16;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  });
+
+  $('btn-tree-fit').onclick = () => fitTree((state.build && state.build.tree && state.build.tree.nodes) || []);
+  $('btn-tree-fit-all').onclick = () => fitTree(null);
+  $('btn-tree-edit').onclick = () => {
+    _treeEdit = !_treeEdit;
+    $('btn-tree-edit').style.color = _treeEdit ? 'var(--gold)' : 'var(--muted)';
+    $('tree-svg').style.cursor = _treeEdit ? 'crosshair' : 'grab';
+    $('tree-edit-hint').style.color = 'var(--muted)';
+    $('tree-edit-hint').textContent = _treeEdit
+      ? 'Click a node to allocate or remove it.' : '';
+    if (_treeEdit || _treeDirty || _treePlanned) {
+      $('btn-tree-save').style.display = 'inline-block';
+      $('btn-tree-revert').style.display = 'inline-block';
+    } else {
+      $('btn-tree-save').style.display = 'none';
+      $('btn-tree-revert').style.display = 'none';
+    }
+  };
+  $('btn-tree-save').onclick = saveTreeNodes;
+  $('btn-tree-revert').onclick = revertTreeNodes;
+  $('btn-tree-jewels').onclick = () => {
+    _treeShowJewels = !_treeShowJewels;
+    $('tree-jewel-radii').style.display = _treeShowJewels ? '' : 'none';
+    $('btn-tree-jewels').style.color = _treeShowJewels ? 'var(--gold)' : 'var(--muted)';
+  };
+  $('btn-tree-links').onclick = () => {
+    _treeShowLinks = !_treeShowLinks;
+    $('tree-edges-long').style.display = _treeShowLinks ? '' : 'none';
+    $('btn-tree-links').style.color = _treeShowLinks ? 'var(--gold)' : 'var(--muted)';
+  };
+  $('btn-tree-mode').onclick = () => { _treeForceUrl = !_treeForceUrl; renderTreeViewer(); };
+}
+
 function renderTreeViewer() {
+  const b = state.build;
   const iframe = $('tree-iframe');
   const wrap = $('tree-iframe-wrap');
   const placeholder = $('tree-placeholder');
   const controls = $('tree-controls');
   const overlay = $('tree-blocked-overlay');
   const notice = $('iframe-blocked-notice');
-  const url = (state.build && state.build.tree_viewer_url) || DEFAULT_TREE_VIEWER;
+  const svg = $('tree-svg');
+  const tools = $('tree-tools');
+
+  const url = (b && b.tree_viewer_url) || DEFAULT_TREE_VIEWER;
+  // Switching build or variant drops any in-progress edit rather than
+  // silently carrying one tree's allocation onto another.
+  const editKey = b ? (b.id + '|' + (b.active_build_variant_id || '')) : '';
+  if (_treeEditFor !== editKey) {
+    _treeEditFor = editKey;
+    _treePlanned = null;
+    _treeDirty = false;
+  }
+  const allocIds = currentAllocIds();
 
   // Reset all display states
   placeholder.style.display = 'none';
   overlay.style.display = 'none';
   wrap.style.display = 'none';
   notice.style.display = 'none';
+  svg.style.display = 'none';
+  tools.style.display = 'none';
+  $('node-tooltip').style.display = 'none';
 
-  if (!url) {
+  if (!b) {
     placeholder.style.display = 'block';
     iframe.src = '';
     controls.style.display = 'none';
@@ -1381,13 +1998,60 @@ function renderTreeViewer() {
 
   controls.style.display = 'block';
   $('tree-open-tab').href = url;
-  $('btn-edit-build').style.display = (state.user === 'jbaker' && !state.build?._virtual) ? 'inline-block' : 'none';
+  $('tree-open-tab').style.display = (b.tree_viewer_url || !allocIds.length) ? 'inline-block' : 'none';
+  $('btn-edit-build').style.display = (state.user === 'jbaker' && !b._virtual) ? 'inline-block' : 'none';
+  // Only offer the toggle when both views are actually available.
+  $('btn-tree-mode').style.display = (allocIds.length && b.tree_viewer_url) ? 'inline-block' : 'none';
+  $('btn-tree-mode').textContent = _treeForceUrl ? 'Tree' : 'Guide';
+
+  if (allocIds.length && !_treeForceUrl) {
+    iframe.src = '';  // stop any previous embed loading in the background
+    svg.style.display = 'block';
+    tools.style.display = 'block';
+    const myAsc = (b.tree && b.tree.ascendancy) || b.ascendancy || '';
+    const jewels = (b.tree && b.tree.jewels) || [];
+    const treeVer = (b.tree && b.tree.version) || '';
+    const key = b.id + '|' + (b.active_build_variant_id || '') + '|' + allocIds.length
+              + '|' + myAsc + '|' + jewels.length + '|' + treeVer;
+    ensureTreeLayout(treeVer).then(layout => {
+      _wireTreeInteractions();
+      if (_treeSceneFor !== key) {
+        const scene = buildTreeScene(layout, allocIds, myAsc, jewels);
+        _treeSceneFor = key;
+        _treeLastScene = scene;
+        fitTree([...scene.alloc]);
+      }
+      const canEditTree = state.user === 'jbaker' && !b._virtual && !!b.id;
+      $('btn-tree-edit').style.display = canEditTree ? 'inline-block' : 'none';
+      $('btn-tree-edit').style.color = _treeEdit ? 'var(--gold)' : 'var(--muted)';
+      const hasEdit = _treeDirty || !!(b.tree.nodes_planned && b.tree.nodes_planned.length);
+      $('btn-tree-save').style.display = (canEditTree && (_treeEdit || hasEdit)) ? 'inline-block' : 'none';
+      $('btn-tree-revert').style.display = (canEditTree && (_treeEdit || hasEdit)) ? 'inline-block' : 'none';
+      updateTreeSummary();
+    }).catch(err => {
+      // Tree data unavailable — fall back to the external viewer rather than
+      // showing an empty panel.
+      console.error('tree layout fetch failed', err);
+      svg.style.display = 'none';
+      tools.style.display = 'none';
+      _treeForceUrl = true;
+      renderTreeViewer();
+    });
+    return;
+  }
+
+  if (!url) {
+    placeholder.style.display = 'block';
+    iframe.src = '';
+    controls.style.display = 'none';
+    return;
+  }
 
   if (hostIsBlocked(url)) {
     // Known to block iframe — show inline overlay + Open button, no iframe load.
     iframe.src = '';
     overlay.style.display = 'flex';
-    $('tree-blocked-title').textContent = state.build?.label || 'Guide';
+    $('tree-blocked-title').textContent = b.label || 'Guide';
     $('tree-blocked-host').textContent = new URL(url).hostname;
     $('tree-blocked-btn').href = url;
     return;
@@ -1396,8 +2060,8 @@ function renderTreeViewer() {
   // Load into iframe
   iframe.src = url;
   const crop = /poe\.ninja/i.test(url) ? 100 : 0;
-  iframe.style.marginTop = `-${crop}px`;
-  iframe.style.height = `calc(100% + ${crop}px)`;
+  iframe.style.marginTop = '-' + crop + 'px';
+  iframe.style.height = 'calc(100% + ' + crop + 'px)';
   wrap.style.display = 'block';
   notice.style.display = 'block';
   setTimeout(() => { if (notice) notice.style.display = 'none'; }, 8000);
@@ -2008,6 +2672,14 @@ async function validateProfitFilter() {
       <div style="color:var(--muted);font-size:11px;margin-top:6px;padding:6px 8px;border-left:2px solid var(--gold-dim);background:rgba(122,96,48,0.05)">
         <b style="color:var(--text)">Hierarchy:</b> ${escHtml(h.explanation || '')}
       </div>`;
+  } catch (e) {
+    // Without this the button just flickers and the pane stays blank, which is
+    // indistinguishable from "the click did nothing" — say what actually broke.
+    console.error('validateProfitFilter failed', e);
+    if (status) {
+      status.textContent = `Validate failed: ${e && e.message ? e.message : e}`;
+      status.style.color = 'var(--red)';
+    }
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = 'Validate'; }
   }

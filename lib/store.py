@@ -47,9 +47,17 @@ class StoredItem:
 class StoredTree:
     class_name: str = ""
     ascendancy: str = ""
+    # Game tree version this allocation belongs to (see lib/tree.py). Blank on
+    # anything imported before versioning; those are 0_4-era and resolve there.
+    version: str = ""
     nodes: list[int] = field(default_factory=list)
+    # Hand-edited allocation layered OVER `nodes`. Kept separate so the
+    # imported PoB allocation is never destroyed and "revert to PoB" is
+    # always possible; empty means "no edits, use `nodes`".
+    nodes_planned: list[int] = field(default_factory=list)
     mastery_effects: list[int] = field(default_factory=list)
     jewel_sockets: dict[str, str] = field(default_factory=dict)  # nodeId(str) -> itemId
+    jewels: list[dict] = field(default_factory=list)
     url: str = ""
 
 
@@ -347,9 +355,11 @@ def _tree_from_pob(build_obj) -> StoredTree:
     return StoredTree(
         class_name=build_obj.tree.class_name,
         ascendancy=build_obj.tree.ascendancy,
+        version=build_obj.tree.version,
         nodes=list(build_obj.tree.nodes),
         mastery_effects=list(build_obj.tree.mastery_effects),
         jewel_sockets={str(k): v for k, v in build_obj.tree.jewel_sockets.items()},
+        jewels=[dict(j) for j in (build_obj.tree.jewels or [])],
         url=build_obj.tree.url,
     )
 
