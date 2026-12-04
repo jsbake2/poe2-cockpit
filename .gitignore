@@ -26,3 +26,17 @@ FilterBlade_profit.filter
 # Bundled artifacts
 data/files/*.tar.gz
 data/files/*.zip
+
+# Filter build workspace (see filters/README.md)
+#   stock/       pristine NeverSink downloads — refetched per release
+#   sounds/      binary copies of the .mp3 set in ../Poe-filter
+#   base.filter  generated mirror of the primary strictness build
+# filters/out/ IS tracked: it is the shipped artifact.
+filters/stock/
+filters/sounds/
+filters/base.filter
+
+# Scratch fixtures and downloads that live in the working copy only
+/build.txt
+/test.build
+/*.zip
