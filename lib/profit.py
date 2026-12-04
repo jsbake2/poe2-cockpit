@@ -13,12 +13,16 @@ PoE2 uniques to get the feature live; jbaker can add/remove via the UI.
 from __future__ import annotations
 
 import functools
+import os
+import tempfile
 import threading
 import time
 from pathlib import Path
 from typing import Any
 
 import httpx
+
+from . import filter_validate
 
 
 ITEMS_URL = "https://www.pathofexile.com/api/trade2/data/items"
@@ -84,6 +88,24 @@ def fetch_all_uniques(force: bool = False) -> list[dict]:
 
 
 # ---------- Filter injection ----------
+
+class FilterValidationError(RuntimeError):
+    """Raised instead of writing a filter that has syntax errors.
+
+    The destination is the filter the game currently has selected, so a bad
+    write is not a build artifact sitting in a directory -- it is the loot
+    filter being played with, and there is no undo. Carries the report so the
+    caller can show what was wrong.
+    """
+
+    def __init__(self, report, dest: Path):
+        self.report = report
+        self.dest = dest
+        n = len(report.errors)
+        super().__init__(
+            f"Filter has {n} syntax error{'s' if n != 1 else ''}; "
+            f"{dest} was left unchanged")
+
 
 BEGIN_MARKER = "# BEGIN poe2-companion profit-highlights"
 END_MARKER   = "# END poe2-companion profit-highlights"
@@ -269,9 +291,14 @@ def build_profit_block(profit_names: list[str],
 def inject_into_filter(profit_names: list[str], source_path: Path,
                        dest_path: Path,
                        build_names: list[str] | None = None,
-                       rare_items: list[dict] | None = None) -> dict[str, Any]:
+                       rare_items: list[dict] | None = None,
+                       validate: bool = True) -> dict[str, Any]:
     """Read source filter, strip any existing profit block, prepend the new one
     (with BUILD, PROFIT, and RARE sections), write to dest. Original untouched.
+
+    The write is atomic and gated on validation: dest is only replaced once the
+    new content has parsed clean. Raises FilterValidationError (leaving dest
+    exactly as it was) when it has not.
     """
     if not source_path.exists():
         raise FileNotFoundError(f"Source filter not found: {source_path}")
@@ -281,10 +308,32 @@ def inject_into_filter(profit_names: list[str], source_path: Path,
                                rare_items=rare_items)
     combined = block + "\n" + stripped
     dest_path.parent.mkdir(parents=True, exist_ok=True)
-    dest_path.write_text(combined, encoding="utf-8")
+
+    # Write to a sibling temp file, validate THAT, and only move it into place
+    # once it is known good. Writing dest directly and validating afterwards
+    # (which is what this used to do) means a filter with syntax errors, or a
+    # half-written one if the process dies mid-write, is already live in the
+    # game's filter directory with nothing to roll back to.
+    tmp: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+                "w", encoding="utf-8", dir=dest_path.parent,
+                prefix=dest_path.name + ".", suffix=".tmp", delete=False) as fh:
+            fh.write(combined)
+            tmp = Path(fh.name)
+        report = filter_validate.validate_filter_file(tmp) if validate else None
+        if report is not None and report.errors:
+            raise FilterValidationError(report, dest_path)
+        os.replace(tmp, dest_path)   # atomic within the same directory
+        tmp = None
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
     return {
         "source": str(source_path),
         "dest": str(dest_path),
+        "report": report,
         "bytes_written": len(combined),
         "profit_count": len(profit_names or []),
         "build_count": len(build_names or []),
