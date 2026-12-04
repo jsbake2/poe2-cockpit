@@ -725,6 +725,42 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="buildfile-modal">
+    <div class="modal" style="width:680px;max-width:94vw;max-height:90vh;overflow:hidden;display:flex;flex-direction:column">
+      <h2>Export for the in-game Build Planner</h2>
+      <div style="color:var(--muted);font-size:11px;margin:-4px 0 10px">
+        Writes a <code>.build</code> file the game reads from
+        <code>Documents/My Games/Path of Exile 2/BuildPlanner</code>. The planner
+        paints the route to these passives and flags the gems — it does not equip anything.
+      </div>
+      <div id="bf-mode-row" style="display:none;margin-bottom:10px;background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:10px 12px">
+        <label style="display:block;cursor:pointer;margin:0">
+          <input type="checkbox" id="bf-progression" onchange="refreshBuildfile()">
+          <b>One file for the whole run</b>
+        </label>
+        <div id="bf-mode-note" style="color:var(--muted);font-size:11px;margin-top:4px;margin-left:19px"></div>
+      </div>
+      <div id="bf-variant-row" style="display:none;margin-bottom:10px">
+        <label>Variant</label>
+        <select id="bf-variant" onchange="refreshBuildfile()"></select>
+      </div>
+      <div style="overflow:auto;flex:1">
+        <div id="bf-summary" style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:10px;font-size:11.5px">checking…</div>
+        <div id="bf-warn" style="display:none;background:#2a1a08;border:1px solid var(--gold-dim);border-radius:4px;padding:10px 12px;margin-bottom:10px;font-size:11px"></div>
+        <details style="margin-bottom:4px">
+          <summary style="cursor:pointer;color:var(--muted);font-size:11px">Preview the file</summary>
+          <pre id="bf-json" style="margin:8px 0 0;padding:8px;background:#0a0806;border:1px solid var(--border);border-radius:3px;font-size:10.5px;max-height:260px;overflow:auto;white-space:pre-wrap"></pre>
+        </details>
+      </div>
+      <div id="bf-err" class="err"></div>
+      <div class="actions">
+        <button onclick="closeBuildfile()">Close</button>
+        <button id="bf-install" style="display:none;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:7px 13px;font-size:11px;cursor:pointer" onclick="installBuildfile()">Install to game</button>
+        <button class="primary" id="bf-download" onclick="downloadBuildfile()">Download .build</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="edit-build-modal">
     <div class="modal">
       <h2>Edit build</h2>
@@ -4019,6 +4055,11 @@ function renderManageBuilds() {
           ${b.id === state.activeId ? '· <b style="color:var(--gold)">ACTIVE</b>' : ''}
         </div>
       </div>
+      <button class="btn-export-build" data-id="${escHtml(b.id)}"
+              style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer"
+              title="Export a .build file for the in-game Build Planner">
+        .build
+      </button>
       <button class="btn-rename-build" data-id="${escHtml(b.id)}" data-label="${escHtml(b.label)}"
               style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer">
         Rename
@@ -4064,8 +4105,163 @@ document.addEventListener('click', (e) => {
     renameBuild(e.target.dataset.id, e.target.dataset.label);
   } else if (e.target.classList.contains('btn-delete-build')) {
     deleteBuild(e.target.dataset.id, e.target.dataset.label);
+  } else if (e.target.classList.contains('btn-export-build')) {
+    openBuildfile(e.target.dataset.id);
   }
 });
+
+// --- Export a .build file for the in-game Build Planner -----------------
+// PoE2's planner is keyed by the game's own passive string ids and gem
+// metadata paths, so this is a translation, not a dump. The modal leads with
+// what did NOT survive it, because a slot hint that silently vanished is worse
+// than one the user knows to add by hand.
+let _bfBuildId = '';
+
+function openBuildfile(buildId) {
+  _bfBuildId = buildId;
+  $('bf-err').textContent = '';
+  $('bf-json').textContent = '';
+  $('bf-warn').style.display = 'none';
+  $('bf-summary').textContent = 'checking…';
+  $('bf-variant').innerHTML = '';
+  $('bf-variant-row').style.display = 'none';
+  $('bf-mode-row').style.display = 'none';
+  $('bf-progression').checked = false;
+  $('buildfile-modal').classList.add('open');
+  refreshBuildfile(true);
+}
+function closeBuildfile() { $('buildfile-modal').classList.remove('open'); }
+window.closeBuildfile = closeBuildfile;
+
+// One place that knows the endpoint shape, so the preview, the download and
+// the install can never disagree about which variant they are acting on.
+function _bfUrl(suffix) {
+  const q = [];
+  if ($('bf-progression').checked) q.push('progression=1');
+  else if ($('bf-variant').value) q.push('variant=' + encodeURIComponent($('bf-variant').value));
+  return '/v2/api/builds/' + encodeURIComponent(_bfBuildId) + '/buildfile' + suffix
+         + (q.length ? '?' + q.join('&') : '');
+}
+
+async function refreshBuildfile(initial) {
+  if (!_bfBuildId) return;
+  try {
+    const r = await fetch(_bfUrl(''), {credentials: 'same-origin'});
+    const d = await r.json();
+    if (!r.ok) { $('bf-err').textContent = d.error || 'export failed'; return; }
+
+    if (initial && (d.variants || []).length > 1) {
+      $('bf-variant').innerHTML = d.variants.map(v =>
+        `<option value="${escHtml(v.id)}"${v.id === d.active_variant ? ' selected' : ''}>${escHtml(v.label || v.id)}</option>`
+      ).join('');
+      $('bf-variant-row').style.display = '';
+    }
+    if (initial) {
+      // Offer the level-banded file only when the variant labels actually
+      // state level ranges; otherwise say why it is not on offer rather than
+      // showing a checkbox that errors when ticked.
+      const pg = d.progression || {};
+      $('bf-mode-row').style.display = '';
+      $('bf-progression').disabled = !pg.usable;
+      $('bf-mode-note').innerHTML = pg.usable
+        ? ('Uses <code>level_interval</code> so the planner changes its advice as you level: '
+           + pg.stages.map(st => `${escHtml(st.label)} <span style="color:var(--muted)">(${st.band[0]}–${st.band[1]})</span>`).join(' → '))
+        : ('<span style="color:var(--muted)">Not available — ' + escHtml(pg.why || 'no level bands') + '</span>');
+    }
+    const prog = $('bf-progression').checked;
+    $('bf-variant-row').style.opacity = prog ? '0.4' : '';
+    $('bf-variant').disabled = prog;
+
+    const p = d.report;
+    const tv = _verLabel(p.export_version) || 'unversioned';
+    const rows = [['File', escHtml(d.filename)]];
+    if (p.progression) {
+      rows.push(['Stages', p.stages.map(st =>
+        `${escHtml(st.label)} <span style="color:var(--muted)">${st.band[0]}–${st.band[1]} · ${st.passives}p</span>`
+      ).join('<br>')]);
+      rows.push(['Passives', `${p.passives} total · ${p.banded_passives} level-banded`]);
+    } else {
+      rows.push(['Passives', `${p.passives} of ${p.passives_requested}`
+        + (p.weapon_set_passives ? ` · ${p.weapon_set_passives} weapon-set specific` : '')]);
+    }
+    rows.push(
+      ['Skills', `${p.skills} active, ${p.supports} supports`],
+      ['Gear hints', String(p.inventory_slots)],
+      ['Ascendancy', p.ascendancy_id
+        ? `${escHtml(p.ascendancy)} → <code>${escHtml(p.ascendancy_id)}</code>`
+        : '<span style="color:var(--muted)">none — the planner will not preselect one</span>'],
+      ['Tree', p.exact_tree ? tv
+        : `${tv} <span style="color:var(--gold-dim)">— rendered against ${_verLabel(p.rendered_version)}</span>`]);
+    $('bf-summary').innerHTML = rows.map(([k, v]) =>
+      `<div style="display:flex;gap:10px;padding:2px 0"><div style="width:92px;color:var(--muted);flex:none">${k}</div><div>${v}</div></div>`
+    ).join('');
+
+    const warn = [];
+    if ((d.errors || []).length) {
+      warn.push('<b>This file is not valid and will not be served:</b><br>'
+                + d.errors.slice(0, 5).map(escHtml).join('<br>'));
+    }
+    if ((p.unresolved_passives || []).length) {
+      warn.push(`<b>${p.unresolved_passives.length} passive(s) dropped</b> — no id for them `
+                + `in tree ${escHtml(tv)}. Re-import the build on the current tree, or export `
+                + `against the version it was made on.`);
+    }
+    if ((p.dropped_slots || []).length) {
+      warn.push('<b>No slot in the format for:</b> ' + p.dropped_slots.map(escHtml).join(', ')
+                + ' — the planner has no jewel or socket slots.');
+    }
+    if (p.extra_actives) {
+      warn.push(`${p.extra_actives} socket group(s) held more than one active gem; only the `
+                + 'first keeps that group\'s supports.');
+    }
+    if (p.disabled_groups) warn.push(`Skipped ${p.disabled_groups} disabled socket group(s).`);
+    for (const x of (p.skipped_variants || [])) {
+      warn.push(`<b>${escHtml(x.label)}</b> is not a stage — it has no level range, so it is `
+                + 'treated as an alternative to the final stage, not part of the run.');
+    }
+    if (!p.had_pob_code) warn.push('No PoB code stored for this build, so no gems were exported.');
+    $('bf-warn').innerHTML = warn.map(w => `<div style="margin:3px 0">${w}</div>`).join('');
+    $('bf-warn').style.display = warn.length ? '' : 'none';
+
+    $('bf-json').textContent = d.json || '';
+    $('bf-download').disabled = (d.errors || []).length > 0;
+
+    const dirs = d.buildplanner_dirs || [];
+    const inst = $('bf-install');
+    inst.style.display = dirs.length ? '' : 'none';
+    inst.title = dirs.length ? ('Writes into ' + dirs[0]) : '';
+  } catch (e) {
+    $('bf-err').textContent = 'export failed: ' + e;
+  }
+}
+
+function downloadBuildfile() {
+  if (!_bfBuildId) return;
+  // Let the browser do it: the endpoint sets Content-Disposition, so this
+  // saves under the build's own name instead of a blob id.
+  window.location = _bfUrl('.build');
+}
+
+async function installBuildfile() {
+  if (!_bfBuildId) return;
+  const btn = $('bf-install');
+  btn.disabled = true; btn.textContent = 'Installing…';
+  $('bf-err').textContent = '';
+  try {
+    const r = await fetch(_bfUrl('/install'),
+                          {method: 'POST', credentials: 'same-origin'});
+    const d = await r.json();
+    if (!r.ok) { $('bf-err').textContent = d.error || 'install failed'; return; }
+    btn.textContent = d.replaced ? 'Replaced ✓' : 'Installed ✓';
+    $('bf-err').style.color = 'var(--gold)';
+    $('bf-err').textContent = d.path + ' — the game picks it up live, no restart.';
+  } catch (e) {
+    $('bf-err').textContent = 'install failed: ' + e;
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => { btn.textContent = 'Install to game'; $('bf-err').style.color = ''; }, 6000);
+  }
+}
 
 // --- Edit build (re-parse PoB and/or update tree viewer URL) -----------
 function openEditBuild() {

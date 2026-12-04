@@ -16,8 +16,8 @@ import json
 import time
 from urllib.parse import quote
 
-from . import (dataupdate, filter_validate, leveling, news, pob, profit,
-               scanner, store, trade_stats, tree)
+from . import (buildfile, dataupdate, filter_validate, leveling, news,
+               pob, profit, scanner, store, trade_stats, tree)
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
@@ -363,6 +363,122 @@ async def get_build(build_id: str):
     if not b:
         return JSONResponse({"error": "not found"}, status_code=404)
     return _build_to_dict(b)
+
+
+# --- .build export (PoE2 in-game Build Planner) ---------------------------
+
+def _buildfile_for(build_id: str, request: Request):
+    """(build, result) for an export request, or (None, JSONResponse) on error."""
+    s = store.load()
+    b = s.builds.get(build_id)
+    if not b:
+        return None, JSONResponse({"error": "unknown build"}, status_code=404)
+    q = request.query_params
+    common = dict(version=q.get("v", ""), author=q.get("author", ""),
+                  link=q.get("link", ""),
+                  include_items=q.get("items", "1") != "0",
+                  include_skills=q.get("skills", "1") != "0")
+    try:
+        if q.get("progression") == "1":
+            r = buildfile.export_progression(
+                b, endgame_variant=q.get("endgame", ""), **common)
+        else:
+            r = buildfile.export(b, variant_id=q.get("variant", ""), **common)
+    except ValueError as e:
+        # A progression file with nothing to band: the caller asked for
+        # something this build cannot express, which is a 400, not a crash.
+        return None, JSONResponse({"error": str(e)}, status_code=400)
+    except Exception as e:  # a malformed stored PoB code should 400, not 500
+        return None, JSONResponse({"error": f"export failed: {e}"}, status_code=400)
+    return b, r
+
+
+def _progression_plan(b) -> dict:
+    """plan_progression() without the live variant objects, for JSON."""
+    plan = buildfile.plan_progression(b)
+    return {
+        "usable": plan["usable"],
+        "why": plan["why"],
+        "skipped": plan["skipped"],
+        "stages": [{"id": st["id"], "label": st["label"],
+                    "band": list(st["band"])} for st in plan["stages"]],
+    }
+
+
+@router.get("/api/builds/{build_id}/buildfile")
+async def preview_buildfile(build_id: str, request: Request):
+    """Preview the .build export: the document, and what it could not carry."""
+    if not _require_user(request):
+        return JSONResponse({"error": "auth required"}, status_code=401)
+    b, r = _buildfile_for(build_id, request)
+    if b is None:
+        return r
+    doc = r["doc"]
+    return {
+        "filename": buildfile.filename_for(r["name"]),
+        "report": r["report"],
+        "errors": buildfile.validate(doc),
+        "doc": doc,
+        "json": buildfile.to_json(doc),
+        # Empty on the cockpit's own host: the game lives on the workstation,
+        # so the browser download is the path that reaches it.
+        "buildplanner_dirs": [str(d) for d in buildfile.buildplanner_dirs()],
+        "variants": [{"id": v.id, "label": v.label}
+                     for v in (b.build_variants or [])],
+        "active_variant": b.active_build_variant_id or "",
+        # Can this build become one level-banded file, and if not, why not.
+        "progression": _progression_plan(b),
+    }
+
+
+@router.get("/api/builds/{build_id}/buildfile.build")
+async def download_buildfile(build_id: str, request: Request):
+    """The .build file itself. Drop it in the game's BuildPlanner directory."""
+    from fastapi.responses import Response
+    if not _require_user(request):
+        return JSONResponse({"error": "auth required"}, status_code=401)
+    b, r = _buildfile_for(build_id, request)
+    if b is None:
+        return r
+    errs = buildfile.validate(r["doc"])
+    if errs:
+        return JSONResponse({"error": "refusing to serve an invalid .build file",
+                             "errors": errs}, status_code=400)
+    fname = buildfile.filename_for(r["name"])
+    return Response(
+        content=buildfile.to_json(r["doc"]),
+        media_type="application/json",
+        headers={"Content-Disposition":
+                 f"attachment; filename*=UTF-8''{quote(fname)}"},
+    )
+
+
+@router.post("/api/builds/{build_id}/buildfile/install")
+async def install_buildfile(build_id: str, request: Request):
+    """Write the .build straight into the game's BuildPlanner directory.
+
+    Only possible where the cockpit can see the game install; on the server it
+    cannot, and the caller gets a 409 saying so rather than a silent no-op.
+    """
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    b, r = _buildfile_for(build_id, request)
+    if b is None:
+        return r
+    dirs = buildfile.buildplanner_dirs()
+    if not dirs:
+        return JSONResponse(
+            {"error": "no BuildPlanner directory visible from the cockpit host — "
+                      "download the file instead, or run export_build.py "
+                      "--install on the machine with the game installed."},
+            status_code=409)
+    try:
+        res = buildfile.install(r["doc"], dirs[0],
+                                name=buildfile.filename_for(r["name"]))
+    except (OSError, ValueError) as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+    return {"ok": True, "report": r["report"], **res}
 
 
 @router.post("/api/builds/preview")
