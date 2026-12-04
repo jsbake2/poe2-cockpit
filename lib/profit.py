@@ -124,6 +124,7 @@ def _color_str(rgba: tuple[int, int, int, int]) -> str:
 
 def _render_show_block(bases: list[str], text_color, border_color, bg_color,
                        sound_id: int, sound_vol: int, effect: str, icon_color: str,
+                       sound_file: str | None = None,
                        chunk_size: int = 25, rarity: str = "Unique",
                        icon_shape: str = "Star", font_size: int = 45) -> list[str]:
     """Emit Show blocks for `bases`, chunked so lines don't blow up."""
@@ -137,7 +138,16 @@ def _render_show_block(bases: list[str], text_color, border_color, bg_color,
         out.append(f"\tSetTextColor {_color_str(text_color)}")
         out.append(f"\tSetBorderColor {_color_str(border_color)}")
         out.append(f"\tSetBackgroundColor {_color_str(bg_color)}")
-        out.append(f"\tPlayAlertSound {sound_id} {sound_vol}")
+        # Prefer the custom sound palette when one is named. The rest of the
+        # filter is entirely CustomAlertSound, so leaving these two blocks on
+        # stock alert ids made the most important highlights in the file — your
+        # build's gear and your sell list — the only ones that beep generically.
+        # Falls back to the stock id so this still works against a base filter
+        # deployed without the .mp3 set alongside it.
+        if sound_file:
+            out.append(f'\tCustomAlertSound "{sound_file}" {sound_vol}')
+        else:
+            out.append(f"\tPlayAlertSound {sound_id} {sound_vol}")
         out.append(f"\tPlayEffect {effect}")
         out.append(f"\tMinimapIcon 0 {icon_color} {icon_shape}")
         out.append("")
@@ -206,6 +216,7 @@ def build_profit_block(profit_names: list[str],
             b_bases,
             text_color=COLOR_BUILD, border_color=COLOR_BUILD, bg_color=PURPLE_BG,
             sound_id=6, sound_vol=250, effect="Cyan", icon_color="Cyan",
+            sound_file="chase_drop.mp3",   # your build's own gear = top priority
         )
 
     lines += [
@@ -225,6 +236,7 @@ def build_profit_block(profit_names: list[str],
             p_bases,
             text_color=COLOR_PROFIT, border_color=COLOR_PROFIT, bg_color=PURPLE_BG,
             sound_id=1, sound_vol=300, effect="Yellow", icon_color="Yellow",
+            sound_file="valuable_loot.mp3",  # worth stopping to sell
         )
 
     # Section 3: rare bases
@@ -245,7 +257,8 @@ def build_profit_block(profit_names: list[str],
             rare_bases_seen,
             text_color=COLOR_RARE, border_color=COLOR_RARE, bg_color=DARK_BG,
             sound_id=2, sound_vol=220, effect="White", icon_color="White",
-            rarity="Rare", icon_shape="Diamond", font_size=40,
+            sound_file="good_gear.mp3",      # rare bases = the workhorse tier
+            rarity="Rare", icon_shape="Diamond", font_size=38,
             chunk_size=20,
         )
 
