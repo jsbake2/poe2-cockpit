@@ -554,3 +554,52 @@ def verify_allocation(node_ids, version: str = "",
         "unreachable": unreachable,
         "ok": not unknown and not unreachable,
     }
+
+
+# --- Id maps for the in-game Build Planner ---------------------------------
+#
+# PoE2's .build format is keyed entirely by *string* ids from the game's own
+# PassiveSkills table ("projectiles18", "AscendancyDruid1Notable2"), never by
+# the numeric ids PoB and this app use internally. The mapping is already in
+# the tree file -- every node carries "stringId" -- so exporting needs no new
+# data source and stays correct across a tree drop.
+
+@functools.lru_cache(maxsize=4)
+def string_ids(tree_path: str = str(DEFAULT_TREE)) -> dict[int, str]:
+    """{numeric node id: stringId} for one tree file."""
+    raw = load_raw(tree_path)
+    out: dict[int, str] = {}
+    for k, n in raw["nodes"].items():
+        if k.isdigit() and n.get("stringId"):
+            out[int(k)] = n["stringId"]
+    return out
+
+
+def string_ids_for(requested) -> dict[int, str]:
+    return string_ids(tree_path_for(requested))
+
+
+@functools.lru_cache(maxsize=4)
+def ascendancy_ids(tree_path: str = str(DEFAULT_TREE)) -> dict[str, str]:
+    """{"Oracle": "Druid1", "Witchhunter": "Mercenary2", ...}
+
+    Derived from the ascendancy nodes' own stringIds (AscendancyDruid1Small3 ->
+    Druid1), which is the only trustworthy source: PoB's classes[].ascendancies
+    list is in a different order than the game's numbering (Pathfinder is
+    Ranger3 but sits second under Ranger), so counting that list mislabels
+    roughly a third of the ascendancies.
+    """
+    raw = load_raw(tree_path)
+    out: dict[str, str] = {}
+    for k, n in raw["nodes"].items():
+        name, sid = n.get("ascendancyName"), n.get("stringId") or ""
+        if not name or name in out:
+            continue
+        m = re.match(r"Ascendancy([A-Za-z]+?\d+)", sid)
+        if m:
+            out[name] = m.group(1)
+    return out
+
+
+def ascendancy_ids_for(requested) -> dict[str, str]:
+    return ascendancy_ids(tree_path_for(requested))
