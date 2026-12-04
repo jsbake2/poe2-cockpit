@@ -422,6 +422,7 @@
     </select>
     <span class="user" id="who"></span>
     <button id="btn-import" class="primary" style="display:none">+ Add Build</button>
+    <button id="btn-data" style="display:none;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:5px 10px;font-family:inherit;font-size:12px;cursor:pointer;position:relative" title="Game data updates &amp; build audit (jbaker only)">Data<span id="data-badge" style="display:none;background:var(--gold-dim);color:#080600;border-radius:9px;padding:0 6px;font-size:10px;margin-left:4px"></span></button>
     <button id="btn-manage-builds" style="display:none;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:5px 10px;font-family:inherit;font-size:12px;cursor:pointer" title="Manage builds (jbaker only)">Manage</button>
     <button id="btn-leveling" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:5px 10px;font-family:inherit;font-size:12px;cursor:pointer" title="Browse leveling build library">Leveling</button>
     <button id="btn-notes" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:5px 10px;font-family:inherit;font-size:12px;cursor:pointer;position:relative" title="Shared notes">Notes<span id="notes-badge" style="display:none;background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:10px;margin-left:4px"></span></button>
@@ -557,6 +558,49 @@
         <button onclick="closeVariant()">Cancel</button>
         <button class="primary" onclick="saveVariant()">Save variant</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Game data: upstream updates + build validity against the current tree -->
+  <div class="modal-bg" id="data-modal">
+    <div class="modal" style="width:760px;max-width:94vw;max-height:90vh;overflow:hidden;display:flex;flex-direction:column">
+      <h2>Game Data</h2>
+      <div style="overflow:auto;flex:1">
+
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:12px">
+          <div style="color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Passive tree data</div>
+          <div id="data-tree-meta" style="color:var(--muted);font-size:11px;margin-bottom:8px">checking…</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button id="btn-tree-update" onclick="updateTreeData()" class="primary" style="background:var(--gold);color:#080600;border:none;border-radius:3px;padding:7px 13px;font-weight:700;cursor:pointer">Check…</button>
+            <button onclick="refreshDataStatus(true)" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:7px 13px;font-size:11px;cursor:pointer">Re-check</button>
+          </div>
+          <pre id="data-tree-out" style="display:none;margin:10px 0 0;padding:8px;background:#0a0806;border:1px solid var(--border);border-radius:3px;font-size:10.5px;max-height:160px;overflow:auto;white-space:pre-wrap"></pre>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:12px">
+          <div style="color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Loot filter (NeverSink)</div>
+          <div id="data-filter-meta" style="color:var(--muted);font-size:11px;margin-bottom:8px">checking…</div>
+          <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:8px">
+            <input type="checkbox" id="data-filter-build" checked> rebuild the customised filter after fetching
+          </label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button id="btn-filter-update" onclick="updateFilterData()" class="primary" style="background:var(--gold);color:#080600;border:none;border-radius:3px;padding:7px 13px;font-weight:700;cursor:pointer">Check…</button>
+          </div>
+          <pre id="data-filter-out" style="display:none;margin:10px 0 0;padding:8px;background:#0a0806;border:1px solid var(--border);border-radius:3px;font-size:10.5px;max-height:220px;overflow:auto;white-space:pre-wrap"></pre>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px">
+          <div style="color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Builds vs the current tree</div>
+          <div id="data-audit-meta" style="color:var(--muted);font-size:11px;margin-bottom:8px">checking…</div>
+          <div id="data-audit-rows"></div>
+          <div style="display:flex;gap:6px;margin-top:10px">
+            <button id="btn-disable-stale" onclick="disableStaleBuilds()" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:7px 13px;font-size:11px;cursor:pointer">Disable all out-of-date builds</button>
+          </div>
+        </div>
+
+      </div>
+      <div id="data-err" class="err"></div>
+      <div class="actions"><button onclick="closeData()">Close</button></div>
     </div>
   </div>
 
@@ -863,6 +907,8 @@ async function init() {
     if (who.user === 'jbaker') {
       $('btn-import').style.display = 'inline-block';
       $('btn-manage-builds').style.display = 'inline-block';
+      $('btn-data').style.display = 'inline-block';
+      refreshDataBadge();
       $('tab-profit').style.display = 'inline-block';
     }
   } catch (e) {
@@ -889,6 +935,7 @@ async function init() {
   $('btn-set-tree-url').onclick = openEditBuild;
   $('btn-edit-build').onclick = openEditBuild;
   $('btn-manage-builds').onclick = openManageBuilds;
+  $('btn-data').onclick = openData;
   $('btn-leveling').onclick = openLeveling;
   $('btn-notes').onclick = openNotes;
   $('btn-news').onclick = openNews;
@@ -3129,6 +3176,255 @@ function openFiles() {
   refreshFilesList();
 }
 function closeFiles() { $('files-modal').classList.remove('open'); }
+
+// --- Game data: upstream updates + build validity ------------------------
+// The passive tree and the NeverSink filter ship from upstream repos on their
+// own schedule. These back the update buttons so a league-start refresh does
+// not mean sshing into the server.
+let _dataStatus = null;
+
+function openData() {
+  $('data-modal').classList.add('open');
+  $('data-err').textContent = '';
+  refreshDataStatus();
+}
+function closeData() { $('data-modal').classList.remove('open'); }
+
+const _verLabel = v => String(v || '').replace(/_/g, '.');
+
+async function refreshDataStatus(force) {
+  if (force) { $('data-tree-out').style.display = 'none'; $('data-filter-out').style.display = 'none'; }
+  $('data-tree-meta').textContent = 'checking…';
+  $('data-filter-meta').textContent = 'checking…';
+  try {
+    const [st, audit] = await Promise.all([
+      api('/v2/api/data/status'),
+      api('/v2/api/build-audit'),
+    ]);
+    if (st.error) throw new Error(st.error);
+    _dataStatus = st;
+    renderTreeData(st.tree);
+    renderFilterData(st.filter);
+    renderBuildAudit(audit);
+  } catch (e) {
+    $('data-err').textContent = 'Could not read update status: ' + e.message;
+    $('data-tree-meta').textContent = $('data-filter-meta').textContent = 'unavailable';
+  }
+}
+
+function renderTreeData(t) {
+  const btn = $('btn-tree-update');
+  if (t.error) {
+    $('data-tree-meta').innerHTML = 'Have <b>' + (t.local || []).map(_verLabel).join(', ')
+      + '</b>. Could not reach upstream: ' + escHtml(t.error);
+    btn.disabled = true; btn.textContent = 'Upstream unreachable';
+    return;
+  }
+  const missing = t.missing || [];
+  $('data-tree-meta').innerHTML =
+      'Have <b>' + (t.local || []).map(_verLabel).join(', ') + '</b>'
+    + ' · newest upstream <b>' + _verLabel(t.latest_upstream) + '</b>'
+    + (missing.length ? ' · <span style="color:var(--gold)">missing '
+        + missing.map(_verLabel).join(', ') + '</span>'
+        : ' · <span style="color:var(--muted)">up to date</span>');
+  btn.disabled = !missing.length;
+  btn.textContent = missing.length
+    ? 'Fetch ' + missing.map(_verLabel).join(', ')
+    : 'Up to date';
+}
+
+function renderFilterData(f) {
+  const btn = $('btn-filter-update');
+  if (f.error) {
+    $('data-filter-meta').innerHTML = 'Could not reach upstream: ' + escHtml(f.error);
+    btn.disabled = true; btn.textContent = 'Upstream unreachable';
+    return;
+  }
+  const have = (f.local_tags || []).join(', ') || 'none';
+  $('data-filter-meta').innerHTML =
+      'Stock: <b>' + escHtml(have) + '</b> (' + (f.strictness || []).join(', ') + ')'
+    + ' · newest release <b>' + escHtml(f.latest_tag) + '</b> '
+    + '<span style="color:var(--muted)">(' + escHtml((f.latest_date || '').slice(0, 10)) + ')</span>'
+    + (f.up_to_date ? ' · <span style="color:var(--muted)">up to date</span>'
+                    : ' · <span style="color:var(--gold)">update available</span>')
+    + '<br><span style="color:var(--muted)">NeverSink version numbers are not '
+    + 'chronological — releases are ordered by date.</span>';
+  btn.disabled = !!f.up_to_date;
+  btn.textContent = f.up_to_date ? 'Up to date' : 'Fetch ' + f.latest_tag;
+  // Rebuilding needs spec.py + build_filter.py, which normally live on the
+  // workstation rather than the cockpit host. Say so instead of offering a
+  // checkbox that quietly does nothing.
+  const ws = f.workspace || {};
+  const cb = $('data-filter-build');
+  if (!ws.can_build) {
+    cb.checked = false; cb.disabled = true;
+    cb.parentElement.innerHTML = '<span style="color:var(--muted)">Fetch only — no '
+      + 'build workspace on this host, so the customised filter is not rebuilt. '
+      + 'Run <code>cd filters &amp;&amp; python3 build_filter.py &amp;&amp; ./deploy.sh</code> '
+      + 'on the workstation.</span>';
+  }
+}
+
+function renderBuildAudit(a) {
+  if (!a || a.error) { $('data-audit-meta').textContent = 'unavailable'; return; }
+  $('data-audit-meta').innerHTML =
+      'Newest tree we have: <b>' + _verLabel(a.latest_version) + '</b> · '
+    + a.stale_count + ' on an older tree · ' + a.disabled_count + ' disabled';
+  const rows = (a.builds || []).map(b => {
+    const bad = b.unknown_ids || b.unreachable;
+    const tag = b.disabled
+      ? '<span style="color:var(--red)">disabled</span>'
+      : (b.stale ? '<span style="color:var(--gold)">old tree</span>'
+                 : '<span style="color:var(--muted)">current</span>');
+    const detail = [
+      'tree ' + _verLabel(b.declared_version || b.rendered_version),
+      b.allocated + ' pts',
+      b.unknown_ids ? '<span style="color:var(--red)">' + b.unknown_ids + ' ids missing from this tree</span>' : '',
+      b.unreachable ? '<span style="color:var(--red)">' + b.unreachable + ' unreachable</span>' : '',
+      b.jewel_granted ? b.jewel_granted + ' jewel-granted' : '',
+      b.mirror_mismatch ? '<span style="color:var(--red)">mirror says ' + b.mirror_nodes + '</span>' : '',
+    ].filter(Boolean).join(' · ');
+    return '<div style="border-top:1px solid var(--border);padding:7px 0;display:flex;'
+      + 'gap:8px;align-items:flex-start">'
+      + '<div style="flex:1;min-width:0">'
+      + '<div><b>' + escHtml(b.label || b.id) + '</b> &nbsp;' + tag + '</div>'
+      + '<div style="color:var(--muted);font-size:10.5px">' + detail + '</div>'
+      + (b.disabled && b.disabled_reason
+          ? '<div style="color:var(--muted);font-size:10.5px">' + escHtml(b.disabled_reason) + '</div>' : '')
+      + '</div>'
+      + '<button onclick="verifyBuild(\'' + b.id + '\')" style="background:var(--panel-2);'
+      + 'color:var(--text);border:1px solid var(--border);border-radius:3px;padding:4px 9px;'
+      + 'font-size:10.5px;cursor:pointer">Verify</button>'
+      + '<button onclick="setBuildDisabled(\'' + b.id + '\',' + (b.disabled ? 'false' : 'true')
+      + ')" style="background:var(--panel-2);color:' + (b.disabled ? 'var(--gold)' : 'var(--text)')
+      + ';border:1px solid var(--border);border-radius:3px;padding:4px 9px;font-size:10.5px;'
+      + 'cursor:pointer">' + (b.disabled ? 'Re-enable' : 'Disable') + '</button>'
+      + '</div>';
+  }).join('');
+  $('data-audit-rows').innerHTML = rows || '<div style="color:var(--muted)">no builds</div>';
+  $('btn-disable-stale').disabled = !a.stale_count;
+}
+
+async function updateTreeData() {
+  const t = _dataStatus && _dataStatus.tree;
+  if (!t || !t.missing || !t.missing.length) return;
+  if (!confirm('Download passive tree data ' + t.missing.map(_verLabel).join(', ')
+      + ' from Path of Building Community?\n\nExisting trees are not touched, so '
+      + 'builds on older versions keep rendering correctly.')) return;
+  const btn = $('btn-tree-update'); btn.disabled = true; btn.textContent = 'Fetching…';
+  const out = $('data-tree-out'); out.style.display = 'block'; out.textContent = 'working…';
+  try {
+    const r = await api('/v2/api/data/tree/update', {method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify({})});
+    out.textContent = (r.message || '') + '\n\n'
+      + (r.fetched || []).map(f => '  ' + _verLabel(f.version) + ': ' + f.nodes.toLocaleString()
+          + ' nodes, ' + f.groups.toLocaleString() + ' groups, '
+          + f.string_ids.toLocaleString() + ' string ids, ' + f.bytes.toLocaleString() + ' bytes').join('\n')
+      + (r.failed && r.failed.length
+          ? '\n\nFAILED:\n' + r.failed.map(f => '  ' + f.version + ': ' + f.error).join('\n') : '');
+    _treeLayoutCache.clear();          // ids differ per version; drop cached layouts
+    await refreshDataStatus();
+  } catch (e) {
+    out.textContent = 'Failed: ' + e.message;
+  }
+}
+
+async function updateFilterData() {
+  const f = _dataStatus && _dataStatus.filter;
+  if (!f || !f.latest_tag) return;
+  const rebuild = $('data-filter-build').checked;
+  if (!confirm('Download NeverSink ' + f.latest_tag + ' ('
+      + (f.latest_date || '').slice(0, 10) + ') for '
+      + (f.strictness || []).join(', ') + '?'
+      + (rebuild ? '\n\nThe customised filter will then be rebuilt. The build '
+                 + 'refuses to write if spec.py names anything upstream renamed.' : '')
+      + '\n\nYour existing stock exports are kept, not replaced.')) return;
+  const btn = $('btn-filter-update'); btn.disabled = true; btn.textContent = 'Fetching…';
+  const out = $('data-filter-out'); out.style.display = 'block'; out.textContent = 'working…';
+  try {
+    const r = await api('/v2/api/data/filter/update', {method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({build: rebuild})});
+    let txt = (r.message || r.error || '') + '\n';
+    (r.fetched || []).forEach(x => { txt += '\n  ' + x.strictness + ': ' + x.file
+      + ' (VERSION ' + x.version + ', ' + x.rules + ' rules)'; });
+    (r.failed || []).forEach(x => { txt += '\n  FAILED ' + x.strictness + ': ' + x.error; });
+    if (r.superseded && r.superseded.length) {
+      txt += '\n\nOlder exports still in stock/ (the build globs the whole directory,'
+           + '\nso remove these when ready):\n  ' + r.superseded.join('\n  ');
+    }
+    if (r.build) txt += '\n\n--- rebuild ---\n' + r.build.output;
+    out.textContent = txt;
+    await refreshDataStatus();
+  } catch (e) {
+    out.textContent = 'Failed: ' + e.message;
+  }
+}
+
+async function setBuildDisabled(id, want) {
+  if (want && !confirm('Disable this build?\n\nNothing is deleted — it is a flag, and '
+      + 'Re-enable restores it exactly.')) return;
+  try {
+    const r = await api('/v2/api/builds/' + id + '/disabled', {method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({disabled: want,
+        reason: want ? 'Disabled manually from the data panel.' : ''})});
+    if (r.error) throw new Error(r.error);
+    await refreshDataStatus();
+    refreshDataBadge();
+  } catch (e) { $('data-err').textContent = e.message; }
+}
+
+async function disableStaleBuilds() {
+  if (!confirm('Disable every build whose tree version is older than the newest '
+      + 'tree data we have?\n\nNothing is deleted; each can be re-enabled after you '
+      + 'verify it.')) return;
+  try {
+    const r = await api('/v2/api/build-audit/disable-stale', {method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: '{}'});
+    $('data-err').textContent = r.message || '';
+    await refreshDataStatus();
+    refreshDataBadge();
+  } catch (e) { $('data-err').textContent = e.message; }
+}
+
+async function verifyBuild(id) {
+  try {
+    const r = await api('/v2/api/builds/' + id + '/verify');
+    if (r.error) throw new Error(r.error);
+    const a = r.audit, rep = r.report;
+    const lines = [
+      a.label,
+      'declared tree ' + _verLabel(a.declared_version || '(none)')
+        + ' · rendered with ' + _verLabel(a.rendered_version)
+        + (a.exact_tree === false ? '  <- not an exact match' : ''),
+      a.allocated + ' passives allocated',
+      rep.unknown_ids.length + ' node ids do not exist in that tree',
+      rep.unreachable.length + ' unreachable: '
+        + (rep.unreachable.slice(0, 8).map(u => u.name).join(', ') || 'none'),
+      rep.jewel_granted.length + ' explained by a radius jewel',
+      '',
+      rep.ok ? 'VALID — every passive exists and connects.'
+             : 'NOT VALID against this tree.',
+      '',
+      'variants:',
+      ...r.variants.map(v => '  ' + v.label + ' (' + _verLabel(v.declared_version || '-')
+        + '): ' + v.allocated + ' pts, ' + v.unknown_ids + ' missing ids, '
+        + v.unreachable + ' unreachable' + (v.valid ? '  ok' : '')),
+    ];
+    alert(lines.join('\n'));
+  } catch (e) { $('data-err').textContent = e.message; }
+}
+
+async function refreshDataBadge() {
+  try {
+    const a = await api('/v2/api/build-audit');
+    const n = (a.stale_count || 0) + (a.disabled_count || 0);
+    const b = $('data-badge');
+    b.style.display = n ? 'inline-block' : 'none';
+    b.textContent = n;
+  } catch { /* badge is cosmetic */ }
+}
 window.closeFiles = closeFiles;
 
 function humanSize(bytes) {

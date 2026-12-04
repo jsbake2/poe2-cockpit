@@ -16,7 +16,8 @@ import json
 import time
 from urllib.parse import quote
 
-from . import filter_validate, leveling, news, pob, profit, scanner, store, trade_stats, tree
+from . import (dataupdate, filter_validate, leveling, news, pob, profit,
+               scanner, store, trade_stats, tree)
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
@@ -51,6 +52,252 @@ async def get_tree_versions():
     return {"available": tree.available_versions(),
             "latest": tree.latest_version(),
             "default": tree.DEFAULT_TREE_VERSION}
+
+
+# --- Upstream data updates ------------------------------------------------
+# The passive tree and the NeverSink filter both come from upstream repos that
+# ship on their own schedule. These back the two update buttons in the UI so a
+# league-start refresh does not mean sshing into the server.
+
+@router.get("/api/data/status")
+async def data_status(request: Request):
+    """What upstream has vs what we have, for trees and filters."""
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    try:
+        t = dataupdate.tree_status()
+    except dataupdate.UpdateError as e:
+        t = {"error": str(e), "local": tree.available_versions(), "upstream": [],
+             "missing": [], "latest_upstream": "", "latest_local": tree.latest_version(),
+             "up_to_date": False}
+    try:
+        f = dataupdate.filter_status()
+    except dataupdate.UpdateError as e:
+        f = {"error": str(e), "local": {}, "local_tags": [], "releases": [],
+             "latest_tag": "", "latest_date": "", "up_to_date": False,
+             "strictness": []}
+    return {"tree": t, "filter": f}
+
+
+@router.post("/api/data/tree/update")
+async def data_tree_update(request: Request):
+    """Fetch passive-tree data. Body: {"versions": [...]} or {} for all missing."""
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    try:
+        status = dataupdate.tree_status()
+        wanted = [str(v) for v in (body.get("versions") or [])] or status["missing"]
+        if not wanted:
+            return {"ok": True, "fetched": [], "failed": [],
+                    "message": f"Already up to date ({', '.join(status['local'])})."}
+        fetched, failed = [], []
+        for v in wanted:
+            try:
+                fetched.append(dataupdate.tree_fetch(v))
+            except dataupdate.UpdateError as e:
+                failed.append({"version": v, "error": str(e)})
+    except dataupdate.UpdateError as e:
+        return JSONResponse({"error": str(e)}, status_code=502)
+    return {"ok": not failed, "fetched": fetched, "failed": failed,
+            "available": tree.available_versions(),
+            "message": (f"Fetched {', '.join(f['version'] for f in fetched)}. "
+                        "Hard-refresh to drop any cached layout."
+                        if fetched else "Nothing fetched.")}
+
+
+@router.post("/api/data/filter/update")
+async def data_filter_update(request: Request):
+    """Fetch NeverSink exports. Body: {"tag": "...", "build": true}.
+
+    Omitting the tag takes the newest release BY COMMIT DATE -- NeverSink's
+    version numbers are not chronological (0.52.0 predates 0.10.4a).
+    """
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    try:
+        status = dataupdate.filter_status()
+        tag = str(body.get("tag") or status["latest_tag"] or "")
+        if not tag:
+            return JSONResponse({"error": "could not determine a release to fetch"},
+                                status_code=502)
+        if tag in status["local"] and not body.get("force"):
+            return {"ok": True, "tag": tag, "fetched": [], "failed": [],
+                    "superseded": [], "already_had": True,
+                    "message": f"Already on {tag} — nothing to fetch."}
+        result = dataupdate.filter_fetch(tag, body.get("strictness"))
+    except dataupdate.UpdateError as e:
+        return JSONResponse({"error": str(e)}, status_code=502)
+
+    out = {"ok": not result["failed"], **result, "already_had": False}
+    if body.get("build") and result["fetched"]:
+        b = dataupdate.filter_build()
+        out["build"] = b
+        out["ok"] = out["ok"] and b["ok"]
+    out["message"] = (f"Fetched {tag}: "
+                      f"{', '.join(f['strictness'] for f in result['fetched'])}."
+                      if result["fetched"] else f"Nothing fetched for {tag}.")
+    return out
+
+
+# --- Build validity against the current tree ------------------------------
+
+def _active_variant_tree(b):
+    """The tree that actually represents this build.
+
+    Build.tree is a flat mirror of the active variant, kept so older endpoints
+    work without per-variant awareness. The mirror can drift (one build has 139
+    nodes flat against 159 in its active variant), so audit the variant and
+    report the disagreement rather than trusting the copy.
+    """
+    for v in (getattr(b, "build_variants", None) or []):
+        if v.id == getattr(b, "active_build_variant_id", None):
+            return v.tree, v.id
+    return getattr(b, "tree", None), ""
+
+
+def _build_tree_audit(b) -> dict:
+    """Staleness + allocation verdict for one build, against its own tree."""
+    t, variant_id = _active_variant_tree(b)
+    flat = getattr(b, "tree", None)
+    flat_n = len(list(getattr(flat, "nodes_planned", None)
+                      or getattr(flat, "nodes", None) or []))
+    declared = tree.normalize_version(getattr(t, "version", "") or "")
+    latest = tree.latest_version()
+    nodes = list(getattr(t, "nodes_planned", None) or getattr(t, "nodes", None) or [])
+    report = tree.verify_allocation(nodes, declared,
+                                    list(getattr(t, "jewels", None) or []))
+    return {
+        "id": b.id,
+        "label": b.label,
+        "disabled": bool(getattr(b, "disabled", False)),
+        "disabled_reason": getattr(b, "disabled_reason", ""),
+        "declared_version": declared,
+        "rendered_version": report["tree_version"],
+        "latest_version": latest,
+        "stale": bool(declared) and declared != latest,
+        "no_version": not declared,
+        "allocated": report["allocated"],
+        "unknown_ids": len(report["unknown_ids"]),
+        "unreachable": len(report["unreachable"]),
+        "jewel_granted": len(report["jewel_granted"]),
+        "valid": report["ok"],
+        "worst_unreachable": [u["name"] for u in report["unreachable"][:6]],
+        "variant_id": variant_id,
+        # Build.tree is supposed to mirror the active variant; say so when it
+        # does not, because every older endpoint reads the mirror.
+        "mirror_nodes": flat_n,
+        "mirror_mismatch": bool(variant_id) and flat_n != report["allocated"],
+    }
+
+
+@router.get("/api/build-audit")
+async def build_audit(request: Request):
+    """Which builds were made on an old game tree, and are they still valid."""
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    s = store.load()
+    rows = [_build_tree_audit(b) for b in s.builds.values()]
+    rows.sort(key=lambda r: (not r["stale"], r["label"] or ""))
+    return {"latest_version": tree.latest_version(),
+            "available": tree.available_versions(),
+            "builds": rows,
+            "stale_count": sum(1 for r in rows if r["stale"]),
+            "disabled_count": sum(1 for r in rows if r["disabled"])}
+
+
+@router.get("/api/builds/{build_id}/verify")
+async def verify_build(build_id: str, request: Request):
+    """Re-check one build's allocation. Optional ?v= to test another tree."""
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    s = store.load()
+    b = s.builds.get(build_id)
+    if not b:
+        return JSONResponse({"error": "unknown build"}, status_code=404)
+    against = request.query_params.get("v", "")
+    t = b.tree
+    nodes = list(t.nodes_planned or t.nodes or [])
+    declared = tree.normalize_version(t.version or "")
+    report = tree.verify_allocation(nodes, against or declared,
+                                    list(t.jewels or []))
+    variants = []
+    for v in (b.build_variants or []):
+        vt = v.tree
+        vr = tree.verify_allocation(
+            list(vt.nodes_planned or vt.nodes or []),
+            against or tree.normalize_version(vt.version or ""),
+            list(vt.jewels or []))
+        variants.append({"id": v.id, "label": v.label,
+                         "declared_version": tree.normalize_version(vt.version or ""),
+                         "allocated": vr["allocated"],
+                         "unknown_ids": len(vr["unknown_ids"]),
+                         "unreachable": len(vr["unreachable"]),
+                         "valid": vr["ok"]})
+    return {"audit": _build_tree_audit(b), "report": report, "variants": variants}
+
+
+@router.put("/api/builds/{build_id}/disabled")
+async def set_build_disabled(build_id: str, request: Request):
+    """Disable or re-enable a build. Body: {"disabled": bool, "reason": str}.
+
+    Disabling never touches the build's data -- it is a flag, so re-enabling
+    after checking the tree is lossless.
+    """
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    body = await request.json()
+    want = bool(body.get("disabled"))
+    s = store.load()
+    b = s.builds.get(build_id)
+    if not b:
+        return JSONResponse({"error": "unknown build"}, status_code=404)
+    b.disabled = want
+    b.disabled_reason = str(body.get("reason") or "").strip() if want else ""
+    store.save(s)
+    return {"ok": True, "id": build_id, "disabled": b.disabled,
+            "reason": b.disabled_reason, "audit": _build_tree_audit(b)}
+
+
+@router.post("/api/build-audit/disable-stale")
+async def disable_stale_builds(request: Request):
+    """Disable every build whose tree version is not the newest we have.
+
+    Bulk version of the per-build toggle, for the moment a new game tree lands
+    and every existing build is suddenly a version behind.
+    """
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    latest = tree.latest_version()
+    s = store.load()
+    changed = []
+    for b in s.builds.values():
+        declared = tree.normalize_version(getattr(b.tree, "version", "") or "")
+        if declared and declared != latest and not b.disabled:
+            b.disabled = True
+            b.disabled_reason = (f"Built on tree {declared.replace('_', '.')}; "
+                                 f"current is {latest.replace('_', '.')}. "
+                                 f"Re-import or verify before using.")
+            changed.append({"id": b.id, "label": b.label, "version": declared})
+    if changed:
+        store.save(s)
+    return {"ok": True, "latest_version": latest, "disabled": changed,
+            "message": (f"Disabled {len(changed)} build(s) on an older tree."
+                        if changed else "No builds are on an older tree.")}
 
 
 # --- Builds ---------------------------------------------------------------
@@ -1203,11 +1450,20 @@ async def build_profit_filter(request: Request):
                                          rare_items=rare_items)
     except FileNotFoundError as e:
         return JSONResponse({"error": str(e)}, status_code=400)
+    except profit.FilterValidationError as e:
+        # The filter the game has selected was left untouched on purpose.
+        return JSONResponse({
+            "error": str(e),
+            "dest_unchanged": True,
+            "errors": [{"line": i.line_no, "msg": i.msg, "text": i.line_text[:160]}
+                       for i in e.report.errors[:20]],
+        }, status_code=400)
     except Exception as e:
         return JSONResponse({"error": f"Build failed ({type(e).__name__}): {e}"}, status_code=500)
 
-    # Validate what we just wrote
-    report = filter_validate.validate_filter_file(dest)
+    # Validated before it was moved into place, so reuse that report rather
+    # than re-reading and re-parsing the file we just wrote.
+    report = info.pop("report", None) or filter_validate.validate_filter_file(dest)
     text = dest.read_text(encoding="utf-8")
     hierarchy = filter_validate.analyze_hierarchy(text)
 

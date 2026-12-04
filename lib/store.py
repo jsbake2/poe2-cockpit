@@ -100,6 +100,12 @@ class Build:
     imported_by: str = ""
     notes: str = ""
     stats: dict[str, float] = field(default_factory=dict)
+    # Builds made on an older game tree are disabled rather than deleted: node
+    # ids are renumbered between versions, so their allocation is misleading
+    # until re-imported. Set by the user or by the staleness check; `enabled`
+    # again once they have confirmed it still makes sense.
+    disabled: bool = False
+    disabled_reason: str = ""
     items: dict[str, StoredItem] = field(default_factory=dict)  # slot -> item
     tree: StoredTree = field(default_factory=StoredTree)
     skills: list[StoredSkill] = field(default_factory=list)

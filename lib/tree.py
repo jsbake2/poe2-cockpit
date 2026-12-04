@@ -468,3 +468,89 @@ def parse_socketed_jewels(spec_el, items_el) -> list[dict]:
             "mods": info["mods"],
         })
     return out
+
+
+# --- Allocation validity ---------------------------------------------------
+
+def verify_allocation(node_ids, version: str = "",
+                      jewels: list[dict] | None = None) -> dict:
+    """Check an allocation against a tree version and report what is wrong.
+
+    Used to decide whether a build imported on an older game tree still makes
+    sense. Three distinct failures matter and they mean different things:
+
+      * unknown ids   - the node does not exist in this tree at all. The build
+                        was made on a different version; ids were renumbered.
+      * unreachable   - the node exists but nothing connects it to the rest of
+                        the allocation and no jewel grants it.
+      * jewel-granted - disconnected but explained by a radius jewel
+                        ("From Nothing" and friends), which is legitimate.
+    """
+    used = resolve_version(version)
+    layout = load_layout(tree_path_for(version))
+    nodes = {n["id"]: n for n in layout["nodes"]}
+    by_name: dict[str, dict] = {}
+    for n in layout["nodes"]:
+        if n["name"] and n["name"] not in by_name:
+            by_name.setdefault(n["name"], n)
+
+    wanted = [int(i) for i in (node_ids or [])]
+    unknown = [i for i in wanted if i not in nodes]
+    alloc = {i for i in wanted if i in nodes}
+
+    adj: dict[int, set[int]] = {}
+    for e in layout["edges"]:
+        adj.setdefault(e["a"], set()).add(e["b"])
+        adj.setdefault(e["b"], set()).add(e["a"])
+
+    granting = []
+    for j in (jewels or []):
+        if not j.get("radius_of") or not j.get("radius_units"):
+            continue
+        centre = by_name.get(j["radius_of"]) or nodes.get(j.get("node_id"))
+        if centre:
+            granting.append((centre["x"], centre["y"], j["radius_units"]))
+
+    seen: set[int] = set()
+    islands: list[list[int]] = []
+    for a in alloc:
+        if a in seen:
+            continue
+        stack, comp = [a], []
+        seen.add(a)
+        while stack:
+            x = stack.pop()
+            comp.append(x)
+            for y in adj.get(x, ()):
+                if y in alloc and y not in seen:
+                    seen.add(y)
+                    stack.append(y)
+        islands.append(comp)
+    islands.sort(key=len, reverse=True)
+
+    granted, unreachable = [], []
+    for comp in islands[1:]:
+        # An ascendancy cluster is reached through its start, not by pathing.
+        if any(nodes[i].get("asc") or nodes[i]["kind"] == "ascendancy_start"
+               for i in comp):
+            continue
+        for i in comp:
+            n = nodes[i]
+            if any(math.hypot(n["x"] - gx, n["y"] - gy) <= r
+                   for gx, gy, r in granting):
+                granted.append({"id": i, "name": n["name"]})
+            else:
+                unreachable.append({"id": i, "name": n["name"], "kind": n["kind"]})
+
+    requested = normalize_version(version)
+    return {
+        "tree_version": used,
+        "requested_version": requested,
+        "exact_tree": (not requested) or requested == used,
+        "allocated": len(wanted),
+        "unknown_ids": unknown,
+        "islands": len(islands),
+        "jewel_granted": granted,
+        "unreachable": unreachable,
+        "ok": not unknown and not unreachable,
+    }
