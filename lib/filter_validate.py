@@ -28,6 +28,12 @@ CONDITION_KEYWORDS = {
     "HasEaterOfWorldsImplicit", "ArchnemesisMod", "UberBlightedMap",
     "BlightedMap", "ElderMap", "ShapedMap", "Replica", "Transfigured",
     "Sanctum", "HasTrialRelic", "HasSocketable",
+    # PoE2-only conditions (NeverSink PoE2 0.10.x). Without these the report
+    # is 100+ spurious "Unknown keyword" warnings on any current filter.
+    "WaystoneTier", "UnidentifiedItemTier", "BaseArmour", "BaseEvasion",
+    "BaseEnergyShield", "BaseWard", "BaseDefencePercentile", "AnyEnchantment",
+    "TwiceCorrupted", "AlwaysShow", "CorruptedMods", "SocketGroup",
+    "TransfiguredGem", "ItemCategory", "IsVaalUnique", "HasVaalUniqueMod",
 }
 ACTION_KEYWORDS = {
     "SetFontSize", "SetTextColor", "SetBorderColor", "SetBackgroundColor",
