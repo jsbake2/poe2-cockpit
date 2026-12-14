@@ -578,6 +578,22 @@
         </div>
 
         <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:12px">
+          <div style="color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Gem data</div>
+          <div id="data-gems-meta" style="color:var(--muted);font-size:11px;margin-bottom:8px">checking…</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button id="btn-gems-update" onclick="updateGemData()" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:7px 13px;font-size:11px;cursor:pointer">Fetch gem data</button>
+          </div>
+          <pre id="data-gems-out" style="display:none;margin:10px 0 0;padding:8px;background:#0a0806;border:1px solid var(--border);border-radius:3px;font-size:10.5px;max-height:160px;overflow:auto;white-space:pre-wrap"></pre>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:12px">
+          <div style="color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Guide builds</div>
+          <div id="data-guides-meta" style="color:var(--muted);font-size:11px;margin-bottom:8px">checking…</div>
+          <div id="data-guides-rows"></div>
+          <pre id="data-guides-out" style="display:none;margin:10px 0 0;padding:8px;background:#0a0806;border:1px solid var(--border);border-radius:3px;font-size:10.5px;max-height:220px;overflow:auto;white-space:pre-wrap"></pre>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-bottom:12px">
           <div style="color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Loot filter (NeverSink)</div>
           <div id="data-filter-meta" style="color:var(--muted);font-size:11px;margin-bottom:8px">checking…</div>
           <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:8px">
@@ -3229,7 +3245,8 @@ function closeData() { $('data-modal').classList.remove('open'); }
 const _verLabel = v => String(v || '').replace(/_/g, '.');
 
 async function refreshDataStatus(force) {
-  if (force) { $('data-tree-out').style.display = 'none'; $('data-filter-out').style.display = 'none'; }
+  if (force) { $('data-tree-out').style.display = 'none'; $('data-filter-out').style.display = 'none';
+               $('data-gems-out').style.display = 'none'; $('data-guides-out').style.display = 'none'; }
   $('data-tree-meta').textContent = 'checking…';
   $('data-filter-meta').textContent = 'checking…';
   try {
@@ -3242,6 +3259,8 @@ async function refreshDataStatus(force) {
     renderTreeData(st.tree);
     renderFilterData(st.filter);
     renderBuildAudit(audit);
+    renderGemData(st.gems || {});
+    renderGuides(st.guides || [], st.gems || {});
   } catch (e) {
     $('data-err').textContent = 'Could not read update status: ' + e.message;
     $('data-tree-meta').textContent = $('data-filter-meta').textContent = 'unavailable';
@@ -3339,6 +3358,103 @@ function renderBuildAudit(a) {
   }).join('');
   $('data-audit-rows').innerHTML = rows || '<div style="color:var(--muted)">no builds</div>';
   $('btn-disable-stale').disabled = !a.stale_count;
+}
+
+function renderGemData(g) {
+  const btn = $('btn-gems-update');
+  $('data-gems-meta').innerHTML = g.have
+    ? '<b>' + g.count.toLocaleString() + '</b> gems · fetched '
+      + escHtml((g.fetched_at || '').slice(0, 10))
+      + '<br><span style="color:var(--muted)">Maps gem names to the metadata paths '
+      + 'the in-game planner needs. Only guide builds use it — a PoB import carries '
+      + 'its own.</span>'
+    : '<span style="color:var(--gold)">not fetched</span>'
+      + '<br><span style="color:var(--muted)">Needed before a guide can be imported '
+      + 'as a build.</span>';
+  btn.textContent = g.have ? 'Re-fetch' : 'Fetch gem data';
+}
+
+function renderGuides(guides, gemStatus) {
+  if (!guides.length) {
+    $('data-guides-meta').innerHTML = '<span style="color:var(--muted)">No guides in '
+      + 'data/guides/. A guide is a build written as notable and gem names per level '
+      + 'band, for a patch too new to have a PoB export.</span>';
+    $('data-guides-rows').innerHTML = '';
+    return;
+  }
+  $('data-guides-meta').innerHTML = guides.length + ' guide(s) on disk'
+    + '<br><span style="color:var(--muted)">Re-importing updates the same build in '
+    + 'place, keeping its id, links and trade variants.</span>';
+  $('data-guides-rows').innerHTML = guides.map(g =>
+      '<div style="border-top:1px solid var(--border);padding:7px 0;display:flex;'
+    + 'gap:8px;align-items:center">'
+    + '<div style="flex:1;min-width:0"><b>' + escHtml(g.label) + '</b>'
+    + '<div style="color:var(--muted);font-size:10.5px">' + escHtml(g.id) + ' · '
+    + g.stages + ' level bands · '
+    + (g.build_id ? 'imported' : '<span style="color:var(--gold)">not imported</span>')
+    + '</div></div>'
+    + '<button onclick="importGuide(\'' + g.id + '\')" '
+    + (gemStatus.have ? '' : 'disabled title="needs gem data" ')
+    + 'style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);'
+    + 'border-radius:3px;padding:4px 9px;font-size:10.5px;cursor:pointer">'
+    + (g.build_id ? 'Re-import' : 'Import') + '</button>'
+    + '</div>').join('');
+}
+
+async function updateGemData() {
+  const btn = $('btn-gems-update'); btn.disabled = true; btn.textContent = 'Fetching…';
+  const out = $('data-gems-out'); out.style.display = 'block'; out.textContent = 'working…';
+  try {
+    const r = await api('/v2/api/data/gems/update', {method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: '{}'});
+    out.textContent = (r.message || r.error || '')
+      + (r.duplicate_names ? '\n' + r.duplicate_names + ' duplicate display name(s) skipped.' : '');
+    await refreshDataStatus();
+  } catch (e) {
+    out.textContent = 'Failed: ' + e.message;
+  }
+  btn.disabled = false;
+}
+
+async function importGuide(id) {
+  const out = $('data-guides-out'); out.style.display = 'block'; out.textContent = 'working…';
+  try {
+    const r = await api('/v2/api/guides/' + encodeURIComponent(id) + '/import',
+      {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'});
+    const rep = r.report || {};
+    let txt = (r.created ? 'Created ' : 'Updated ') + r.label + ' (' + r.build_id + ')'
+      + '\ntree ' + rep.tree_version + ', quest points assumed '
+      + rep.quest_points_assumed + '\n';
+    (rep.stages || []).forEach(st => {
+      txt += '\n  ' + st.label.padEnd(18) + ' to L' + String(st.level_to).padEnd(4)
+           + st.passives + ' passives, ' + st.points_spent + '/'
+           + st.points_available + ' points, ' + st.skills + ' skills, '
+           + st.gear_slots + ' gear slots'
+           + (st.over_budget ? '  OVER BY ' + st.over_budget : '');
+    });
+    // What the guide says that this patch does not have is the finding, so it
+    // goes last where it is read, not buried above the stage table.
+    const miss = (rep.missing_notables || []).map(m =>
+        '  notable not in this tree: ' + m.name
+      + (m.suggestions && m.suggestions.length ? '  (did you mean: ' + m.suggestions.join(', ') + ')' : ''));
+    const bad = (rep.unknown_gems || []).map(g =>
+        '  not a gem in this patch: ' + g.name + ' on ' + g.skill
+      + (g.suggestions && g.suggestions.length ? '  (did you mean: ' + g.suggestions.join(', ') + ')' : ''));
+    const unreach = (rep.unreachable_notables || []).map(m => '  nothing connects to: ' + m.name);
+    const slots = (rep.unknown_slots || []).map(x => '  gear slot not recognised: ' + x.slot);
+    const problems = miss.concat(unreach, bad, slots);
+    txt += problems.length ? '\n\n' + problems.join('\n')
+                           : '\n\nEvery notable and gem resolved against this patch.';
+    const renamed = rep.renamed_gems || [];
+    if (renamed.length) {
+      const pairs = [...new Set(renamed.map(g => g.from + ' -> ' + g.to))];
+      txt += '\n\nGem names corrected to the game spelling:\n  ' + pairs.join('\n  ');
+    }
+    out.textContent = txt;
+    await Promise.all([refreshDataStatus(), refreshBuilds()]);
+  } catch (e) {
+    out.textContent = 'Failed: ' + e.message;
+  }
 }
 
 async function updateTreeData() {

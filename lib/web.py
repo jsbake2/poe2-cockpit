@@ -16,8 +16,8 @@ import json
 import time
 from urllib.parse import quote
 
-from . import (buildfile, dataupdate, filter_validate, leveling, news,
-               pob, profit, scanner, store, trade_stats, tree)
+from . import (buildfile, dataupdate, filter_validate, gems, guide, leveling,
+               news, pob, profit, scanner, store, trade_stats, tree)
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
@@ -77,7 +77,8 @@ async def data_status(request: Request):
         f = {"error": str(e), "local": {}, "local_tags": [], "releases": [],
              "latest_tag": "", "latest_date": "", "up_to_date": False,
              "strictness": []}
-    return {"tree": t, "filter": f}
+    return {"tree": t, "filter": f, "gems": dataupdate.gem_status(),
+            "guides": guide.available()}
 
 
 @router.post("/api/data/tree/update")
@@ -148,6 +149,65 @@ async def data_filter_update(request: Request):
                       f"{', '.join(f['strictness'] for f in result['fetched'])}."
                       if result["fetched"] else f"Nothing fetched for {tag}.")
     return out
+
+
+@router.post("/api/data/gems/update")
+async def data_gems_update(request: Request):
+    """Fetch gem data. Needed to resolve gem names for guide builds."""
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "jbaker-only"}, status_code=403)
+    try:
+        result = dataupdate.gem_fetch()
+    except dataupdate.UpdateError as e:
+        return JSONResponse({"error": str(e)}, status_code=502)
+    return {"ok": True, **result,
+            "message": (f"{result['gems']} gems "
+                        f"({result['actives']} skills, {result['supports']} supports).")}
+
+
+# --- Guide builds ---------------------------------------------------------
+
+@router.get("/api/guides")
+async def list_guides(request: Request):
+    """Written guides on disk, importable as builds."""
+    _require_user(request)
+    s = store.load()
+    imported = {getattr(b, "source_guide", ""): b.id for b in s.builds.values()
+                if getattr(b, "source_guide", "")}
+    return {"guides": [{**g, "build_id": imported.get(g["id"], "")}
+                       for g in guide.available()],
+            "gems_available": gems.available()}
+
+
+@router.post("/api/guides/{guide_id}/import")
+async def import_guide_build(guide_id: str, request: Request):
+    """Import or re-import one guide. Re-import updates the build in place.
+
+    The report matters as much as the build: a guide written against a patch
+    three days old names notables and gems that may not exist, and those are
+    reported rather than dropped.
+    """
+    user = _require_user(request)
+    if user != "jbaker":
+        return JSONResponse({"error": "import is jbaker-only"}, status_code=403)
+    if not gems.available():
+        return JSONResponse(
+            {"error": "no gem data yet — update it from Game Data first"},
+            status_code=409)
+    try:
+        spec = guide.load_spec(guide_id)
+        made = guide.upsert(spec, imported_by=user)
+    except guide.GuideError as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+    b, rep = made["build"], made["report"]
+    return {"ok": True, "build_id": b.id, "label": b.label,
+            "created": made["created"],
+            "variants": [{"id": v.id, "label": v.label} for v in b.build_variants],
+            "report": {k: rep[k] for k in
+                       ("stages", "missing_notables", "unreachable_notables",
+                        "unknown_gems", "renamed_gems", "unknown_slots",
+                        "tree_version", "quest_points_assumed")}}
 
 
 # --- Build validity against the current tree ------------------------------
