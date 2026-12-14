@@ -6,7 +6,7 @@
   "tree_version": "1_0",
   "phase": "both",
   "active_stage": "v5",
-  "notes": "Impale-trap Infiltrator for PoE2 1.0. Stack Impales with Shrapnel/Cluster Trap, extract them with Freezing Trap and Dart Traps, consume Freeze with Concussive Trap. Trap weapon grants Shrapnel Trap free; dagger on weapon swap is only there to hold Shroud. Compiled from six day-1-3 guides, then checked node by node against the 1.0 tree and gem data.",
+  "notes": "Physical impale-trap Infiltrator for PoE2 1.0. Shrapnel and Cluster Trap stack Impales, Dart Traps extract them automatically whenever a trap detonates, Null Trap clears. Levels 1-51 use the freeze loop (Freezing Trap into Concussive Trap) because that is what carries the campaign; from 52 the build is the one the poe.ninja ladder runs (5,983 Cluster Trap Infiltrators, 21 level 93-96 characters decoded, 2026-12-14). Trap weapon grants Shrapnel Trap free; daggers on the swap hold Shroud and the Intelligence for Despair.",
   "scanner_keywords": [
     "infiltrator",
     "trap",
@@ -527,43 +527,45 @@
       "level_to": 100,
       "main_skill": "Cluster Trap",
       "notables": [
-        "Tenfold Attacks",
-        "Thin Ice",
-        "Heavy Frost",
-        "Blinding Strike",
-        "Stripped Defences",
-        "Overexposure",
-        "Vivisection",
         "Lasting Anguish",
         "Torturer's Thrill",
-        "Stormbreaker",
-        "Distracted Target",
-        "Vile Wounds",
-        "Careful Planning"
+        "Vivisection",
+        "Stylebender",
+        "Staggering Palm",
+        "Frantic Reach",
+        "Tenfold Attacks",
+        "Blinding Strike",
+        "Conservative Casting",
+        "Spectral Ward",
+        "Mindful Awareness",
+        "Honed Blade",
+        "Shuriken"
       ],
       "ascendancy_notables": [
-        "The Grand Heist",
-        "Target: Maligaro's Workshop"
+        "Target: Maligaro's Workshop",
+        "The Grand Heist"
       ],
-      "notes": "Cluster Trap replaces Concussive Trap as the Impale applicator (15+ Impales), Electrocution Trap electrifies the stack, Dart Traps with Living Lightning II extract it. Null Trap clears packs. The seven notables past the written guide's list are what the spare ~30 points buy: Vivisection (+5 max Impales) and Lasting Anguish (extra extraction) scale the whole payoff, Stormbreaker and Vile Wounds are near-unconditional with freeze plus electrocute up, and Distracted Target pays off both Blind and Detonate's Ambush. The Grand Heist is a choice of one reward, not a package: Maligaro's Perfection (item), Izaro's Prototype (totem) or Cadigan's Masterwork.",
+      "notes": "The ladder's build, not a guide's. Throw Shrapnel Trap and Cluster Trap to stack Impales (cap 20, 25 with Vivisection, 27 with Shuriken); every detonation triggers Dart Traps, which poison and extract the stack. A hit that applies Impale can never extract it, which is why Dart Traps are not optional. Null Trap clears packs, Despair and Contingency Plan go down on bosses. All physical, no crit: Brutality II and Heft on both impale traps, Concentrated Area on Cluster Trap, Magnified Area II on Shrapnel Trap. Living Lightning II only works if you deal lightning damage, so one ring or the gloves need flat lightning. The Grand Heist reward is Cadigan's Masterwork, the common pick. The freeze skills are gone from here on: Freezing Trap is on 21% of Cluster Trap Infiltrators, Concussive Trap 15%, Electrocution Trap 4%. The tree is 107 of 123 points; the spare points are jewel sockets first (the pack takes two or three), then Blur and Subterfuge Mask for defence.",
       "skills": [
         {
           "label": "Cluster Trap",
           "gems": [
             "Cluster Trap",
             "Brutality II",
-            "Magnified Area II",
-            "Rapid Attacks I",
-            "Ricochet I",
-            "Rearm I"
+            "Concentrated Area",
+            "Rearm II",
+            "Heft",
+            "Close Combat II"
           ]
         },
         {
-          "label": "Electrocution Trap",
+          "label": "Shrapnel Trap",
           "gems": [
-            "Electrocution Trap",
-            "Magnified Area II",
-            "Rearm I"
+            "Shrapnel Trap",
+            "Brutality II",
+            "Heft",
+            "Rearm II",
+            "Magnified Area II"
           ]
         },
         {
@@ -571,36 +573,19 @@
           "gems": [
             "Dart Traps",
             "Living Lightning II",
-            "Chain II",
-            "Fork"
+            "Ricochet II",
+            "Excision",
+            "Chain III"
           ]
         },
         {
           "label": "Null Trap",
           "gems": [
             "Null Trap",
-            "Magnified Area II",
-            "Brutality II"
-          ]
-        },
-        {
-          "label": "Freezing Trap",
-          "gems": [
-            "Freezing Trap",
-            "Ice Bite II",
-            "Freeze",
-            "Magnified Area II",
-            "Elemental Penetration"
-          ]
-        },
-        {
-          "label": "Concussive Trap",
-          "gems": [
-            "Concussive Trap",
-            "Cold Attunement",
-            "Concentrated Area",
-            "Elemental Focus",
-            "Frozen Spite"
+            "Chaos Attunement",
+            "Brutality II",
+            "Rearm II",
+            "Magnified Area II"
           ]
         },
         {
@@ -608,35 +593,49 @@
           "gems": [
             "Shroud",
             "Conceal",
-            "Second Wind II"
+            "Rapid Attacks II",
+            "Cooldown Recovery II"
           ]
         },
         {
-          "label": "Detonate",
+          "label": "Contingency Plan",
           "gems": [
-            "Detonate"
+            "Contingency Plan",
+            "Prolonged Duration II",
+            "Cooldown Recovery II"
           ]
         },
         {
           "label": "Curse",
           "gems": [
             "Despair",
-            "Focused Curse"
+            "Heightened Curse",
+            "Efficiency II",
+            "Prolonged Duration II"
           ]
         },
         {
-          "label": "Spirit reservation",
+          "label": "Spirit: Scrap Collector",
           "gems": [
-            "Herald of Ice",
-            "Magnified Area II",
-            "Cold Attunement"
+            "Scrap Collector"
           ]
         },
         {
-          "label": "Spirit reservation 2",
+          "label": "Spirit: Ghost Dance",
           "gems": [
-            "Scrap Collector",
+            "Ghost Dance"
+          ]
+        },
+        {
+          "label": "Spirit: Wind Dancer",
+          "gems": [
             "Wind Dancer"
+          ]
+        },
+        {
+          "label": "Grand Heist reward",
+          "gems": [
+            "Cadigan's Masterwork"
           ]
         }
       ],
@@ -644,64 +643,67 @@
         "Weapon 1": {
           "base": "Masterwork Trap",
           "mods": [
-            "+1 to Trap Limit (implicit)",
-            "Increased Physical Damage",
-            "High flat Physical Damage to Attacks",
-            "+ to Level of all Trap Skills",
-            "Attack Speed",
-            "Adds Cold Damage to Attacks"
+            "+1 to Trap Limit (implicit) — Lethal, Jaw and Mechanised Trap are equally common; buy on physical damage",
+            "Increased Physical Damage (on 20 of 20 top trappers)",
+            "Adds Physical Damage",
+            "+3 to Level of all Attack Skills (Perfect Essence of Battle; also levels Dart Traps)",
+            "Two Iron Runes: 40% increased Physical Damage",
+            "Accuracy Rating",
+            "Mana gained on kill"
           ]
         },
         "Weapon 1 Swap": {
           "base": "Dagger",
           "mods": [
-            "Any dagger — it only has to hold Shroud"
+            "Holds Shroud; most top trappers carry two daggers",
+            "Intelligence for Despair"
           ]
         },
         "Helmet": {
-          "base": "Evasion/Energy Shield helmet",
+          "base": "Energy Shield tiara",
           "mods": [
+            "Maximum Energy Shield",
             "Maximum Life",
             "Elemental Resistances",
-            "Energy Shield"
+            "Intelligence"
           ]
         },
         "Body Armour": {
-          "base": "Evasion/Energy Shield body",
+          "base": "Evasion/Energy Shield jacket",
           "mods": [
-            "Maximum Life",
+            "Evasion Rating",
+            "Increased Evasion and Energy Shield",
+            "Maximum Energy Shield",
             "Elemental Resistances",
-            "Evasion and Energy Shield",
-            "Chaos Resistance"
+            "Deflection Rating from Evasion"
           ]
         },
         "Gloves": {
           "base": "Gloves",
           "mods": [
             "Adds Physical Damage to Attacks",
-            "Adds Cold Damage to Attacks",
-            "Attack Speed",
-            "Trap Throwing Speed",
-            "Maximum Life"
+            "Adds Lightning Damage to Attacks (enables Living Lightning)",
+            "Maximum Life",
+            "Elemental Resistances"
           ]
         },
         "Boots": {
-          "base": "Boots",
+          "base": "Evasion/Energy Shield boots",
           "mods": [
-            "30%+ Movement Speed",
+            "Movement Speed",
             "Maximum Life",
             "Elemental Resistances",
-            "Cooldown Recovery Rate"
+            "Cooldown Recovery Rate (rune)"
           ]
         },
         "Amulet": {
           "base": "Amulet",
           "mods": [
-            "+1 to Level of all Trap Skills",
+            "+ to Level of all Trap Skills (on 19 of 21)",
+            "Increased maximum Energy Shield",
             "Spirit",
-            "Maximum Life",
             "Attributes",
-            "Cooldown Recovery Rate"
+            "Elemental Resistances"
           ]
         },
         "Belt": {
@@ -709,8 +711,8 @@
           "mods": [
             "Maximum Life",
             "Elemental Resistances",
-            "Cooldown Recovery Rate",
-            "Charm charges"
+            "Strength (Brutality II and Heft need 100)",
+            "Charm slots"
           ]
         },
         "Ring 1": {
@@ -724,9 +726,10 @@
         "Ring 2": {
           "base": "Ring",
           "mods": [
-            "Adds Cold Damage to Attacks",
+            "Adds Physical Damage to Attacks",
+            "Adds Lightning Damage to Attacks",
             "Maximum Life",
-            "Chaos Resistance"
+            "Elemental Resistances"
           ]
         }
       }

@@ -15,6 +15,15 @@ cockpit_build: "Shadow — Trap Infiltrator (5 level bands, imported from trap-i
 
 > **Status:** PoE2 1.0 launched Dec 11, 2026. Compiled from 6 written guides plus day-1–3 video, then **checked line by line against the 1.0 passive tree, gem table and base-item data** that Path of Building generates from the game's own files. Anything marked *(verified)* comes from that data. Anything marked *(community)* is a claim from a guide or stream that the data cannot confirm. Anything marked *(test)* is something the data suggests and nobody has written up yet.
 
+## Endgame revised from the ladder (2026-12-14)
+
+The 52+ build below is what the poe.ninja ladder runs, not what any guide says: usage tables for 5,983 Cluster Trap Infiltrators and the decoded characters of 21 level 93–96 trappers. Full numbers are in `trap-infiltrator-ladder-research.md`. Where a guide and the ladder disagree, the ladder wins.
+
+- The freeze loop (Freezing → Concussive → Electrocution Trap) is a **levelling** engine. At endgame it is on 21% / 15% / 4% of trappers.
+- Endgame is **physical, non-crit**: Shrapnel + Cluster Trap stack Impales, Dart Traps extract them.
+- Eight notables this guide used to recommend are taken by almost nobody and are gone: Thin Ice, Heavy Frost, Overexposure, Stripped Defences, Stormbreaker, Vile Wounds, Distracted Target, Careful Planning.
+- Spike Trap is a levelling base. No top trapper uses it at endgame.
+
 ## What checking against 1.0 data changed
 
 Six things in the day-3 compilation were wrong or incomplete. They are fixed below, and listed here because they change what you press and buy.
@@ -25,7 +34,7 @@ Six things in the day-3 compilation were wrong or incomplete. They are fixed bel
 | **Cold Penetration** support on Freezing Trap and Herald of Ice | Not a 1.0 gem *(verified)*. The gem is **Elemental Penetration** | A support that does not exist is a dead link in the plan. |
 | **Blind I** support on Shrapnel Trap | The gem is **Blindside**, and it *"cannot itself inflict Blind"* *(verified)* | It gives crit-vs-blinded, and 1.0 cut generic crit. On a non-crit trap build it is close to a wasted socket — see §7. |
 | **The Grand Heist** grants "Maligaro's Perfection + a hazard-triggering totem" | It is a **3-way choice** *(verified)*: Maligaro's Perfection (item), Izaro's Prototype (totem skill), or Cadigan's Masterwork | You get exactly one. Picking is a real decision, not a bundle. |
-| **Specialty Sapper** = "traps consume Freeze an extra time" | Freeze **and Electrocute**, plus 10% Surpassing chance to Rearm *(verified)* | This is the node that makes Electrocution Trap worth a socket, not just the freeze loop. |
+| **Specialty Sapper** = "traps consume Freeze an extra time" | Freeze **and Electrocute**, plus 10% Surpassing chance to Rearm *(verified)* | The rearm chance is why the ladder still takes it (19 of 21); the electrocute half goes unused at endgame. |
 | "Any trap base works; pick on damage rolls" | Trap implicits differ enormously *(verified)* — one of them literally adds an Impale per hit | See the base table in §6. This is the biggest single upgrade in the guide. |
 
 The written tree also **underspends by about 30 points at level 100** (93 of ~123). §5 spends them.
@@ -36,9 +45,9 @@ The written tree also **underspends by about 30 points at level 100** (93 of ~12
 
 - **Class:** Shadow → **Infiltrator**
 - **Weapon set 1:** Trap (two-hand). *Every* trap base grants Shrapnel Trap as an implicit *(verified)*, so the skill is free from level 1.
-- **Weapon set 2:** any dagger — it exists only to hold **Shroud**.
+- **Weapon set 2:** daggers — they hold **Shroud** and the Intelligence for Despair.
 - **Campaign engine (1–51):** Shrapnel Trap (Impale) → Freezing Trap (freeze + extract Impales) → Concussive Trap (consumes Freeze, bursts) → Shroud (resets a trap cooldown).
-- **Endgame engine (52+):** Cluster Trap (15+ Impales) → Electrocution Trap (electrifies the stack) → Dart Traps + Living Lightning II (auto-extract). Null Trap clears packs.
+- **Endgame engine (52+):** Shrapnel Trap + Cluster Trap (stack Impales) → Dart Traps (auto-extract on every detonation). Null Trap clears packs. Physical, no crit.
 - **Scale:** % phys and flat phys on the trap, +trap skill levels, flat damage on gloves/rings, cooldown recovery, freeze buildup, max Impales.
 - **Defence:** Evasion/ES, life, capped res, with Blind + Freeze + Stealth as layers.
 - **In the cockpit:** build *Shadow — Trap Infiltrator*, five level bands, exports as one `.build` for the in-game planner. See §12.
@@ -164,39 +173,35 @@ Act 1 → 14 · Act 2 → 28 · Act 3 → 42 · Act 4+ → 50 · Maps → 65 · 
 
 ## 4. Endgame Setup (52+)
 
+Usage figures are the share of 5,983 Cluster Trap Infiltrators on poe.ninja, 2026-12-14.
+
 ### Skill bar
 
-| Skill | Role | Supports |
-|---|---|---|
-| **Cluster Trap** | Main Impale applicator / boss damage | Brutality II, Magnified Area II, Rapid Attacks I, Ricochet I, Rearm I |
-| **Electrocution Trap** | Electrifies the Impale stack | Magnified Area II, Rearm I (Living Lightning II if not on Darts) |
-| **Dart Traps** (ascendancy) | Auto-extracts Impales on hazard detonation | Living Lightning II, Chain II, Fork |
-| **Null Trap** | Pack clear — Remnant/darkness chain explosions | Magnified Area II, Brutality II |
-| **Freezing Trap** | Freeze/extract on bosses, backup clear | Ice Bite II, Freeze, Magnified Area II, Elemental Penetration |
-| **Concussive Trap** | Frozen-target nuke | Cold Attunement, Concentrated Area, Elemental Focus, Frozen Spite |
-| **Shroud** (dagger set) | Mobility, Stealth, cooldown reset, Darkness | Conceal, Second Wind II |
-| **Detonate** | Fires all traps from Stealth as an Ambush | — |
-| **Despair** | Curse (after the 3rd ascendancy) | Focused Curse |
+| Skill | Used by | Role | Supports |
+|---|---|---|---|
+| **Cluster Trap** | 100% | Impale stacker, boss damage | Brutality II, Concentrated Area, Rearm II, Heft, then Close Combat II |
+| **Shrapnel Trap** | 98% | Impale stacker, clear | Brutality II, Heft, Rearm II, Magnified Area II (Multitrap as a fifth) |
+| **Dart Traps** (ascendancy) | 96% | Fires on every trap detonation; poisons and extracts Impales | Living Lightning II, Ricochet II, Excision, Chain III |
+| **Null Trap** | 69% | Pack clear (chaos) | Chaos Attunement, Brutality II, Rearm II, Magnified Area II |
+| **Shroud** (dagger set) | 93% | Stealth, mobility, a trap cooldown back | Conceal, Rapid Attacks II, Cooldown Recovery II |
+| **Contingency Plan** | 77% | Boss buff | Prolonged Duration II, Cooldown Recovery II |
+| **Despair** | 72% | Curse | Heightened Curse, Efficiency II, Prolonged Duration II |
+
+Brutality II and Heft need 100 Strength; Concentrated Area, Chaos Attunement and Living Lightning II need 100 Intelligence.
+
+**Living Lightning II does nothing unless you deal lightning damage.** Put flat lightning on one ring or the gloves.
 
 ### Spirit
-- **Herald of Ice** — 30 Spirit (clear; procs off trap hits)
-- **Scrap Collector + Wind Dancer** — 60 Spirit combined
-- Overwhelming Presence if Spirit allows (more reliable freeze)
+- **Scrap Collector** (84%), **Ghost Dance** (82%), **Wind Dancer** (72%)
+- **Cadigan's Masterwork** — the Grand Heist reward most trappers take
 
-### Mapping
-- **Normal packs:** Null Trap (+ Herald of Ice chains)
-- **Rares:** 1× Cluster Trap + 1× Electrocution Trap
-- **Dense content (breach/ritual):** Stealth in, lay two Cluster sets across the centre, break Stealth → chain detonation
+### How it plays
+- **Packs:** Shrapnel Trap or Null Trap. Dart Traps fire on their own.
+- **Rares and bosses:** Despair and Contingency Plan down, then Shrapnel Trap and Cluster Trap on cooldown. Each detonation triggers Dart Traps, which extract the Impales the last throw left.
+- A hit that applies Impale cannot extract it, so Cluster and Shrapnel never cash in their own stacks — Dart Traps do.
 
-### Bossing
-1. Pre-place Cluster Traps where the boss will be (before it spawns or phases).
-2. **Cluster Trap** → **Despair** → **Electrocution Trap**.
-3. Dart Traps auto-extract; repeat Cluster → Electrocution.
-4. Add **Freezing Trap → Concussive** when freeze windows open.
-5. Use the decoy to pull aggro; save Shroud/Stealth for burst windows and add waves.
-
-### The rest of the 1.0 trap menu
-Not in any guide yet, but these exist *(verified)*: **Poison Trap** (fire/chaos/duration, tier 7), **Weaver's Trap** (tier 13, tagged **Meta** — which is why day-1 streamers flagged it), **Trail of Caltrops** (persistent hazard), **Contingency Plan** (trap/duration buff). Weaver's Trap being a meta gem rather than a damage skill is worth an hour of testing at 52+ *(test)*.
+### What the pack does not run
+Freezing Trap 21%, Detonate 18%, Concussive Trap 15%, Electrocution Trap 4%, the Impale support gem 2% of Cluster Traps. **Weaver's Trap** (29%) is the one growing alternative: a Meta gem that throws its socketed traps together, usually Fire Trap and Cluster Trap.
 
 ---
 
@@ -230,21 +235,27 @@ Comfortably inside the budget at every band, which means the bands are not the c
 
 Take Engineering Enigma + Catalytic Trigger + Specialty Sapper as early as you can reach them. Devastating Devices and Prospero's Pact both reward placing traps in a deliberate order before breaking Stealth, which is worth doing on purpose.
 
-### Spending the ~30 points the written guide leaves unspent
+### The endgame tree is the ladder's tree
 
-Costed from the endgame allocation, cheapest first *(verified)*:
+Notables taken by the 21 decoded level 93–96 trappers, beyond the levelling path above:
 
-| Points | Notable | Effect |
+| Taken by | Notable | Effect *(verified)* |
 |---|---|---|
-| +2 | **Vivisection** | You can apply **+5 Maximum Impales** |
-| +3 | **Lasting Anguish** | 25% Surpassing chance to extract an additional Impale; targets lose 20% life regen per Impale extracted recently |
-| +4 | **Torturer's Thrill** | +4% Impale magnitude per Impale extracted in the past 8s, up to 40% |
-| +2 | **Stormbreaker** | 20% increased damage **for each type of Elemental Ailment** on the enemy |
-| +4 | **Distracted Target** | 20% increased damage against Blinded enemies **and** 20% with Ambushing skills (Detonate) |
-| +6 | **Vile Wounds** | 33% increased damage against enemies affected by Ailments |
-| +6 | **Careful Planning** | Larger version of the Stealth-order trap bonus |
+| 21 | **Lasting Anguish** | 25% Surpassing chance to extract an additional Impale |
+| 20 | **Torturer's Thrill** | 4% Impale Magnitude per Impale extracted recently, up to 40% |
+| 20 | **Spectral Ward** | Energy Shield from body-armour Evasion |
+| 20 | **Mindful Awareness** | 24% Evasion, 24% maximum Energy Shield |
+| 18 | **Stylebender** | 25% Physical Damage, more Armour Break, +10 Strength |
+| 17 | **Vivisection** | +5 Maximum Impales |
+| 17 | **Frantic Reach** | 15% Area of Effect for Attacks (20% less Accuracy) |
+| 16 | **Conservative Casting** | Mana regeneration and cost efficiency — Cluster Trap is mana-hungry |
+| 16 | **Staggering Palm** | 25% Physical Damage |
+| 15 | **Blinding Strike** | 20% Attack Damage |
+| 14 | **Tenfold Attacks** | Attack Speed, +10 Strength |
+| 10 | **Honed Blade** | 50% damage against Rares and Uniques |
+| 9 | **Shuriken** | +2 Maximum Impales, 25% extra extraction |
 
-That is **119 of ~123**. With freeze, electrocute and shock all live, Stormbreaker and Vile Wounds are close to unconditional. If you would rather have the Impale ceiling, **Shuriken** (+2 max Impales, 25% extra extraction, +7) and **Excruciation** (pinned-target damage, +9) are the next two — drop **Frantic Reach**, whose real text is *20% reduced Accuracy Rating* alongside the 15% attack AoE *(verified)*, to pay for one of them.
+With the levelling notables that is **107 of ~123 points**. Spend the rest on jewel sockets first (the pack takes two or three), then **Blur** and **Subterfuge Mask** for defence.
 
 **Weapon-set points:** set 1 (trap) into trap damage and cooldown, set 2 (dagger) into Shroud/Stealth nodes.
 
@@ -253,6 +264,8 @@ That is **119 of ~123**. With freeze, electrocute and shock all live, Stormbreak
 ## 6. Gear
 
 ### Trap bases — the implicit is the upgrade
+
+**At endgame, buy physical damage, not an implicit.** The 20 trap weapons on the top trappers are Lethal, Jaw, Mechanised and Masterwork Trap (3 each), Amphora, Hook and Arsonist's (2 each). All 20 have % and flat Physical Damage, 19 have two Iron Runes, 14 have crafted **+3 to Level of all Attack Skills**. None is a Spike Trap — its +1 Impale is a levelling upgrade around 33, outgrown once the cap is reached anyway.
 
 Every trap grants Shrapnel Trap. What separates them is the second line *(verified; damage is base physical at quality 20)*.
 
@@ -303,7 +316,7 @@ Every trap grants Shrapnel Trap. What separates them is the second line *(verifi
 
 **Endgame adds:** trap cooldown recovery and throw speed on belt/gloves/boots; chaos res. Crit last — 1.0 removed most generic crit from the tree.
 
-**Elements:** Physical and Cold scale this build. Lightning only matters through Electrocution Trap and Living Lightning. Avoid investing in fire mods.
+**Elements:** Physical scales this build. Cold matters only while levelling on the freeze loop. Lightning is one flat roll to switch on Living Lightning. Avoid investing in fire mods.
 
 ### Attribute requirements
 
