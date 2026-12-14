@@ -33,7 +33,7 @@ _SLOTS = {"helmet": "Helmet", "body": "Body Armour", "gloves": "Gloves",
           "boots": "Boots", "amulet": "Amulet", "belt": "Belt",
           "leftRing": "Ring 1", "rightRing": "Ring 2",
           "flask1": "Flask 1", "flask2": "Flask 2",
-          "charm1": "Charm 1", "charm2": "Charm 2"}
+          "charm1": "Charm 1", "charm2": "Charm 2", "charm3": "Charm 3"}
 _HANDS = {("mainHand", "set1"): "Weapon 1", ("offHand", "set1"): "Weapon 2",
           ("mainHand", "set2"): "Weapon 1 Swap", ("offHand", "set2"): "Weapon 2 Swap"}
 
@@ -93,8 +93,70 @@ def _gem_names() -> dict[str, str]:
     return out
 
 
+def _title(slug: str) -> str:
+    return " ".join(w.capitalize() for w in str(slug).split("-") if w)
+
+
 def _gem_name(slug: str, names: dict[str, str]) -> str:
-    return names.get(slug) or " ".join(w.capitalize() for w in slug.split("-"))
+    return names.get(slug) or _title(slug)
+
+
+_ATTR = {"str": "Strength", "dex": "Dexterity", "int": "Intelligence"}
+
+
+def _node_notes(ptree: dict, raw_nodes: dict) -> dict[str, str]:
+    """Attribute picks and choice-node options, keyed by node id."""
+    out: dict[str, str] = {}
+    for a in ptree.get("attributeNodes") or []:
+        nid = str(a.get("nodeSlug") or "").split("-")[-1]
+        if nid.isdigit() and a.get("attribute") in _ATTR:
+            out[nid] = f"Take {_ATTR[a['attribute']]}"
+    for c in ptree.get("choiceNodes") or []:
+        nid = str(c.get("nodeSlug") or "").split("-")[-1]
+        letter = str(c.get("optionSlug") or "")[-1:]
+        opts = (raw_nodes.get(nid) or {}).get("options") or []
+        idx = "abcdef".find(letter)
+        if nid.isdigit() and 0 <= idx < len(opts) and opts[idx].get("name"):
+            out[nid] = f"Choose {opts[idx]['name']}"
+    return out
+
+
+def _priorities(v: dict) -> str:
+    """The author's stated orders, which the page shows as ranked lists."""
+    lines = []
+    pt = v.get("passiveTree") or {}
+    asc = [p["name"] for p in (pt.get("ascendancyTree") or {}).get("priorityList") or [] if p.get("name")]
+    if asc:
+        lines.append("ASCENDANCY ORDER: " + " > ".join(asc))
+    main = [p["name"] for p in (pt.get("mainTree") or {}).get("priorityList") or [] if p.get("name")]
+    if main:
+        lines.append("PASSIVE ORDER: " + " > ".join(main))
+    gear = [p["name"] for p in (v.get("equipment") or {}).get("priorityList") or []
+            if p.get("name") and not p.get("isExcluded")]
+    if gear:
+        lines.append("GEAR UPGRADE ORDER: " + " > ".join(gear))
+    gp = [f"{p['name']} ({_title(p.get('parentActiveSkillGemSlug') or '')})"
+          for p in (v.get("skillGems") or {}).get("priorityGems") or [] if p.get("name")]
+    if gp:
+        lines.append("SUPPORT GEM ORDER: " + " > ".join(gp))
+    req = (v.get("skillGems") or {}).get("gemRequirements") or {}
+    if req:
+        lines.append("ATTRIBUTES NEEDED FOR GEMS: " + ", ".join(
+            f"{_ATTR.get(k, k)} {n}" for k, n in req.items() if n))
+    for j in pt.get("jewels") or []:
+        mods = [m for m in (j.get("prefixSlugs") or []) + (j.get("suffixSlugs") or []) if m]
+        lines.append(f"JEWEL: {_title(j.get('jewelSlug') or 'jewel')}"
+                     + (" with " + ", ".join(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m) for m in mods) if mods else ""))
+    return "\n".join(lines)
+
+
+def _quest_choices(data: dict) -> str:
+    rows = []
+    for q in (data.get("questRewards") or {}).get("quests") or []:
+        quest, reward = q.get("quest") or {}, q.get("reward") or {}
+        if len(quest.get("rewards") or []) > 1 and reward.get("bakedDescription"):
+            rows.append(f"{quest.get('act', '')} - {quest.get('name', '')}: {reward['bakedDescription']}")
+    return "QUEST REWARD CHOICES\n" + "\n".join(rows) if rows else ""
 
 
 def _item(entry: dict | None) -> dict | None:
@@ -106,7 +168,8 @@ def _item(entry: dict | None) -> dict | None:
     mods = [str(d.get("description") or "").strip()
             for d in it.get("explicitDescriptions") or []]
     for r in entry.get("runes") or []:
-        name = (r or {}).get("name") or ((r or {}).get("commonItem") or {}).get("name")
+        name = ((r or {}).get("name") or ((r or {}).get("commonItem") or {}).get("name")
+                or _title((r or {}).get("slug") or ""))
         if name:
             mods.append(f"Rune: {name}")
     out: dict = {"mods": [m for m in mods if m]}
@@ -155,6 +218,7 @@ def spec_from_html(html: str, url: str) -> dict:
     doc = _document(html)
     data = doc["data"]
     names = _gem_names()
+    raw_nodes = tree.load_raw(tree.tree_path_for(tree.latest_version())).get("nodes") or {}
     widgets = {c.get("id"): c for c in doc.get("content") or []}
 
     titles: dict[str, dict] = {}
@@ -162,12 +226,20 @@ def spec_from_html(html: str, url: str) -> dict:
         for cv in (c.get("data") or {}).get("childrenVariants") or []:
             titles[cv["id"]] = cv
 
-    overview = ""
+    parts = []
     for c in doc.get("content") or []:
-        if "RichText" in c.get("__typename", ""):
-            overview = _text(c["data"]).strip()
-            if overview:
-                break
+        cdata = c.get("data") or {}
+        title = str(cdata.get("title") or "").strip()
+        if "RichText" in c.get("__typename", "") and title.lower() != "changelog":
+            body = _text(cdata.get("simplifiedContent")).strip()
+            if body:
+                parts.append(f"{title.upper()}\n{body}" if title else body)
+        elif "StrengthsAndWeaknesses" in c.get("__typename", ""):
+            for key, head in (("strengths", "STRENGTHS"), ("weaknesses", "WEAKNESSES")):
+                body = _text(cdata.get(key)).strip()
+                if body:
+                    parts.append(f"{head}\n{body}")
+    overview = "\n\n".join(parts)
 
     stages = []
     for v in data["buildVariants"]["values"]:
@@ -190,14 +262,16 @@ def spec_from_html(html: str, url: str) -> dict:
             skills.append({"label": act["name"], "gems": [act["name"]] + [
                 _gem_name(s["gemSlug"], names) for s in g.get("subSkills") or []
                 if s.get("gemSlug")]})
-        tree = v.get("passiveTree") or {}
+        ptree = v.get("passiveTree") or {}
+        prio = _priorities(v)
+        if prio:
+            notes.append(prio)
         stages.append({
             "label": f"{lo}+ ({title})" if hi >= 100 else f"{lo}-{hi} ({title})",
             "level_to": hi,
             "main_skill": skills[0]["label"] if skills else "",
-            "nodes": _nodes(tree),
-            "attribute_nodes": {a["nodeSlug"].split("-")[-1]: a["attribute"]
-                                for a in tree.get("attributeNodes") or []},
+            "nodes": _nodes(ptree),
+            "node_notes": _node_notes(ptree, raw_nodes),
             "skills": skills,
             "gear": _gear(v.get("equipment") or {}),
             "notes": "\n\n".join(n for n in notes if n),
@@ -222,7 +296,7 @@ def spec_from_html(html: str, url: str) -> dict:
         "source": {"site": "mobalytics", "url": url,
                    "author": ((doc.get("author") or {}).get("name") or ""),
                    "updated_at": str(doc.get("updatedAt") or "")},
-        "notes": overview,
+        "notes": "\n\n".join(x for x in (overview, _quest_choices(data)) if x),
         "links": [{"url": url, "title": "Mobalytics guide"}]
                  + [{"url": u, "title": "Video guide"} for u in videos],
         "tags": sorted(t for t in tags if t),

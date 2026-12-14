@@ -29,7 +29,7 @@ GUIDE_DIR = Path(__file__).resolve().parent.parent / "data" / "guides"
 
 # Gear hints are written per slot using the cockpit's own slot names, which are
 # also what the .build exporter maps to inventory ids.
-VALID_SLOTS = set(buildfile.SLOT_MAP) | {"Flask 1", "Flask 2", "Charm 1", "Charm 2"}
+VALID_SLOTS = set(buildfile.SLOT_MAP) | {"Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3"}
 
 
 class GuideError(ValueError):
@@ -196,6 +196,8 @@ def build_from_spec(spec: dict, *, imported_by: str = "", build_id: str = "") ->
                 ascendancy=ascendancy,
                 version=version,
                 nodes=list(planned["nodes"]),
+                node_notes={str(k): str(v) for k, v in
+                            (stage.get("node_notes") or {}).items()},
             ),
             skills=skills,
             notes=_with_extra(stage.get("notes"), (spec.get("stage_extra_notes") or {}).get(label)),

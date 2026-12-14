@@ -11,11 +11,19 @@
     "author": "MrRonit",
     "updated_at": "2026-12-14T17:58:24Z"
   },
-  "notes": "",
+  "notes": "BUILD OVERVIEW\nWelcome to MrRonit's Viper Strike Infiltrator build that utilises DUAL-WIELD DAGGERS to deal massive poison damage to enemies and spread it throughout the battlefield.\nEventually we will incorporate Viper's Bite to inflict Necrotic Poison which can stack infinitely to build massive stacks of poison against bosses to melt them! We are able to stack so much poison magnitude that we can inflict millions of poison damage on bosses in a few hits!\nIn the endgame we manage to incorporate Herald of Blood and Herald of Plague to create massive AoE poison + blood explosions for efficient mapping! We also manage to incorporate in Tailwind into the build making it even faster!\nI have paired this with the Infiltrator ascendancy node so we can get Expert Planning and Target: Maligaro's Workshop which synergises with the build well! You could very easily use Assassin however!\nUpdated Video Guides:\n1) Campaign guide-  https://youtu.be/hUI6-URUEPs\n2) Endgame guide - https://youtu.be/4m-tNO6s4zY\n\nHOW IT PLAYS\nGeneral Rotation\nWeaker enemies\nShroud-> Viper Strike (dash and then 3 times if needed)-> Pestilent Volley\nStronger enemies\nActs 1-2\nShroud-> Whispers of the Damned (optional) > Shrapnel Trap x4  to build impale -> Viper Strike x3\nActs 3 onwards/ Endgame ( Viper's Bite)\nShroud -> Shrapnel Trap x4  to build impale -> Viper Strike -> Viper's Bite -> Viper Strike -> Viper's Bite and then repeat with Shroud\n\nHOW IT WORKS\nAscendancy Choices\nThe Infiltrator is a powerful ascendancy with incredible nodes such as:\nExpert Planning which provides Cooldown Recovery, and plus 1 to Cooldown Use for Non-Instant Skills - this not only works with traps but so many skills in this game benefit from better Cooldown Recovery (e.g Ghost Dance)\nTarget: Maligaro's Workshop - adds Spectral to Impale adding Chaos Explosions and Neurotoxin Crowd Control into your build\nStolen Sight which provides More Evasion, More Accuracy, 30% Increased Crit Chance if a blinded enemy is in our presence - which can be scaled by increasing our Magnitude to Blind!\nThe Grand Heist gives us Maligaro's Perfection - we don't use the skill but the extra impale extract is great!\nYou could very easily do this on an Assassin as well:\nProspero's Blade - lots of useful coins with great affixes\nReaper's Touch - 15% damage bonus\nFirst Blood which grants Bloodstalker. This is incredible for clearing and pairing with Viper Strike\nInto the Shadows for more survivability\nWhy Daggers?\nCrit Chance nodes have been obliterated from the passive tree and dual-wield daggers will have high base Crit Chance and Stolen Sight will also help with high crit chance!\nCritical damage is very useful for poisons as poison damage is calculated using the initial physical and chaos damage we inflict to enemies. Critical damage boosts that initial damage so the poison will also hit harder! Very good for bosses!\nThis link shows you all the dagger skills!\nBasic Skills Explained\n1) Viper Strike- our first skill gem we cut. We use this with dual-wield daggers to get more magnitude of poison and applies another stack. If we use this from a slight distance it will dash to the enemy and trigger Virulent Burst (a poisonous explosion which spreads poison). If we use this with Shroud then it will also trigger Virulent Burst for our next 3 melee attacks\n2) Shroud - obtained near the very start. Allows us to go into stealth and summons a shade which blinds nearby enemies. Stealth lets us escape and get into a secondary position as long as we aren't detected by enemies. We use this with Viper Strike to trigger Virulent Burst on subsequent attacks. Getting kills with Viper Strike will reset Shroud and both of these skills can dash leading to a very FAST Act 1 experience!\n3) Shrapnel Trap- unlocked at the start. Useful for building impale (can throw from stealth and it doesn't break) which synergises with poison to really improve damage!\n4) Pestilent Volley- our first level 3 skill gem cut. Throw into poisoned enemies to create a cloud which spreads even more poison!\n5) Whispers of the Damned- our first level 5 skill gem cut. We can use this whilst in stealth to gain extra chaos damage to our attacks. Use this near stronger enemies/bosses!\n6) Viper's Bite - unlocked in Act 3 and this converts all existing poisons into Necrotic Poison which can stack infinitely. We use this on bosses to absolutely melt them!\n\nSTRENGTHS\nBuild Comes Online from Level 1 - no major changes/respecc'ing required!\nFast Gameplay thanks to Shroud + Viper Strike dash\nMelts Bosses thanks to Viper's Bite Necrotic Poison\n\nWEAKNESSES\nClear speed can be on the lower side whilst levelling\n\nQUEST REWARD CHOICES\nAct 2 - Medallion: 30% increased Charm Charges gained, +1 Charm Slot\nAct 3 - Venom Draught: 25% increased Mana Regeneration Rate\nAct 4 - Great White One: +30% increased Global Armour, Evasion and Energy Shield\nAct 4 - Tawhoa's Test: +5% to Lightning Resistance\nAct 4 - Goddess of Justice: 30% increased Life Recovery from Flasks\nAct 4 - Tasalio's Test: +5% to Cold Resistance\nAct 4 - Ngamahu's Test: +5% to Fire Resistance\nAct 4 - Tribal Medicine: +30% increased Global Armour, Evasion and Energy Shield",
   "links": [
     {
       "url": "https://mobalytics.gg/poe-2/builds/mrronit-s-viper-strike-infiltrator",
       "title": "Mobalytics guide"
+    },
+    {
+      "url": "https://youtu.be/4m-tNO6s4zY",
+      "title": "Video guide"
+    },
+    {
+      "url": "https://youtu.be/hUI6-URUEPs",
+      "title": "Video guide"
     }
   ],
   "tags": [
@@ -52,7 +60,7 @@
         30634,
         63064
       ],
-      "attribute_nodes": {},
+      "node_notes": {},
       "skills": [
         {
           "label": "Viper Strike",
@@ -127,7 +135,7 @@
           "base": "Glass Shank"
         }
       },
-      "notes": "Dual Wield Daggers From The Start\nCreate your shadow character. Kill Zombie for dual daggers!\nEquip Basket Trap into Weapon Set 2 which unlocks Shrapnel Trap which applies Impale onto enemies. Impale is a debuff which can be extracted to deal extra damage.\nContinue on to the next chest for the Shroud skill gem. We can use Shrapnel Trap (and other trap skills) whilst in Stealth and not break it! So use this combo early on!\n\nEQUIPMENT\nLook for Daggers with Flat Physical Damage, % Physical Damage\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\n\nSKILL GEMS\nLevels 1-5\nLevel 1 Skill Gems:\nRenly: Viper Strike\nClearfell: Spare\nSupport Gems:\nThe Devourer - Rapid Attacks I  for Viper Strike. This means you can have 3 simultaneous Viper Strike Poisons on an enemy, assuming no other modifiers\nThe Grelwood, Areagne - Escalating Poison for Viper Strike. This means you can have 3 simultaneous Viper Strike Poisons on an enemy, assuming no other modifiers\nUpgrading Priority: Viper Strike then Shroud\nLevels 6-14\nLevel 3 Skill Gems:\nThe Rust King: Pestilent Volley\nLeague Mechanic Grim Tangle: Upgrade Viper Strike\nLachlann: Upgrade Shroud\nLevel 4 Skill Gems:\nHunting Ground: Upgrade Viper Strike\nOgham Farmlands: Upgrade Pestilent Volley\nOgham Farmlands League Mechanic: Upgrade Shroud\nKing of The Mists Spirit Gem (Lvl 4): Jagged Edge\nLevel 5 Skill Gem\nLeitis - Whispers of the Damned\nSupport Gems:\nTomb of the Consort, Haunted Treasure - Brutality I for Shrapnel Trap\nHunting Grounds, Dryad Ritual - Magnified Area I for Pestilent Volley\nOgham Village, The Executioner - Conceal for Shroud\nThe Manor Ramparts, Gallows - Profanity for Pestilent Volley\nUpgrading Priority: Viper Strike then Pestilent Volley then Shroud\nGeneral Rotation\nWeaker enemies\nShroud-> Viper Strike (dash and then 3 times if needed)-> Pestilent Volley\nStronger enemies\nShroud-> Whispers of the Damned -> Shrapnel Trap x4  to build impale -> Viper Strike x3 -> Pestilent Volley\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n1) Nimble Hands\n2) Weak Points - more damage when inflicting poison and impale\n3) Concussive Attack - more attack damage\n4) From the Shadows - more damage with ambushing skills (Viper Strike from Stealth)\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+      "notes": "Dual Wield Daggers From The Start\nCreate your shadow character. Kill Zombie for dual daggers!\nEquip Basket Trap into Weapon Set 2 which unlocks Shrapnel Trap which applies Impale onto enemies. Impale is a debuff which can be extracted to deal extra damage.\nContinue on to the next chest for the Shroud skill gem. We can use Shrapnel Trap (and other trap skills) whilst in Stealth and not break it! So use this combo early on!\n\nEQUIPMENT\nLook for Daggers with Flat Physical Damage, % Physical Damage\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\n\nSKILL GEMS\nLevels 1-5\nLevel 1 Skill Gems:\nRenly: Viper Strike\nClearfell: Spare\nSupport Gems:\nThe Devourer - Rapid Attacks I  for Viper Strike. This means you can have 3 simultaneous Viper Strike Poisons on an enemy, assuming no other modifiers\nThe Grelwood, Areagne - Escalating Poison for Viper Strike. This means you can have 3 simultaneous Viper Strike Poisons on an enemy, assuming no other modifiers\nUpgrading Priority: Viper Strike then Shroud\nLevels 6-14\nLevel 3 Skill Gems:\nThe Rust King: Pestilent Volley\nLeague Mechanic Grim Tangle: Upgrade Viper Strike\nLachlann: Upgrade Shroud\nLevel 4 Skill Gems:\nHunting Ground: Upgrade Viper Strike\nOgham Farmlands: Upgrade Pestilent Volley\nOgham Farmlands League Mechanic: Upgrade Shroud\nKing of The Mists Spirit Gem (Lvl 4): Jagged Edge\nLevel 5 Skill Gem\nLeitis - Whispers of the Damned\nSupport Gems:\nTomb of the Consort, Haunted Treasure - Brutality I for Shrapnel Trap\nHunting Grounds, Dryad Ritual - Magnified Area I for Pestilent Volley\nOgham Village, The Executioner - Conceal for Shroud\nThe Manor Ramparts, Gallows - Profanity for Pestilent Volley\nUpgrading Priority: Viper Strike then Pestilent Volley then Shroud\nGeneral Rotation\nWeaker enemies\nShroud-> Viper Strike (dash and then 3 times if needed)-> Pestilent Volley\nStronger enemies\nShroud-> Whispers of the Damned -> Shrapnel Trap x4  to build impale -> Viper Strike x3 -> Pestilent Volley\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n1) Nimble Hands\n2) Weak Points - more damage when inflicting poison and impale\n3) Concussive Attack - more attack damage\n4) From the Shadows - more damage with ambushing skills (Viper Strike from Stealth)\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities.\n\nPASSIVE ORDER: Nimble Hands > Weak Points > Concussive Attack > From the Shadows\nGEAR UPGRADE ORDER: Glass Shank > Glass Shank > Iron Ring > Iron Ring > Stocky Mitts > Rough Greaves\nSUPPORT GEM ORDER: Escalating Poison (Viper Strike) > Magnified Area I (Pestilent Volley) > Conceal (Shroud) > Profanity (Pestilent Volley) > Brutality I (Shrapnel Trap) > Rapid Attacks I (Viper Strike)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 15, Strength 5, Intelligence 10"
     },
     {
       "label": "16-30 (Act 2)",
@@ -172,7 +180,7 @@
         36668,
         58418
       ],
-      "attribute_nodes": {},
+      "node_notes": {},
       "skills": [
         {
           "label": "Viper Strike",
@@ -263,19 +271,21 @@
         "Weapon 1": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
         "Weapon 2": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         }
       },
-      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nWith your first level 2 support gem replace Rapid Attacks I on Viper Strike with Deadly Poison I! Put Rapid Attacks I into Shrapnel Trap.\nThen when you get a second level 2 support gem replace Escalating Poison with Bursting Plague\nWhispers of the Damned is absolutely optional if you can be bothered to fit it in to bossing rotation!"
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nWith your first level 2 support gem replace Rapid Attacks I on Viper Strike with Deadly Poison I! Put Rapid Attacks I into Shrapnel Trap.\nThen when you get a second level 2 support gem replace Escalating Poison with Bursting Plague\nWhispers of the Damned is absolutely optional if you can be bothered to fit it in to bossing rotation!\n\nASCENDANCY ORDER: Expert Planning\nPASSIVE ORDER: Nimble Hands > Weak Points > Concussive Attack > From the Shadows > Killer Instinct > Tenfold Attacks > Festering Wounds > Necrosectomy > Eye for Trouble\nGEAR UPGRADE ORDER: Stocky Mitts > Rough Greaves > Iron Ring > Wide Belt > Ascetic Garb > Bandit Mask > Pearlescent Amulet > Simple Dagger > Simple Dagger\nSUPPORT GEM ORDER: Magnified Area I (Pestilent Volley) > Conceal (Shroud) > Swift Affliction I (Pestilent Volley) > Deadly Poison I (Viper Strike) > Brutality I (Shrapnel Trap) > Rapid Attacks I (Shrapnel Trap) > Bursting Plague (Viper Strike) > Magnified Area I (Whispers Of The Damned)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 25, Strength 5, Intelligence 10"
     },
     {
       "label": "31-42 (Act 3)",
@@ -336,7 +346,7 @@
         4991,
         29322
       ],
-      "attribute_nodes": {},
+      "node_notes": {},
       "skills": [
         {
           "label": "Viper Strike",
@@ -437,19 +447,21 @@
         "Weapon 1": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
         "Weapon 2": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         }
       },
-      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nHere we unlock Viper's Bite which is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nYou can ditch Pestilent Volley at this point\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nHere we unlock Viper's Bite which is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nYou can ditch Pestilent Volley at this point\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities.\n\nASCENDANCY ORDER: Expert Planning > Target: Maligaro's Workshop\nPASSIVE ORDER: Nimble Hands > Weak Points > Concussive Attack > From the Shadows > Killer Instinct > Tenfold Attacks > Festering Wounds > Necrosectomy > Eye for Trouble > Leeching Toxins > Low Tolerance\nGEAR UPGRADE ORDER: Stocky Mitts > Rough Greaves > Iron Ring > Wide Belt > Ascetic Garb > Bandit Mask > Pearlescent Amulet > Simple Dagger > Simple Dagger\nSUPPORT GEM ORDER: Escalating Poison (Viper Strike) > Magnified Area I (Pestilent Volley) > Conceal (Shroud) > Swift Affliction I (Pestilent Volley) > Bursting Plague (Viper Strike) > Deadly Poison II (Viper Strike) > Beguiling Shades (Shroud) > Brutality I (Vipers Bite) > Brutality I (Shrapnel Trap) > Rapid Attacks I (Shrapnel Trap)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 40, Strength 10, Intelligence 10"
     },
     {
       "label": "43-52 (Act 4)",
@@ -529,7 +541,7 @@
         4991,
         29322
       ],
-      "attribute_nodes": {},
+      "node_notes": {},
       "skills": [
         {
           "label": "Viper Strike",
@@ -623,19 +635,21 @@
         "Weapon 1": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
         "Weapon 2": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         }
       },
-      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities.\n\nASCENDANCY ORDER: Expert Planning > Target: Maligaro's Workshop\nPASSIVE ORDER: Nimble Hands > Weak Points > Concussive Attack > From the Shadows > Killer Instinct > Tenfold Attacks > Festering Wounds > Necrosectomy > Eye for Trouble > Leeching Toxins > Low Tolerance > Honed Blade > Infused Edge > Shuriken  > Escalating Toxins > Building Toxins\nGEAR UPGRADE ORDER: Stocky Mitts > Rough Greaves > Iron Ring > Wide Belt > Ascetic Garb > Bandit Mask > Pearlescent Amulet > Simple Dagger > Simple Dagger\nSUPPORT GEM ORDER: Escalating Poison (Viper Strike) > Conceal (Shroud) > Deadly Poison II (Viper Strike) > Bursting Plague (Viper Strike) > Deadly Poison II (Vipers Bite) > Swift Affliction II (Vipers Bite) > Brutality II (Vipers Bite) > Beguiling Shades (Shroud) > Brutality II (Shrapnel Trap) > Magnified Area II (Shrapnel Trap) > Rapid Attacks II (Shrapnel Trap)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 35, Strength 10, Intelligence 10"
     },
     {
       "label": "53-58 (Act 5)",
@@ -726,7 +740,7 @@
         4991,
         29322
       ],
-      "attribute_nodes": {},
+      "node_notes": {},
       "skills": [
         {
           "label": "Viper Strike",
@@ -832,14 +846,16 @@
         "Weapon 1": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
         "Weapon 2": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
@@ -852,7 +868,7 @@
           "base": "Conduit Trap"
         }
       },
-      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for a Conduit Trap in Weapon Set 2 as this will provide us with Conduit as well as Shrapnel Trap - we can use Living Lightning II with this to really improve our clear speed\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nConduit is obtained by using a Conduit Trap - we use this to summon Living Lightning II minions which spread across the battlefield and deal good damage helping to improve our clear speed AND apply Shock!\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for a Conduit Trap in Weapon Set 2 as this will provide us with Conduit as well as Shrapnel Trap - we can use Living Lightning II with this to really improve our clear speed\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nConduit is obtained by using a Conduit Trap - we use this to summon Living Lightning II minions which spread across the battlefield and deal good damage helping to improve our clear speed AND apply Shock!\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities.\n\nASCENDANCY ORDER: Expert Planning > Target: Maligaro's Workshop\nPASSIVE ORDER: Nimble Hands > Weak Points > Concussive Attack > From the Shadows > Killer Instinct > Tenfold Attacks > Festering Wounds > Necrosectomy > Eye for Trouble > Leeching Toxins > Low Tolerance > Honed Blade > Shuriken  > Escalating Toxins > Building Toxins > Spectral Ward > Perandus Heirloom\nGEAR UPGRADE ORDER: Stocky Mitts > Rough Greaves > Iron Ring > Wide Belt > Ascetic Garb > Bandit Mask > Pearlescent Amulet > Simple Dagger > Simple Dagger > Conduit Trap\nSUPPORT GEM ORDER: Escalating Poison (Viper Strike) > Conceal (Shroud) > Deadly Poison II (Viper Strike) > Bursting Plague (Viper Strike) > Deadly Poison II (Vipers Bite) > Swift Affliction II (Vipers Bite) > Beguiling Shades (Shroud) > Cooldown Recovery II (Shroud) > Brutality II (Vipers Bite) > Living Lightning II (Conduit) > Elemental Armament II (Conduit) > Shock (Conduit) > Brutality II (Viper Strike) > Close Combat II (Vipers Bite) > Brutality II (Shrapnel Trap) > Magnified Area II (Shrapnel Trap) > Rapid Attacks II (Shrapnel Trap)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 50, Strength 20, Intelligence 15"
     },
     {
       "label": "59-64 (Act 6)",
@@ -952,35 +968,36 @@
         37563,
         42151
       ],
-      "attribute_nodes": {
-        "15671": "dex",
-        "24647": "dex",
-        "29517": "dex",
-        "32701": "dex",
-        "56045": "dex",
-        "61196": "dex",
-        "65009": "dex",
-        "722": "dex",
-        "11604": "str",
-        "51741": "str",
-        "12253": "int",
-        "14262": "int",
-        "14267": "int",
-        "14658": "int",
-        "16387": "int",
-        "17088": "int",
-        "24958": "int",
-        "26598": "int",
-        "31765": "int",
-        "32183": "int",
-        "33463": "int",
-        "41017": "int",
-        "41877": "int",
-        "47976": "int",
-        "49996": "int",
-        "57821": "int",
-        "59538": "int",
-        "48773": "dex"
+      "node_notes": {
+        "15671": "Take Dexterity",
+        "24647": "Take Dexterity",
+        "29517": "Take Dexterity",
+        "32701": "Take Dexterity",
+        "56045": "Take Dexterity",
+        "61196": "Take Dexterity",
+        "65009": "Take Dexterity",
+        "722": "Take Dexterity",
+        "11604": "Take Strength",
+        "51741": "Take Strength",
+        "12253": "Take Intelligence",
+        "14262": "Take Intelligence",
+        "14267": "Take Intelligence",
+        "14658": "Take Intelligence",
+        "16387": "Take Intelligence",
+        "17088": "Take Intelligence",
+        "24958": "Take Intelligence",
+        "26598": "Take Intelligence",
+        "31765": "Take Intelligence",
+        "32183": "Take Intelligence",
+        "33463": "Take Intelligence",
+        "41017": "Take Intelligence",
+        "41877": "Take Intelligence",
+        "47976": "Take Intelligence",
+        "49996": "Take Intelligence",
+        "57821": "Take Intelligence",
+        "59538": "Take Intelligence",
+        "48773": "Take Dexterity",
+        "42151": "Choose Maligaro's Perfection"
       },
       "skills": [
         {
@@ -1087,14 +1104,16 @@
         "Weapon 1": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
         "Weapon 2": {
           "mods": [
             "40% increased Physical Damage",
-            "Adds 1 to 4 Physical Damage"
+            "Adds 1 to 4 Physical Damage",
+            "Rune: Lesser Storm Rune"
           ],
           "base": "Simple Dagger"
         },
@@ -1107,7 +1126,7 @@
           "base": "Conduit Trap"
         }
       },
-      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for a Conduit Trap as this will provide us with Conduit as well as Shrapnel Trap - we can use Living Lightning II with this to really improve our clear speed\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nConduit is obtained by using a Conduit Trap - we use this to summon Living Lightning II minions which spread across the battlefield and deal good damage helping to improve our clear speed AND apply Shock!"
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for a Conduit Trap as this will provide us with Conduit as well as Shrapnel Trap - we can use Living Lightning II with this to really improve our clear speed\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nConduit is obtained by using a Conduit Trap - we use this to summon Living Lightning II minions which spread across the battlefield and deal good damage helping to improve our clear speed AND apply Shock!\n\nASCENDANCY ORDER: Target: Maligaro's Workshop > Stolen Sight > Expert Planning > The Grand Heist\nPASSIVE ORDER: Nimble Hands > Mindful Awareness > Weak Points > From the Shadows > Eye for Trouble > Tenfold Attacks > Killer Instinct > Leeching Toxins > Honed Blade > Shuriken  > Low Tolerance > Stylebender > Torturer's Thrill > Perandus Heirloom > Blighted Blade > Spectral Ward > Necrosectomy > Festering Wounds > Concussive Attack\nGEAR UPGRADE ORDER: Stocky Mitts > Rough Greaves > Iron Ring > Wide Belt > Ascetic Garb > Bandit Mask > Pearlescent Amulet > Simple Dagger > Simple Dagger > Conduit Trap\nSUPPORT GEM ORDER: Escalating Poison (Viper Strike) > Conceal (Shroud) > Deadly Poison II (Viper Strike) > Bursting Plague (Viper Strike) > Deadly Poison II (Vipers Bite) > Swift Affliction II (Vipers Bite) > Beguiling Shades (Shroud) > Cooldown Recovery II (Shroud) > Brutality II (Vipers Bite) > Living Lightning II (Conduit) > Elemental Armament II (Conduit) > Shock (Conduit) > Brutality II (Viper Strike) > Close Combat II (Vipers Bite) > Brutality II (Shrapnel Trap) > Magnified Area II (Shrapnel Trap) > Rapid Attacks II (Shrapnel Trap)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 50, Strength 20, Intelligence 15\nJEWEL: Sapphire with prefix-heart-of-the-well-70"
     },
     {
       "label": "65+ (Endgame)",
@@ -1237,35 +1256,36 @@
         37563,
         42151
       ],
-      "attribute_nodes": {
-        "15671": "dex",
-        "24647": "dex",
-        "29517": "dex",
-        "32701": "dex",
-        "56045": "dex",
-        "61196": "dex",
-        "65009": "dex",
-        "722": "dex",
-        "11604": "str",
-        "51741": "str",
-        "12253": "int",
-        "14262": "int",
-        "14267": "int",
-        "14658": "int",
-        "16387": "int",
-        "17088": "int",
-        "24958": "int",
-        "26598": "int",
-        "31765": "int",
-        "32183": "int",
-        "33463": "int",
-        "41017": "int",
-        "41877": "int",
-        "47976": "int",
-        "49996": "int",
-        "57821": "int",
-        "59538": "int",
-        "48773": "dex"
+      "node_notes": {
+        "15671": "Take Dexterity",
+        "24647": "Take Dexterity",
+        "29517": "Take Dexterity",
+        "32701": "Take Dexterity",
+        "56045": "Take Dexterity",
+        "61196": "Take Dexterity",
+        "65009": "Take Dexterity",
+        "722": "Take Dexterity",
+        "11604": "Take Strength",
+        "51741": "Take Strength",
+        "12253": "Take Intelligence",
+        "14262": "Take Intelligence",
+        "14267": "Take Intelligence",
+        "14658": "Take Intelligence",
+        "16387": "Take Intelligence",
+        "17088": "Take Intelligence",
+        "24958": "Take Intelligence",
+        "26598": "Take Intelligence",
+        "31765": "Take Intelligence",
+        "32183": "Take Intelligence",
+        "33463": "Take Intelligence",
+        "41017": "Take Intelligence",
+        "41877": "Take Intelligence",
+        "47976": "Take Intelligence",
+        "49996": "Take Intelligence",
+        "57821": "Take Intelligence",
+        "59538": "Take Intelligence",
+        "48773": "Take Dexterity",
+        "42151": "Choose Maligaro's Perfection"
       },
       "skills": [
         {
@@ -1353,7 +1373,8 @@
             "15% increased Rarity of Items found",
             "23% increased Critical Hit Chance",
             "+28% to Cold Resistance",
-            "+21% to Lightning Resistance"
+            "+21% to Lightning Resistance",
+            "Rune: Greater Iron Rune"
           ],
           "base": "Sorcerous Tiara"
         },
@@ -1365,7 +1386,9 @@
             "+31% to Cold Resistance",
             "+40 to Evasion Rating",
             "+13 to maximum Energy Shield",
-            "140% increased Evasion and Energy Shield"
+            "140% increased Evasion and Energy Shield",
+            "Rune: Greater Iron Rune",
+            "Rune: Greater Iron Rune"
           ],
           "base": "Reckoner Jacket"
         },
@@ -1376,7 +1399,8 @@
             "+31% to Lightning Resistance",
             "Adds 10 to 18 Physical Damage to Attacks",
             "Adds 20 to 32 Fire Damage",
-            "17% increased Critical Hit Chance"
+            "17% increased Critical Hit Chance",
+            "Rune: Courtesan Mannans Rune Of Cruelty"
           ],
           "base": "War Wraps"
         },
@@ -1387,7 +1411,8 @@
             "+21% to Fire Resistance",
             "+26% to Lightning Resistance",
             "+35 to maximum Mana",
-            "25% increased Movement Speed"
+            "25% increased Movement Speed",
+            "Rune: Farruls Rune Of The Chase"
           ],
           "base": "Wanderer Shoes"
         },
@@ -1461,6 +1486,10 @@
           "mods": [],
           "unique": "Nascent Hope"
         },
+        "Charm 3": {
+          "mods": [],
+          "unique": "The Fall of the Axe"
+        },
         "Weapon 1": {
           "mods": [
             "Adds 29 to 45 Cold Damage",
@@ -1468,7 +1497,8 @@
             "Leeches 8% of Physical Damage as Mana",
             "Adds 16 to 28 Physical Damage",
             "35% increased Critical Hit Chance",
-            "+2 to Level of all Melee Skills"
+            "+2 to Level of all Melee Skills",
+            "Rune: Greater Iron Rune"
           ],
           "base": "Midnight Dirk"
         },
@@ -1479,7 +1509,8 @@
             "Leeches 7% of Physical Damage as Mana",
             "Adds 7 to 14 Physical Damage",
             "28% increased Critical Hit Chance",
-            "+2 to Level of all Melee Skills"
+            "+2 to Level of all Melee Skills",
+            "Rune: Greater Iron Rune"
           ],
           "base": "Cinquedea"
         },
@@ -1489,12 +1520,14 @@
             "Adds 40 to 54 Physical Damage",
             "+187 to Accuracy Rating",
             "15% increased Light Radius",
-            "21% increased Cooldown Recovery Rate for throwing Traps"
+            "21% increased Cooldown Recovery Rate for throwing Traps",
+            "Rune: Lesser Iron Rune",
+            "Rune: Lesser Iron Rune"
           ],
           "base": "Jaw Trap"
         }
       },
-      "notes": "This is the endgame version that lets you perform Viper Strike and Shroud really fast so it almost feels like flicker strike!\nWe also incorporate in Herald of Blood through the Midnight Dirk archetype which just makes the AoE clear so much better!\n\nEQUIPMENT\nMandatory Stats/Items\n1) Midnight Dirk - you need at least one dagger with this base so you can apply Bleed to enemies when you ambush with Viper Strike\n2) Spirit - you need +50 spirit across your body/amulet to fit in  Wind Dancer, Ghost Dance, Herald of Plague, Herald of Blood and Jagged Edge.\n3) One affix on ring/gloves/dagger with leech physical damage as mana - using Shroud repeatedly is mana intensive so we need a way of sustaining it!\nGear List\n1) Daggers - we are using one Midnight Dirk to apply bleed and one Cinquedea dagger to extract impale more efficiently. Aim for high physical damage (% physical damage + flat physical damage) along with +levels to Melee skills. Look for increased critical hit chance as well! Other flat damage rolls are not as good as they don't apply to our poison!\n2) Chest piece - EV/ES hybrid. I highly recommend using a Reckoner Jacket as this provides you with Tailwind (Stacking Bonus to skill speed, move speed + evasion) every time you use Shroud! Look for high ES/EV roll with resistances, maximum life, deflection rating is also very good!\n3) Helmet - Pure ES so it synergises with  Subterfuge Mask for more evasion!  As usual look for resistances, maximum life, increased crit chance! If you can add in Deflection Rating as well! Socket Greater Iron Rune!\n4) Boots - Hybrid ES/Evasion - look for resistances/movement speed\n5) Rings - look for tonnes of flat physical damage and also one leech physical damage as mana. Then round out with rarity, resistances\n6) Gloves - flat physical damage, increased critical hit chance, max life. Socket with Courtesan Mannan's Rune of Cruelty for more poison magnitude!\n7) Amulet - we need 50 spirit across chest piece and amulet so I used a Solar Amulet. Look for +levels to Melee skills, evasion/ES, resistances\n8) Belt - ALL 3 resistances, Max Life, Flasks gain X charges per second\nRarity is important to improve drops in PoE2 however it is an expensive stat to fit into the build - so do this when you can without sacrificing too much on survivability/power!\nJewels\nAt least 1 Sapphire with 1-2% max mana on kill is mandatory. Other good stats include critical damage bonus, maximum energy shield, increased magnitude of ailments!\n\nPASSIVE TREE\nAscendancy Choices\nThe Infiltrator is a powerful ascendancy with incredible nodes such as:\nExpert Planning which provides Cooldown Recovery, and plus 1 to Cooldown Use for Non-Instant Skills - this not only works with traps but so many skills in this game benefit from better Cooldown Recovery (e.g Ghost Dance)\nTarget: Maligaro's Workshop - adds Spectral to Impale adding Chaos Explosions and Neurotoxin Crowd Control into your build\nStolen Sight which provides More Evasion, More Accuracy, 30% Increased Crit Chance if a blinded enemy is in our presence - which can be scaled by increasing our Magnitude to Blind!\nThe Grand Heist gives us Maligaro's Perfection - we don't use the skill but the extra impale extract is great!\nYou could very easily do this on an Assassin as well:\nProspero's Blade - lots of useful coins with great affixes\nReaper's Touch - 15% damage bonus\nFirst Blood which grants Bloodstalker. This is incredible for clearing and pairing with Viper Strike\nInto the Shadows for more survivability\nJewels\nTo help with mana effciency I highly recommend getting a Sapphire with 1-2% mana on kill which will really help whilst you are spamming Shroud and Viper Strike!\nOther good stats include critical damage bonus, maximum energy shield, increased magnitude of ailments!"
+      "notes": "This is the endgame version that lets you perform Viper Strike and Shroud really fast so it almost feels like flicker strike!\nWe also incorporate in Herald of Blood through the Midnight Dirk archetype which just makes the AoE clear so much better!\n\nEQUIPMENT\nMandatory Stats/Items\n1) Midnight Dirk - you need at least one dagger with this base so you can apply Bleed to enemies when you ambush with Viper Strike\n2) Spirit - you need +50 spirit across your body/amulet to fit in  Wind Dancer, Ghost Dance, Herald of Plague, Herald of Blood and Jagged Edge.\n3) One affix on ring/gloves/dagger with leech physical damage as mana - using Shroud repeatedly is mana intensive so we need a way of sustaining it!\nGear List\n1) Daggers - we are using one Midnight Dirk to apply bleed and one Cinquedea dagger to extract impale more efficiently. Aim for high physical damage (% physical damage + flat physical damage) along with +levels to Melee skills. Look for increased critical hit chance as well! Other flat damage rolls are not as good as they don't apply to our poison!\n2) Chest piece - EV/ES hybrid. I highly recommend using a Reckoner Jacket as this provides you with Tailwind (Stacking Bonus to skill speed, move speed + evasion) every time you use Shroud! Look for high ES/EV roll with resistances, maximum life, deflection rating is also very good!\n3) Helmet - Pure ES so it synergises with  Subterfuge Mask for more evasion!  As usual look for resistances, maximum life, increased crit chance! If you can add in Deflection Rating as well! Socket Greater Iron Rune!\n4) Boots - Hybrid ES/Evasion - look for resistances/movement speed\n5) Rings - look for tonnes of flat physical damage and also one leech physical damage as mana. Then round out with rarity, resistances\n6) Gloves - flat physical damage, increased critical hit chance, max life. Socket with Courtesan Mannan's Rune of Cruelty for more poison magnitude!\n7) Amulet - we need 50 spirit across chest piece and amulet so I used a Solar Amulet. Look for +levels to Melee skills, evasion/ES, resistances\n8) Belt - ALL 3 resistances, Max Life, Flasks gain X charges per second\nRarity is important to improve drops in PoE2 however it is an expensive stat to fit into the build - so do this when you can without sacrificing too much on survivability/power!\nJewels\nAt least 1 Sapphire with 1-2% max mana on kill is mandatory. Other good stats include critical damage bonus, maximum energy shield, increased magnitude of ailments!\n\nPASSIVE TREE\nAscendancy Choices\nThe Infiltrator is a powerful ascendancy with incredible nodes such as:\nExpert Planning which provides Cooldown Recovery, and plus 1 to Cooldown Use for Non-Instant Skills - this not only works with traps but so many skills in this game benefit from better Cooldown Recovery (e.g Ghost Dance)\nTarget: Maligaro's Workshop - adds Spectral to Impale adding Chaos Explosions and Neurotoxin Crowd Control into your build\nStolen Sight which provides More Evasion, More Accuracy, 30% Increased Crit Chance if a blinded enemy is in our presence - which can be scaled by increasing our Magnitude to Blind!\nThe Grand Heist gives us Maligaro's Perfection - we don't use the skill but the extra impale extract is great!\nYou could very easily do this on an Assassin as well:\nProspero's Blade - lots of useful coins with great affixes\nReaper's Touch - 15% damage bonus\nFirst Blood which grants Bloodstalker. This is incredible for clearing and pairing with Viper Strike\nInto the Shadows for more survivability\nJewels\nTo help with mana effciency I highly recommend getting a Sapphire with 1-2% mana on kill which will really help whilst you are spamming Shroud and Viper Strike!\nOther good stats include critical damage bonus, maximum energy shield, increased magnitude of ailments!\n\nASCENDANCY ORDER: Target: Maligaro's Workshop > Stolen Sight > Expert Planning > The Grand Heist\nPASSIVE ORDER: Nimble Hands > Mindful Awareness > Weak Points > From the Shadows > Eye for Trouble > Tenfold Attacks > Killer Instinct > Leeching Toxins > Building Toxins > Escalating Toxins > Honed Blade > Shuriken  > Low Tolerance > Subterfuge Mask > Crippling Toxins > Stylebender > Torturer's Thrill > Perandus Heirloom > Blighted Blade > Spectral Ward > Necrosectomy > Festering Wounds > Concussive Attack > Enhanced Reflexes > Beastial Skin\nGEAR UPGRADE ORDER: Solar Amulet > Midnight Dirk > Cinquedea > Jaw Trap > Sorcerous Tiara > War Wraps > Wanderer Shoes > Prismatic Ring > Ruby Ring > Linen Belt > Reckoner Jacket\nSUPPORT GEM ORDER: Magnified Area II (Herald Of Blood) > Cooldown Recovery II (Ghost Dance) > Deadly Poison II (Vipers Bite) > Swift Affliction II (Vipers Bite) > Brutality II (Vipers Bite) > Close Combat II (Vipers Bite) > Deadly Poison II (Viper Strike) > Escalating Poison (Viper Strike) > Close Combat II (Viper Strike) > Brutality II (Viper Strike) > Heft (Viper Strike) > Conceal (Shroud) > Beguiling Shades (Shroud) > Cooldown Recovery II (Shroud) > Efficiency II (Shroud) > Pin (Wind Dancer) > Magnified Area I (Wind Dancer)\nATTRIBUTES NEEDED FOR GEMS: Dexterity 55, Strength 30, Intelligence 20\nJEWEL: Sapphire with Increased Energy Shield Percent1, Jewel Ailment Effect, Jewel Manaon Kill"
     }
   ],
   "extra_notes": "HOW IT PLAYS (from MrRonit's endgame video, 2026-12-14)\nMapping: Shroud, then Viper Strike out of stealth, back to back - he calls it flicker-strike-like. A kill resets Shroud, so the poison has to kill fast; when it does not, you wait on the normal cooldown. Shroud is mana-hungry: one \"Leeches % of Physical Damage as Mana\" roll (ring, gloves or a dagger) and a mana-on-kill jewel are what keep it going. The Midnight Dirk makes ambush hits bleed, and Herald of Blood turns bleeding corpses into explosions - that is the clear. Reckoner Jacket gives a Tailwind stack each time you enter stealth.\nBosses: throw Shrapnel Trap (weapon set 2) before the boss can be damaged to pre-stack Impales, Viper Strike to poison, more traps to keep Impales up, then Viper's Bite to turn the poison into Necrotic Poison, which stacks without limit. Repeat if it lives.\nSpirit: 150 needed for Ghost Dance, Jagged Edge, Herald of Plague, Wind Dancer and Herald of Blood - 100 from the campaign, 50 from amulet and body armour.\nHis trap warning: do not use a trap base that grants its own attack (Voltaic's Conduit, for one) - that attack consumes your Impales.\n\nCROSS-CHECK AGAINST THE LADDER (poe.ninja, 2026-12-14)\nThis is a minority build. Viper Strike is on 992 Infiltrators (about 7% of them) and 2,576 Assassins; the Infiltrators who pair it with Viper's Bite number 382, top level 94. No level 100s.\nWhat the 14 highest of those 382 agree with: the poison core of the tree (Building Toxins 14 of 14, Low Tolerance 13, Escalating Toxins 11, Honed Blade 11), dual daggers, Viper Strike on Deadly Poison II + Close Combat II + Brutality II + Escalating Poison, Viper's Bite on Deadly Poison II + Close Combat II, Shroud on Conceal + Beguiling Shades + Cooldown Recovery II, Stolen Sight (14 of 14).\nWhere they differ from this guide:\n- Shrapnel Trap: 2 of 14 use it (13% of all Viper Strike Infiltrators). Most skip the trap pre-stack entirely.\n- Ascendancy: after Stolen Sight they take The Grand Heist (10), Cadigan's Forge (9) and Perfect Crime (9). Expert Planning, this guide's first pick, is on 5.\n- Six of this guide's notables are on none of the 14: Subterfuge Mask, Perandus Heirloom, Blighted Blade, Mystic Stance, Shuriken, Eye for Trouble.\n- Common on the ladder but not here: Blinding Strike and Flow State (10 each), Pocket Sand, Dizzying Sweep and Chakra of Impact (9 each), Distracted Target and Stacking Toxins (8 each).\nThe build is stored exactly as MrRonit published it; none of the above has been applied.",

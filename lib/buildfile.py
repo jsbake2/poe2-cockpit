@@ -94,6 +94,22 @@ def _plain(text: str) -> str:
     return " ".join(text.split())
 
 
+# The game shows `description` in a small panel, and none of the game-accepted
+# files we have carries more than a line or two. A build's stored notes can run
+# to pages (guide text, ladder cross-checks, crafting), so the file gets the
+# opening and the cockpit keeps the rest.
+MAX_DESCRIPTION = 600
+
+
+def _description(text: str) -> str:
+    flat = _plain(text)
+    if len(flat) <= MAX_DESCRIPTION:
+        return flat
+    cut = flat[:MAX_DESCRIPTION]
+    stop = max(cut.rfind(". "), cut.rfind("! "))
+    return (cut[:stop + 1] if stop > MAX_DESCRIPTION // 2 else cut.rstrip() + "...")
+
+
 def _item_hint(item, max_mods: int = MAX_HINT_MODS) -> tuple[str, str]:
     """(unique_name, additional_text) for one stored item.
 
@@ -336,6 +352,7 @@ def export(build, *, variant_id: str = "", author: str = "", link: str = "",
     spec = _spec_for(root, getattr(variant, "tree_spec_id", "") or "") if root is not None else None
     wsets = _weapon_sets(spec)
 
+    node_notes = dict(getattr(src_tree, "node_notes", None) or {})
     passives: list = []
     unresolved: list[int] = []
     for nid in nodes:
@@ -344,9 +361,18 @@ def export(build, *, variant_id: str = "", author: str = "", link: str = "",
             unresolved.append(nid)
             continue
         wset = wsets.get(nid)
+        note = _plain(node_notes.get(str(nid), ""))
         # GGG's own example files use the bare-string shorthand wherever there
         # is nothing else to say, so match that and keep the file readable.
-        passives.append({"id": sid, "weapon_set": wset} if wset else sid)
+        if wset or note:
+            entry = {"id": sid}
+            if wset:
+                entry["weapon_set"] = wset
+            if note:
+                entry["additional_text"] = note
+            passives.append(entry)
+        else:
+            passives.append(sid)
 
     skills, skill_notes = ([], {"disabled_groups": 0, "gems_without_id": 0,
                                 "extra_actives": 0})
@@ -383,7 +409,7 @@ def export(build, *, variant_id: str = "", author: str = "", link: str = "",
         doc["link"] = str(link).strip()
     desc = description or getattr(build, "notes", "") or ""
     if desc:
-        doc["description"] = _plain(desc)
+        doc["description"] = _description(desc)
     if asc_id:
         doc["ascendancy"] = asc_id
     if passives:
@@ -835,7 +861,7 @@ def export_progression(build, *, author: str = "", link: str = "",
         doc["link"] = str(link).strip()
     desc = description or getattr(build, "notes", "") or ""
     if desc:
-        doc["description"] = _plain(desc)
+        doc["description"] = _description(desc)
     if head["doc"].get("ascendancy"):
         doc["ascendancy"] = head["doc"]["ascendancy"]
     if passives:

@@ -58,6 +58,9 @@ class StoredTree:
     mastery_effects: list[int] = field(default_factory=list)
     jewel_sockets: dict[str, str] = field(default_factory=dict)  # nodeId(str) -> itemId
     jewels: list[dict] = field(default_factory=list)
+    # nodeId(str) -> a short instruction the tree cannot express on its own:
+    # which attribute an attribute node takes, which option a choice node picks.
+    node_notes: dict[str, str] = field(default_factory=dict)
     url: str = ""
 
 
