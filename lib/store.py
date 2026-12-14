@@ -96,6 +96,10 @@ class Build:
     ascendancy: str = ""
     main_skill: str = ""
     pob_code: str = ""
+    # Set when the build came from a written guide in data/guides/ instead of a
+    # PoB export (lib/guide.py). Re-importing that guide updates this build in
+    # place rather than making a second copy.
+    source_guide: str = ""
     imported_at: str = field(default_factory=_now)
     imported_by: str = ""
     notes: str = ""

@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import functools
 import html
 import re
 import time
@@ -15,13 +16,20 @@ from typing import Any
 
 import httpx
 
+from . import tree as _tree
+
 
 MAXROLL_INDEX = "https://maxroll.gg/poe2/build-guides"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (poe2-companion)"
 
-# PoE2 base classes and their ascendancies (0.5 "Return of the Ancients").
-# 0.5.0 introduced two new ascendancies: Martial Artist (Monk), Spirit Walker (Huntress).
+# Fallback only -- the live list comes from the passive tree itself (see
+# classes() below), because a patch that adds a class ships it in the tree data
+# and a hardcoded table silently misfiles every guide for the new class. 1.0
+# added Shadow (Assassin, Infiltrator) and Duelist (Master at Arms, Knight),
+# which is exactly the case this fallback used to get wrong.
 CLASSES: dict[str, list[str]] = {
+    "Shadow":    ["Assassin", "Infiltrator"],
+    "Duelist":   ["Master at Arms", "Knight"],
     "Witch":     ["Infernalist", "Blood Mage", "Lich"],
     "Sorceress": ["Stormweaver", "Chronomancer"],
     "Monk":      ["Invoker", "Acolyte of Chayula", "Martial Artist"],
@@ -36,14 +44,30 @@ CLASSES: dict[str, list[str]] = {
 LEVELING_KEYWORDS = ("leveling", "level ", "1-6", "1-8", "1-9", "campaign")
 
 
+@functools.lru_cache(maxsize=1)
+def classes() -> dict[str, list[str]]:
+    """{class: [ascendancies]} from the newest tree we have, else CLASSES."""
+    try:
+        raw = _tree.load_raw(_tree.tree_path_for(_tree.latest_version()))
+        found = {c["name"]: [a["name"] for a in (c.get("ascendancies") or [])]
+                 for c in raw.get("classes") or [] if c.get("name")}
+    except Exception:
+        found = {}
+    # Ignore PoE1 leftovers in the tree's class list (Marauder, Templar) --
+    # they have no ascendancies in PoE2 data.
+    live = {k: v for k, v in found.items() if v}
+    return live or dict(CLASSES)
+
+
 def _infer_class_ascendancy(title: str) -> tuple[str, str]:
     # Prefer the longest matching ascendancy name so "Abyssal Lich" wins over
     # "Lich", "Acolyte of Chayula" wins over any shorter conflict, etc.
     lower = title.lower()
+    known = classes()
     best_class = ""
     best_asc = ""
     best_len = 0
-    for cls, ascs in CLASSES.items():
+    for cls, ascs in known.items():
         for asc in ascs:
             asc_l = asc.lower()
             if asc_l in lower and len(asc_l) > best_len:

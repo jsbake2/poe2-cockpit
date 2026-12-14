@@ -1,0 +1,735 @@
+{
+  "id": "trap-infiltrator",
+  "label": "Shadow — Trap Infiltrator",
+  "class": "Shadow",
+  "ascendancy": "Infiltrator",
+  "tree_version": "1_0",
+  "phase": "leveling",
+  "active_stage": "v5",
+  "notes": "Impale-trap Infiltrator for PoE2 1.0. Stack Impales with Shrapnel/Cluster Trap, extract them with Freezing Trap and Dart Traps, consume Freeze with Concussive Trap. Trap weapon grants Shrapnel Trap free; dagger on weapon swap is only there to hold Shroud. Compiled from six day-1-3 guides, then checked node by node against the 1.0 tree and gem data.",
+  "scanner_keywords": [
+    "infiltrator",
+    "trap",
+    "cluster trap",
+    "impale",
+    "shadow"
+  ],
+  "links": [
+    {
+      "title": "ConquestCapped — Trap Infiltrator",
+      "url": "https://conquestcapped.com/guides/path-of-exile-2/trap-infiltrator-build/"
+    },
+    {
+      "title": "ConquestCapped — Infiltrator ascendancy",
+      "url": "https://conquestcapped.com/guides/path-of-exile-2/infiltrator-ascendancy/"
+    },
+    {
+      "title": "Metaroad — Shadow Trapper levelling",
+      "url": "https://metaroad.gg/poe2/build-guides/shadow-trapper-leveling-guide-infiltrator-poe2-10"
+    },
+    {
+      "title": "Poe-Vault — Freezing/Concussive Trap levelling",
+      "url": "https://www.poe-vault.com/poe2/shadow/infiltrator/concussive-trap-leveling-build"
+    },
+    {
+      "title": "Mobalytics — Redviles Shadow Traps",
+      "url": "https://mobalytics.gg/poe-2/builds/redviles-shadow-traps-leveling-guide"
+    },
+    {
+      "title": "Dving — Cluster Trap Shadow",
+      "url": "https://dving.net/guides/poe-2-cluster-trap-shadow-build-guide"
+    }
+  ],
+  "stages": [
+    {
+      "label": "1-5 (A1 opening)",
+      "level_to": 5,
+      "main_skill": "Shrapnel Trap",
+      "notables": [
+        "Flow Like Water",
+        "Essence of the Storm"
+      ],
+      "notes": "Shrapnel Trap is free from any trap base, so the first points go into generic speed and damage rather than the trap cluster, which is out of reach until Act 2. Viper Strike is filler for single targets until Concussive Trap. Swap to Clay Trap the moment Red Vale weapon racks give one.",
+      "skills": [
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap"
+          ]
+        },
+        {
+          "label": "Freezing Trap",
+          "gems": [
+            "Freezing Trap",
+            "Ice Bite I"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud"
+          ]
+        },
+        {
+          "label": "Filler",
+          "gems": [
+            "Viper Strike"
+          ]
+        }
+      ],
+      "gear": {
+        "Weapon 1": {
+          "base": "Basket Trap",
+          "mods": [
+            "Increased Physical Damage",
+            "Adds Physical Damage to Attacks"
+          ]
+        },
+        "Weapon 1 Swap": {
+          "base": "Dagger",
+          "mods": [
+            "Any dagger — it only has to hold Shroud"
+          ]
+        }
+      }
+    },
+    {
+      "label": "6-14 (A1)",
+      "level_to": 14,
+      "main_skill": "Freezing Trap",
+      "notables": [
+        "Concussive Attack",
+        "Flow State"
+      ],
+      "notes": "Concussive Trap from the Rust King completes the rotation: Freezing Trap to freeze and extract Impales, Concussive Trap to consume the Freeze. This is the roughest stretch of the campaign — Ice Bite I on Freezing Trap before any damage support, because nothing works until the freeze lands. Herald of Ice from the King in the Mists (+30 Spirit).",
+      "skills": [
+        {
+          "label": "Freezing Trap",
+          "gems": [
+            "Freezing Trap",
+            "Ice Bite I",
+            "Elemental Armament I"
+          ]
+        },
+        {
+          "label": "Concussive Trap",
+          "gems": [
+            "Concussive Trap",
+            "Cold Attunement"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality I"
+          ]
+        },
+        {
+          "label": "Herald of Ice",
+          "gems": [
+            "Herald of Ice",
+            "Magnified Area I"
+          ]
+        },
+        {
+          "label": "Boss opener",
+          "gems": [
+            "Frost Bomb",
+            "Rapid Casting I"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Second Wind I"
+          ]
+        }
+      ],
+      "gear": {
+        "Weapon 1": {
+          "base": "Clamping Trap",
+          "mods": [
+            "Increased Physical Damage",
+            "Adds Physical Damage to Attacks",
+            "Implicit pins — pairs with Excruciation later"
+          ]
+        },
+        "Weapon 1 Swap": {
+          "base": "Dagger",
+          "mods": [
+            "Any dagger — it only has to hold Shroud"
+          ]
+        },
+        "Boots": {
+          "base": "Boots",
+          "mods": [
+            "Movement Speed",
+            "Maximum Life"
+          ]
+        },
+        "Ring 1": {
+          "base": "Iron Ring",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Maximum Life"
+          ]
+        }
+      }
+    },
+    {
+      "label": "15-30 (A2)",
+      "level_to": 30,
+      "main_skill": "Freezing Trap",
+      "notables": [
+        "Killer Instinct",
+        "Engineering Enigma",
+        "Specialty Sapper",
+        "Catalytic Trigger",
+        "Essence of the Mountain",
+        "Mystic Stance",
+        "Step Like Mist"
+      ],
+      "ascendancy_notables": [
+        "Expert Planning"
+      ],
+      "notes": "The trap cluster comes online: Engineering Enigma (+1 cooldown use on trap skills), Catalytic Trigger (cooldown back on ailing kills), Specialty Sapper (Freeze AND Electrocute can be consumed one extra time, plus 10% rearm). Expert Planning at the Act 2 trial is the first ascendancy pick and the answer to running dry on traps. At 16, craft the Urn Trap: Alch, two Exalts or a Regal, two Artificer's for sockets, Iron Runes in them.",
+      "skills": [
+        {
+          "label": "Freezing Trap",
+          "gems": [
+            "Freezing Trap",
+            "Ice Bite I",
+            "Elemental Armament I",
+            "Magnified Area I",
+            "Freeze"
+          ]
+        },
+        {
+          "label": "Concussive Trap",
+          "gems": [
+            "Concussive Trap",
+            "Concentrated Area",
+            "Cold Attunement",
+            "Elemental Armament I"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality I",
+            "Rapid Attacks I"
+          ]
+        },
+        {
+          "label": "Herald of Ice",
+          "gems": [
+            "Herald of Ice",
+            "Magnified Area I",
+            "Cold Attunement"
+          ]
+        },
+        {
+          "label": "Fire Trap",
+          "gems": [
+            "Fire Trap",
+            "Wildfire"
+          ]
+        },
+        {
+          "label": "Boss opener",
+          "gems": [
+            "Frost Bomb",
+            "Rapid Casting I",
+            "Potent Exposure"
+          ]
+        },
+        {
+          "label": "Marks and curses",
+          "gems": [
+            "Freezing Mark",
+            "Elemental Weakness",
+            "Focused Curse"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Second Wind I",
+            "Rapid Attacks I"
+          ]
+        }
+      ],
+      "gear": {
+        "Weapon 1": {
+          "base": "Urn Trap",
+          "mods": [
+            "65%+ Increased Physical Damage",
+            "High flat Physical Damage to Attacks",
+            "Two sockets for Iron Runes",
+            "Attack Speed"
+          ]
+        },
+        "Weapon 1 Swap": {
+          "base": "Dagger",
+          "mods": [
+            "Any dagger — it only has to hold Shroud"
+          ]
+        },
+        "Helmet": {
+          "base": "Evasion helmet",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        },
+        "Body Armour": {
+          "base": "Evasion/Energy Shield body",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Evasion Rating"
+          ]
+        },
+        "Gloves": {
+          "base": "Gloves",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Adds Cold Damage to Attacks",
+            "Attack Speed",
+            "Maximum Life"
+          ]
+        },
+        "Boots": {
+          "base": "Boots",
+          "mods": [
+            "Movement Speed",
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        },
+        "Amulet": {
+          "base": "Amulet",
+          "mods": [
+            "+1 to Level of all Trap Skills",
+            "Dexterity or Intelligence",
+            "Maximum Life",
+            "Spirit"
+          ]
+        },
+        "Belt": {
+          "base": "Belt",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Strength"
+          ]
+        },
+        "Ring 1": {
+          "base": "Iron Ring",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        },
+        "Ring 2": {
+          "base": "Iron Ring",
+          "mods": [
+            "Adds Cold Damage to Attacks",
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        }
+      }
+    },
+    {
+      "label": "31-51 (A3-A4)",
+      "level_to": 51,
+      "main_skill": "Freezing Trap",
+      "notables": [
+        "Dizzying Sweep",
+        "Devastating Devices",
+        "Clever Construction",
+        "Blighted Barbs",
+        "Prospero's Pact"
+      ],
+      "ascendancy_notables": [
+        "Target: The Lord's Labyrinth"
+      ],
+      "notes": "Detonate and Conceal arrive at 31 and change how the build is played: enter Stealth, pre-place traps, break Stealth as an Ambush. Devastating Devices and Prospero's Pact both pay off the order traps trigger in, so the pre-place is worth doing deliberately. The Act 3 trial takes Target: The Lord's Labyrinth for Dart Traps, which auto-extract Impales when a hazard detonates. Spike Trap at 33 is the campaign's best base for this build — its implicit makes impaling hits Impale one extra time.",
+      "skills": [
+        {
+          "label": "Freezing Trap",
+          "gems": [
+            "Freezing Trap",
+            "Ice Bite I",
+            "Elemental Armament I",
+            "Magnified Area I",
+            "Freeze",
+            "Deep Freeze"
+          ]
+        },
+        {
+          "label": "Concussive Trap",
+          "gems": [
+            "Concussive Trap",
+            "Concentrated Area",
+            "Cold Attunement",
+            "Elemental Focus"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality I",
+            "Rapid Attacks I",
+            "Blindside"
+          ]
+        },
+        {
+          "label": "Dart Traps",
+          "gems": [
+            "Dart Traps",
+            "Living Lightning II"
+          ]
+        },
+        {
+          "label": "Detonate",
+          "gems": [
+            "Detonate"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Second Wind I"
+          ]
+        },
+        {
+          "label": "Herald of Ice",
+          "gems": [
+            "Herald of Ice",
+            "Magnified Area I",
+            "Cold Attunement"
+          ]
+        },
+        {
+          "label": "Marks and curses",
+          "gems": [
+            "Freezing Mark",
+            "Elemental Weakness",
+            "Focused Curse"
+          ]
+        },
+        {
+          "label": "Fire Trap",
+          "gems": [
+            "Fire Trap",
+            "Wildfire",
+            "Magnified Area I"
+          ]
+        }
+      ],
+      "gear": {
+        "Weapon 1": {
+          "base": "Spike Trap",
+          "mods": [
+            "Impaling Hits Impale +1 time (implicit)",
+            "Increased Physical Damage",
+            "Adds Physical Damage to Attacks",
+            "+ to Level of all Trap Skills",
+            "Attack Speed"
+          ]
+        },
+        "Weapon 1 Swap": {
+          "base": "Dagger",
+          "mods": [
+            "Any dagger — it only has to hold Shroud"
+          ]
+        },
+        "Helmet": {
+          "base": "Evasion/Energy Shield helmet",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Energy Shield"
+          ]
+        },
+        "Body Armour": {
+          "base": "Evasion/Energy Shield body",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Evasion and Energy Shield"
+          ]
+        },
+        "Gloves": {
+          "base": "Gloves",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Adds Cold Damage to Attacks",
+            "Attack Speed",
+            "Maximum Life"
+          ]
+        },
+        "Boots": {
+          "base": "Boots",
+          "mods": [
+            "Movement Speed",
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        },
+        "Amulet": {
+          "base": "Amulet",
+          "mods": [
+            "+1 to Level of all Trap Skills",
+            "Spirit",
+            "Maximum Life",
+            "Attributes"
+          ]
+        },
+        "Belt": {
+          "base": "Belt",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Flask charge recovery"
+          ]
+        },
+        "Ring 1": {
+          "base": "Ring",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        },
+        "Ring 2": {
+          "base": "Ring",
+          "mods": [
+            "Adds Cold Damage to Attacks",
+            "Maximum Life",
+            "Chaos Resistance"
+          ]
+        }
+      }
+    },
+    {
+      "label": "52+ (Endgame)",
+      "level_to": 100,
+      "main_skill": "Cluster Trap",
+      "notables": [
+        "Tenfold Attacks",
+        "Thin Ice",
+        "Heavy Frost",
+        "Blinding Strike",
+        "Stripped Defences",
+        "Overexposure",
+        "Vivisection",
+        "Lasting Anguish",
+        "Torturer's Thrill",
+        "Stormbreaker",
+        "Distracted Target",
+        "Vile Wounds",
+        "Careful Planning"
+      ],
+      "ascendancy_notables": [
+        "The Grand Heist",
+        "Target: Maligaro's Workshop"
+      ],
+      "notes": "Cluster Trap replaces Concussive Trap as the Impale applicator (15+ Impales), Electrocution Trap electrifies the stack, Dart Traps with Living Lightning II extract it. Null Trap clears packs. The seven notables past the written guide's list are what the spare ~30 points buy: Vivisection (+5 max Impales) and Lasting Anguish (extra extraction) scale the whole payoff, Stormbreaker and Vile Wounds are near-unconditional with freeze plus electrocute up, and Distracted Target pays off both Blind and Detonate's Ambush. The Grand Heist is a choice of one reward, not a package: Maligaro's Perfection (item), Izaro's Prototype (totem) or Cadigan's Masterwork.",
+      "skills": [
+        {
+          "label": "Cluster Trap",
+          "gems": [
+            "Cluster Trap",
+            "Brutality II",
+            "Magnified Area II",
+            "Rapid Attacks I",
+            "Ricochet I",
+            "Rearm I"
+          ]
+        },
+        {
+          "label": "Electrocution Trap",
+          "gems": [
+            "Electrocution Trap",
+            "Magnified Area II",
+            "Rearm I"
+          ]
+        },
+        {
+          "label": "Dart Traps",
+          "gems": [
+            "Dart Traps",
+            "Living Lightning II",
+            "Chain II",
+            "Fork"
+          ]
+        },
+        {
+          "label": "Null Trap",
+          "gems": [
+            "Null Trap",
+            "Magnified Area II",
+            "Brutality II"
+          ]
+        },
+        {
+          "label": "Freezing Trap",
+          "gems": [
+            "Freezing Trap",
+            "Ice Bite II",
+            "Freeze",
+            "Magnified Area II",
+            "Elemental Penetration"
+          ]
+        },
+        {
+          "label": "Concussive Trap",
+          "gems": [
+            "Concussive Trap",
+            "Cold Attunement",
+            "Concentrated Area",
+            "Elemental Focus",
+            "Frozen Spite"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Second Wind II"
+          ]
+        },
+        {
+          "label": "Detonate",
+          "gems": [
+            "Detonate"
+          ]
+        },
+        {
+          "label": "Curse",
+          "gems": [
+            "Despair",
+            "Focused Curse"
+          ]
+        },
+        {
+          "label": "Spirit reservation",
+          "gems": [
+            "Herald of Ice",
+            "Magnified Area II",
+            "Cold Attunement"
+          ]
+        },
+        {
+          "label": "Spirit reservation 2",
+          "gems": [
+            "Scrap Collector",
+            "Wind Dancer"
+          ]
+        }
+      ],
+      "gear": {
+        "Weapon 1": {
+          "base": "Masterwork Trap",
+          "mods": [
+            "+1 to Trap Limit (implicit)",
+            "Increased Physical Damage",
+            "High flat Physical Damage to Attacks",
+            "+ to Level of all Trap Skills",
+            "Attack Speed",
+            "Adds Cold Damage to Attacks"
+          ]
+        },
+        "Weapon 1 Swap": {
+          "base": "Dagger",
+          "mods": [
+            "Any dagger — it only has to hold Shroud"
+          ]
+        },
+        "Helmet": {
+          "base": "Evasion/Energy Shield helmet",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Energy Shield"
+          ]
+        },
+        "Body Armour": {
+          "base": "Evasion/Energy Shield body",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Evasion and Energy Shield",
+            "Chaos Resistance"
+          ]
+        },
+        "Gloves": {
+          "base": "Gloves",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Adds Cold Damage to Attacks",
+            "Attack Speed",
+            "Trap Throwing Speed",
+            "Maximum Life"
+          ]
+        },
+        "Boots": {
+          "base": "Boots",
+          "mods": [
+            "30%+ Movement Speed",
+            "Maximum Life",
+            "Elemental Resistances",
+            "Cooldown Recovery Rate"
+          ]
+        },
+        "Amulet": {
+          "base": "Amulet",
+          "mods": [
+            "+1 to Level of all Trap Skills",
+            "Spirit",
+            "Maximum Life",
+            "Attributes",
+            "Cooldown Recovery Rate"
+          ]
+        },
+        "Belt": {
+          "base": "Belt",
+          "mods": [
+            "Maximum Life",
+            "Elemental Resistances",
+            "Cooldown Recovery Rate",
+            "Charm charges"
+          ]
+        },
+        "Ring 1": {
+          "base": "Ring",
+          "mods": [
+            "Adds Physical Damage to Attacks",
+            "Maximum Life",
+            "Elemental Resistances"
+          ]
+        },
+        "Ring 2": {
+          "base": "Ring",
+          "mods": [
+            "Adds Cold Damage to Attacks",
+            "Maximum Life",
+            "Chaos Resistance"
+          ]
+        }
+      }
+    }
+  ]
+}
