@@ -185,6 +185,30 @@ def test_build_from_spec():
     check("dropped skill expires", fz["level_interval"], [1, 20])
 
 
+def test_exact_nodes_are_used_as_written():
+    """A spec that lists node ids is not re-planned, and bad ids are reported."""
+    if not _have_tree() or not gems.available():
+        print("  (skipped exact nodes: data not fetched)")
+        return
+    start = treeplan.class_start("Shadow", TREE_VERSION)
+    plan = treeplan.plan([{"label": "x", "level_to": 20,
+                           "notables": ["Engineering Enigma"]}],
+                         class_name="Shadow", version=TREE_VERSION)
+    nodes = plan["stages"][0]["nodes"]
+    spec = {"id": "exact", "class": "Shadow", "ascendancy": "Infiltrator",
+            "tree_version": TREE_VERSION, "extra_notes": "ours",
+            "notes": "theirs",
+            "stages": [{"label": "1-20 (A1)", "level_to": 20,
+                        "nodes": nodes + [999999999]}]}
+    made = guide.build_from_spec(spec)
+    check("allocation kept", made["build"].build_variants[0].tree.nodes, nodes)
+    check("bad id reported", [n["node"] for n in made["report"]["unknown_nodes"]],
+          [999999999])
+    check("points exclude the start node", made["report"]["stages"][0]["points_spent"],
+          len([n for n in nodes if n != start]))
+    check("our notes follow theirs", made["build"].notes, "theirs\n\nours")
+
+
 def test_shipped_guides_resolve_completely():
     """Every guide in data/guides/ must resolve against its own patch."""
     found = guide.available()
@@ -204,7 +228,7 @@ def test_shipped_guides_resolve_completely():
         made = guide.build_from_spec(spec)
         rep = made["report"]
         for field in ("missing_notables", "unreachable_notables",
-                      "unknown_gems", "unknown_slots"):
+                      "unknown_gems", "unknown_slots", "unknown_nodes"):
             if rep[field]:
                 raise AssertionError(f"{g['id']}: {field} -> {rep[field]}")
         for stage in rep["stages"]:
@@ -245,7 +269,8 @@ def test_shipped_guides_are_visible_in_the_ui():
 def main() -> int:
     for fn in (test_points_at_level, test_resolve_names,
                test_plan_is_connected_and_legal, test_gem_lookup,
-               test_build_from_spec, test_shipped_guides_resolve_completely,
+               test_build_from_spec, test_exact_nodes_are_used_as_written,
+               test_shipped_guides_resolve_completely,
                test_shipped_guides_are_visible_in_the_ui):
         fn()
     print("lib.guide tests passed.")

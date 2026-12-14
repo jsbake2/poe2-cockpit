@@ -117,6 +117,31 @@ def _items(stage: dict, report: dict) -> dict[str, store.StoredItem]:
     return items
 
 
+def _with_extra(notes, extra) -> str:
+    """A guide's own notes, then ours -- kept apart so a re-import of the
+    source page cannot overwrite what was added by hand or from ladder data."""
+    return "\n\n".join(str(x).strip() for x in (notes, extra) if x and str(x).strip())
+
+
+def _exact_allocation(stage: dict, planned: dict, raw_nodes: dict, report: dict) -> dict:
+    nodes, asc = [], []
+    for n in stage["nodes"]:
+        info = raw_nodes.get(int(n))
+        if info is None:
+            report["unknown_nodes"].append({"node": int(n), "stage": stage.get("label", "")})
+            continue
+        nodes.append(int(n))
+        if info.get("ascendancyName"):
+            asc.append(int(n))
+    spent = sum(1 for n in nodes
+                if not raw_nodes[n].get("ascendancyName")
+                and not raw_nodes[n].get("classesStart"))
+    out = dict(planned)
+    out.update(nodes=nodes, ascendancy_nodes=asc, points_spent=spent,
+               over_budget=spent > planned["points_available"])
+    return out
+
+
 def build_from_spec(spec: dict, *, imported_by: str = "", build_id: str = "") -> dict:
     """{"build": Build, "report": {...}} for one guide spec.
 
@@ -147,8 +172,14 @@ def build_from_spec(spec: dict, *, imported_by: str = "", build_id: str = "") ->
     report["unreachable_notables"] = plan["unreachable"]
     report["quest_points_assumed"] = plan["quest_points_assumed"]
 
+    raw_nodes = treeplan._raw_nodes(version)
+    report["unknown_nodes"] = []
     variants: list[store.BuildVariant] = []
     for idx, (stage, planned) in enumerate(zip(stages_in, plan["stages"])):
+        if stage.get("nodes"):
+            # The guide gives the allocation node for node (a Mobalytics or
+            # PoB-derived spec): use it as written instead of re-planning it.
+            planned = _exact_allocation(stage, planned, raw_nodes, report)
         label = str(stage.get("label") or f"Stage {idx + 1}").strip()
         skills = _canonical_skills(stage, report)
         items = _items(stage, report)
@@ -167,7 +198,7 @@ def build_from_spec(spec: dict, *, imported_by: str = "", build_id: str = "") ->
                 nodes=list(planned["nodes"]),
             ),
             skills=skills,
-            notes=str(stage.get("notes") or ""),
+            notes=_with_extra(stage.get("notes"), (spec.get("stage_extra_notes") or {}).get(label)),
         ))
         report["stages"].append({
             "label": label,
@@ -194,7 +225,7 @@ def build_from_spec(spec: dict, *, imported_by: str = "", build_id: str = "") ->
         phase=str(spec.get("phase") or "leveling"),
         character_class=class_name,
         ascendancy=ascendancy,
-        notes=str(spec.get("notes") or ""),
+        notes=_with_extra(spec.get("notes"), spec.get("extra_notes")),
         imported_by=imported_by,
         source_guide=str(spec.get("id") or ""),
         build_variants=variants,

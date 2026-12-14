@@ -1,0 +1,1500 @@
+{
+  "id": "mrronit-s-viper-strike-infiltrator",
+  "label": "MrRonit's Viper Strike Infiltrator League Starter",
+  "class": "Shadow",
+  "ascendancy": "Infiltrator",
+  "tree_version": "1_0",
+  "phase": "both",
+  "source": {
+    "site": "mobalytics",
+    "url": "https://mobalytics.gg/poe-2/builds/mrronit-s-viper-strike-infiltrator",
+    "author": "MrRonit",
+    "updated_at": "2026-12-14T17:58:24Z"
+  },
+  "notes": "",
+  "links": [
+    {
+      "url": "https://mobalytics.gg/poe-2/builds/mrronit-s-viper-strike-infiltrator",
+      "title": "Mobalytics guide"
+    }
+  ],
+  "tags": [
+    "1.0 CoW",
+    "Creator",
+    "End Game",
+    "Infiltrator",
+    "SSF",
+    "Shadow",
+    "Speed Leveling",
+    "Starter"
+  ],
+  "stages": [
+    {
+      "label": "1-15 (Act 1)",
+      "level_to": 15,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        38676,
+        27910,
+        53938,
+        36931,
+        24647,
+        30634,
+        63064
+      ],
+      "attribute_nodes": {},
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Rapid Attacks I",
+            "Escalating Poison"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal"
+          ]
+        },
+        {
+          "label": "Pestilent Volley",
+          "gems": [
+            "Pestilent Volley",
+            "Magnified Area I",
+            "Profanity"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality I"
+          ]
+        },
+        {
+          "label": "Whispers of the Damned",
+          "gems": [
+            "Whispers of the Damned"
+          ]
+        }
+      ],
+      "gear": {
+        "Gloves": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Stocky Mitts"
+        },
+        "Boots": {
+          "mods": [
+            "10% increased Movement Speed"
+          ],
+          "base": "Rough Greaves"
+        },
+        "Ring 1": {
+          "mods": [],
+          "base": "Iron Ring"
+        },
+        "Ring 2": {
+          "mods": [],
+          "base": "Iron Ring"
+        },
+        "Weapon 1": {
+          "mods": [],
+          "base": "Glass Shank"
+        },
+        "Weapon 2": {
+          "mods": [],
+          "base": "Glass Shank"
+        }
+      },
+      "notes": "Dual Wield Daggers From The Start\nCreate your shadow character. Kill Zombie for dual daggers!\nEquip Basket Trap into Weapon Set 2 which unlocks Shrapnel Trap which applies Impale onto enemies. Impale is a debuff which can be extracted to deal extra damage.\nContinue on to the next chest for the Shroud skill gem. We can use Shrapnel Trap (and other trap skills) whilst in Stealth and not break it! So use this combo early on!\n\nEQUIPMENT\nLook for Daggers with Flat Physical Damage, % Physical Damage\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\n\nSKILL GEMS\nLevels 1-5\nLevel 1 Skill Gems:\nRenly: Viper Strike\nClearfell: Spare\nSupport Gems:\nThe Devourer - Rapid Attacks I  for Viper Strike. This means you can have 3 simultaneous Viper Strike Poisons on an enemy, assuming no other modifiers\nThe Grelwood, Areagne - Escalating Poison for Viper Strike. This means you can have 3 simultaneous Viper Strike Poisons on an enemy, assuming no other modifiers\nUpgrading Priority: Viper Strike then Shroud\nLevels 6-14\nLevel 3 Skill Gems:\nThe Rust King: Pestilent Volley\nLeague Mechanic Grim Tangle: Upgrade Viper Strike\nLachlann: Upgrade Shroud\nLevel 4 Skill Gems:\nHunting Ground: Upgrade Viper Strike\nOgham Farmlands: Upgrade Pestilent Volley\nOgham Farmlands League Mechanic: Upgrade Shroud\nKing of The Mists Spirit Gem (Lvl 4): Jagged Edge\nLevel 5 Skill Gem\nLeitis - Whispers of the Damned\nSupport Gems:\nTomb of the Consort, Haunted Treasure - Brutality I for Shrapnel Trap\nHunting Grounds, Dryad Ritual - Magnified Area I for Pestilent Volley\nOgham Village, The Executioner - Conceal for Shroud\nThe Manor Ramparts, Gallows - Profanity for Pestilent Volley\nUpgrading Priority: Viper Strike then Pestilent Volley then Shroud\nGeneral Rotation\nWeaker enemies\nShroud-> Viper Strike (dash and then 3 times if needed)-> Pestilent Volley\nStronger enemies\nShroud-> Whispers of the Damned -> Shrapnel Trap x4  to build impale -> Viper Strike x3 -> Pestilent Volley\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n1) Nimble Hands\n2) Weak Points - more damage when inflicting poison and impale\n3) Concussive Attack - more attack damage\n4) From the Shadows - more damage with ambushing skills (Viper Strike from Stealth)\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+    },
+    {
+      "label": "16-30 (Act 2)",
+      "level_to": 30,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        38676,
+        27910,
+        53938,
+        36931,
+        24647,
+        30634,
+        63064,
+        11604,
+        17088,
+        42750,
+        37691,
+        56453,
+        50635,
+        25971,
+        16387,
+        51741,
+        5655,
+        12237,
+        64667,
+        44360,
+        41601,
+        55982,
+        27955,
+        51477,
+        44914,
+        36668,
+        58418
+      ],
+      "attribute_nodes": {},
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Deadly Poison I",
+            "Bursting Plague"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality I",
+            "Rapid Attacks I"
+          ]
+        },
+        {
+          "label": "Pestilent Volley",
+          "gems": [
+            "Pestilent Volley",
+            "Magnified Area I",
+            "Swift Affliction I"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Whispers of the Damned",
+          "gems": [
+            "Whispers of the Damned",
+            "Magnified Area I"
+          ]
+        }
+      ],
+      "gear": {
+        "Helmet": {
+          "mods": [],
+          "base": "Bandit Mask"
+        },
+        "Body Armour": {
+          "mods": [],
+          "base": "Ascetic Garb"
+        },
+        "Gloves": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Stocky Mitts"
+        },
+        "Boots": {
+          "mods": [
+            "10% increased Movement Speed"
+          ],
+          "base": "Rough Greaves"
+        },
+        "Amulet": {
+          "mods": [],
+          "base": "Pearlescent Amulet"
+        },
+        "Belt": {
+          "mods": [],
+          "base": "Wide Belt"
+        },
+        "Ring 1": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Ring 2": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Weapon 1": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 2": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        }
+      },
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nWith your first level 2 support gem replace Rapid Attacks I on Viper Strike with Deadly Poison I! Put Rapid Attacks I into Shrapnel Trap.\nThen when you get a second level 2 support gem replace Escalating Poison with Bursting Plague\nWhispers of the Damned is absolutely optional if you can be bothered to fit it in to bossing rotation!"
+    },
+    {
+      "label": "31-42 (Act 3)",
+      "level_to": 42,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        38676,
+        27910,
+        53938,
+        36931,
+        24647,
+        30634,
+        63064,
+        11604,
+        17088,
+        42750,
+        37691,
+        56453,
+        50635,
+        25971,
+        16387,
+        51741,
+        5655,
+        12237,
+        64667,
+        44360,
+        41601,
+        55982,
+        27955,
+        51477,
+        44914,
+        24958,
+        41877,
+        33463,
+        45304,
+        64325,
+        61119,
+        63431,
+        49996,
+        32183,
+        12253,
+        14658,
+        22517,
+        32896,
+        42959,
+        36668,
+        58418,
+        4991,
+        29322
+      ],
+      "attribute_nodes": {},
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Deadly Poison II",
+            "Bursting Plague",
+            "Escalating Poison"
+          ]
+        },
+        {
+          "label": "Viper's Bite",
+          "gems": [
+            "Viper's Bite",
+            "Deadly Poison I",
+            "Swift Affliction I",
+            "Brutality I"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Beguiling Shades"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality I",
+            "Rapid Attacks I"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Herald of Plague",
+          "gems": [
+            "Herald of Plague"
+          ]
+        },
+        {
+          "label": "Pestilent Volley",
+          "gems": [
+            "Pestilent Volley",
+            "Magnified Area I",
+            "Swift Affliction I"
+          ]
+        }
+      ],
+      "gear": {
+        "Helmet": {
+          "mods": [],
+          "base": "Bandit Mask"
+        },
+        "Body Armour": {
+          "mods": [],
+          "base": "Ascetic Garb"
+        },
+        "Gloves": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Stocky Mitts"
+        },
+        "Boots": {
+          "mods": [
+            "10% increased Movement Speed"
+          ],
+          "base": "Rough Greaves"
+        },
+        "Amulet": {
+          "mods": [],
+          "base": "Pearlescent Amulet"
+        },
+        "Belt": {
+          "mods": [],
+          "base": "Wide Belt"
+        },
+        "Ring 1": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Ring 2": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Weapon 1": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 2": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        }
+      },
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nHere we unlock Viper's Bite which is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nYou can ditch Pestilent Volley at this point\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+    },
+    {
+      "label": "43-52 (Act 4)",
+      "level_to": 52,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        38676,
+        27910,
+        53938,
+        36931,
+        24647,
+        30634,
+        63064,
+        11604,
+        17088,
+        42750,
+        37691,
+        56453,
+        50635,
+        25971,
+        16387,
+        51741,
+        5655,
+        12237,
+        64667,
+        44360,
+        41601,
+        55982,
+        27955,
+        51477,
+        44914,
+        24958,
+        41877,
+        33463,
+        45304,
+        64325,
+        61119,
+        63431,
+        49996,
+        32183,
+        12253,
+        14658,
+        22517,
+        32896,
+        42959,
+        41017,
+        45012,
+        64462,
+        53150,
+        17589,
+        36085,
+        37548,
+        37742,
+        14262,
+        15671,
+        14267,
+        28976,
+        29458,
+        53595,
+        38628,
+        23374,
+        2500,
+        6030,
+        15986,
+        36668,
+        58418,
+        4991,
+        29322
+      ],
+      "attribute_nodes": {},
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Deadly Poison II",
+            "Escalating Poison",
+            "Bursting Plague"
+          ]
+        },
+        {
+          "label": "Viper's Bite",
+          "gems": [
+            "Viper's Bite",
+            "Deadly Poison II",
+            "Swift Affliction II",
+            "Brutality II"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality II",
+            "Magnified Area II",
+            "Rapid Attacks II"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Beguiling Shades"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Herald of Plague",
+          "gems": [
+            "Herald of Plague"
+          ]
+        }
+      ],
+      "gear": {
+        "Helmet": {
+          "mods": [],
+          "base": "Bandit Mask"
+        },
+        "Body Armour": {
+          "mods": [],
+          "base": "Ascetic Garb"
+        },
+        "Gloves": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Stocky Mitts"
+        },
+        "Boots": {
+          "mods": [
+            "10% increased Movement Speed"
+          ],
+          "base": "Rough Greaves"
+        },
+        "Amulet": {
+          "mods": [],
+          "base": "Pearlescent Amulet"
+        },
+        "Belt": {
+          "mods": [],
+          "base": "Wide Belt"
+        },
+        "Ring 1": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Ring 2": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Weapon 1": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 2": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        }
+      },
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+    },
+    {
+      "label": "53-58 (Act 5)",
+      "level_to": 58,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        38676,
+        27910,
+        53938,
+        36931,
+        24647,
+        30634,
+        63064,
+        11604,
+        17088,
+        42750,
+        37691,
+        56453,
+        50635,
+        25971,
+        16387,
+        51741,
+        5655,
+        12237,
+        64667,
+        44360,
+        41601,
+        55982,
+        27955,
+        51477,
+        44914,
+        24958,
+        41877,
+        33463,
+        45304,
+        64325,
+        61119,
+        63431,
+        49996,
+        32183,
+        12253,
+        14658,
+        22517,
+        32896,
+        42959,
+        41017,
+        45012,
+        64462,
+        53150,
+        17589,
+        37548,
+        37742,
+        14262,
+        15671,
+        14267,
+        28976,
+        29458,
+        53595,
+        38628,
+        23374,
+        2500,
+        6030,
+        15986,
+        57821,
+        26034,
+        42805,
+        56838,
+        34324,
+        31765,
+        722,
+        3419,
+        30973,
+        49320,
+        52215,
+        56366,
+        36668,
+        58418,
+        4991,
+        29322
+      ],
+      "attribute_nodes": {},
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Deadly Poison II",
+            "Escalating Poison",
+            "Bursting Plague",
+            "Brutality II"
+          ]
+        },
+        {
+          "label": "Viper's Bite",
+          "gems": [
+            "Viper's Bite",
+            "Deadly Poison II",
+            "Swift Affliction II",
+            "Brutality II",
+            "Close Combat II"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Beguiling Shades",
+            "Cooldown Recovery II"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality II",
+            "Magnified Area II",
+            "Rapid Attacks II"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Herald of Plague",
+          "gems": [
+            "Herald of Plague"
+          ]
+        },
+        {
+          "label": "Conduit",
+          "gems": [
+            "Conduit",
+            "Living Lightning II",
+            "Elemental Armament II",
+            "Shock"
+          ]
+        }
+      ],
+      "gear": {
+        "Helmet": {
+          "mods": [],
+          "base": "Bandit Mask"
+        },
+        "Body Armour": {
+          "mods": [],
+          "base": "Ascetic Garb"
+        },
+        "Gloves": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Stocky Mitts"
+        },
+        "Boots": {
+          "mods": [
+            "10% increased Movement Speed"
+          ],
+          "base": "Rough Greaves"
+        },
+        "Amulet": {
+          "mods": [],
+          "base": "Pearlescent Amulet"
+        },
+        "Belt": {
+          "mods": [],
+          "base": "Wide Belt"
+        },
+        "Ring 1": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Ring 2": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Weapon 1": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 2": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 1 Swap": {
+          "mods": [
+            "Adds 1 to 4 Lightning Damage",
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Conduit Trap"
+        }
+      },
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for a Conduit Trap in Weapon Set 2 as this will provide us with Conduit as well as Shrapnel Trap - we can use Living Lightning II with this to really improve our clear speed\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nConduit is obtained by using a Conduit Trap - we use this to summon Living Lightning II minions which spread across the battlefield and deal good damage helping to improve our clear speed AND apply Shock!\n\nPASSIVE TREE\nPassive Tree – Act-by-Act Progression\n------------------------------------------------------------------------------------------------------------------------------------------------------------\nThe Passive Tree will evolve as I make my way through the campaign - I will eventually break this down act by act so you have a clearer idea of the progression\nThe main areas I'll be investing in are:\nPoison and Chaos Damage: Increasing overall damage output.\nPoison Magnitude: Making each Poison application hit harder.\nMaximum Poison Stacks: Allowing more Poisons to deal damage simultaneously.\nAttack Speed: Applying Poison more quickly and consistently.\nImpale: Exploring additional damage-scaling opportunities.\nDaggers and Dual Wielding: Taking advantage of weapon-specific bonuses.\nEvasion and Energy Shield: Improving defensive capabilities."
+    },
+    {
+      "label": "59-64 (Act 6)",
+      "level_to": 64,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        21336,
+        62984,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        24647,
+        30634,
+        63064,
+        27955,
+        51477,
+        44914,
+        11604,
+        17088,
+        42750,
+        50635,
+        25971,
+        37691,
+        56453,
+        16387,
+        24958,
+        41877,
+        33463,
+        45304,
+        64325,
+        61119,
+        63431,
+        49996,
+        32183,
+        12253,
+        41017,
+        45012,
+        8246,
+        64462,
+        53150,
+        37742,
+        14658,
+        22517,
+        59644,
+        42959,
+        51741,
+        57230,
+        52695,
+        60138,
+        57821,
+        31765,
+        59538,
+        47976,
+        32443,
+        16109,
+        17246,
+        58389,
+        36352,
+        18357,
+        722,
+        3419,
+        30973,
+        49320,
+        52215,
+        56366,
+        35755,
+        54058,
+        4423,
+        26034,
+        42805,
+        56838,
+        34324,
+        5655,
+        12237,
+        64667,
+        55982,
+        44360,
+        41601,
+        38676,
+        27910,
+        64056,
+        36931,
+        42747,
+        4991,
+        29322,
+        1894,
+        27091,
+        36668,
+        58418,
+        37563,
+        42151
+      ],
+      "attribute_nodes": {
+        "15671": "dex",
+        "24647": "dex",
+        "29517": "dex",
+        "32701": "dex",
+        "56045": "dex",
+        "61196": "dex",
+        "65009": "dex",
+        "722": "dex",
+        "11604": "str",
+        "51741": "str",
+        "12253": "int",
+        "14262": "int",
+        "14267": "int",
+        "14658": "int",
+        "16387": "int",
+        "17088": "int",
+        "24958": "int",
+        "26598": "int",
+        "31765": "int",
+        "32183": "int",
+        "33463": "int",
+        "41017": "int",
+        "41877": "int",
+        "47976": "int",
+        "49996": "int",
+        "57821": "int",
+        "59538": "int",
+        "48773": "dex"
+      },
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Deadly Poison II",
+            "Escalating Poison",
+            "Bursting Plague",
+            "Brutality II"
+          ]
+        },
+        {
+          "label": "Viper's Bite",
+          "gems": [
+            "Viper's Bite",
+            "Deadly Poison II",
+            "Swift Affliction II",
+            "Brutality II",
+            "Close Combat II"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Beguiling Shades",
+            "Cooldown Recovery II"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality II",
+            "Magnified Area II",
+            "Rapid Attacks II"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Herald of Plague",
+          "gems": [
+            "Herald of Plague"
+          ]
+        },
+        {
+          "label": "Conduit",
+          "gems": [
+            "Conduit",
+            "Living Lightning II",
+            "Elemental Armament II",
+            "Shock"
+          ]
+        }
+      ],
+      "gear": {
+        "Helmet": {
+          "mods": [],
+          "base": "Bandit Mask"
+        },
+        "Body Armour": {
+          "mods": [],
+          "base": "Ascetic Garb"
+        },
+        "Gloves": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Stocky Mitts"
+        },
+        "Boots": {
+          "mods": [
+            "10% increased Movement Speed"
+          ],
+          "base": "Rough Greaves"
+        },
+        "Amulet": {
+          "mods": [],
+          "base": "Pearlescent Amulet"
+        },
+        "Belt": {
+          "mods": [],
+          "base": "Wide Belt"
+        },
+        "Ring 1": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Ring 2": {
+          "mods": [
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Iron Ring"
+        },
+        "Weapon 1": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 2": {
+          "mods": [
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Simple Dagger"
+        },
+        "Weapon 1 Swap": {
+          "mods": [
+            "Adds 1 to 4 Lightning Damage",
+            "40% increased Physical Damage",
+            "Adds 1 to 4 Physical Damage"
+          ],
+          "base": "Conduit Trap"
+        }
+      },
+      "notes": "EQUIPMENT\nLook for Daggers with Flat Physical Damage -> % Physical Damage -> Flat Elemental Damage\nAdding in flat lightning damage runes may be useful as these will inflict Shock Debuff which will work with poison\nLook for a Conduit Trap as this will provide us with Conduit as well as Shrapnel Trap - we can use Living Lightning II with this to really improve our clear speed\nLook for Gloves/Rings with Flat Physical Damage\nLook for boots with movement speed\nWe are going Evasion/ES Hybrid\n\nSKILL GEMS\nViper's Bite is incredibly powerful allowing us to inflict Necrotic Poison with ease! This is an amazing single target skill! We want to use Viper Strike initially to build some poison and then convert all the poison into Necrotic Poison via Viper's Bite which does can stack infinitely!\nBeguiling Shades is an absolute must on Shroud and will make it much easier for you to avoid detection! This makes survivability SO Much better for mapping and bossing! Not only that but you will have a much easier time doing your ambushing Viper Strike attack afterwards\nHerald of Plague makes for great clear!\nConduit is obtained by using a Conduit Trap - we use this to summon Living Lightning II minions which spread across the battlefield and deal good damage helping to improve our clear speed AND apply Shock!"
+    },
+    {
+      "label": "65+ (Endgame)",
+      "level_to": 100,
+      "main_skill": "Viper Strike",
+      "nodes": [
+        10364,
+        42857,
+        7576,
+        33866,
+        49220,
+        21336,
+        62984,
+        36778,
+        36479,
+        12925,
+        61196,
+        56045,
+        24647,
+        30634,
+        63064,
+        27955,
+        51477,
+        44914,
+        11604,
+        17088,
+        42750,
+        50635,
+        25971,
+        37691,
+        56453,
+        16387,
+        24958,
+        41877,
+        33463,
+        45304,
+        64325,
+        61119,
+        63431,
+        49996,
+        32183,
+        12253,
+        41017,
+        14262,
+        15671,
+        14267,
+        28976,
+        23374,
+        2500,
+        6030,
+        15986,
+        29458,
+        53595,
+        38628,
+        45012,
+        8246,
+        64462,
+        53150,
+        37742,
+        14658,
+        22517,
+        59644,
+        42959,
+        26598,
+        33366,
+        10944,
+        55193,
+        32701,
+        29517,
+        65009,
+        35644,
+        33815,
+        4083,
+        43677,
+        51741,
+        57230,
+        52695,
+        60138,
+        57821,
+        31765,
+        59538,
+        47976,
+        32443,
+        16109,
+        17246,
+        58389,
+        36352,
+        18357,
+        722,
+        3419,
+        30973,
+        49320,
+        52215,
+        56366,
+        35755,
+        54058,
+        4423,
+        42747,
+        26034,
+        42805,
+        56838,
+        34324,
+        5655,
+        12237,
+        64667,
+        55982,
+        44360,
+        41601,
+        38676,
+        27910,
+        64056,
+        36931,
+        48773,
+        44776,
+        14539,
+        38728,
+        51707,
+        65091,
+        3209,
+        59720,
+        4991,
+        29322,
+        1894,
+        27091,
+        36668,
+        58418,
+        37563,
+        42151
+      ],
+      "attribute_nodes": {
+        "15671": "dex",
+        "24647": "dex",
+        "29517": "dex",
+        "32701": "dex",
+        "56045": "dex",
+        "61196": "dex",
+        "65009": "dex",
+        "722": "dex",
+        "11604": "str",
+        "51741": "str",
+        "12253": "int",
+        "14262": "int",
+        "14267": "int",
+        "14658": "int",
+        "16387": "int",
+        "17088": "int",
+        "24958": "int",
+        "26598": "int",
+        "31765": "int",
+        "32183": "int",
+        "33463": "int",
+        "41017": "int",
+        "41877": "int",
+        "47976": "int",
+        "49996": "int",
+        "57821": "int",
+        "59538": "int",
+        "48773": "dex"
+      },
+      "skills": [
+        {
+          "label": "Viper Strike",
+          "gems": [
+            "Viper Strike",
+            "Deadly Poison II",
+            "Escalating Poison",
+            "Close Combat II",
+            "Brutality II",
+            "Heft"
+          ]
+        },
+        {
+          "label": "Viper's Bite",
+          "gems": [
+            "Viper's Bite",
+            "Deadly Poison II",
+            "Swift Affliction II",
+            "Brutality II",
+            "Close Combat II"
+          ]
+        },
+        {
+          "label": "Shroud",
+          "gems": [
+            "Shroud",
+            "Conceal",
+            "Beguiling Shades",
+            "Cooldown Recovery II",
+            "Efficiency II"
+          ]
+        },
+        {
+          "label": "Shrapnel Trap",
+          "gems": [
+            "Shrapnel Trap",
+            "Brutality II",
+            "Concentrated Area",
+            "Rapid Attacks II",
+            "Heft"
+          ]
+        },
+        {
+          "label": "Ghost Dance",
+          "gems": [
+            "Ghost Dance",
+            "Cooldown Recovery II"
+          ]
+        },
+        {
+          "label": "Jagged Edge",
+          "gems": [
+            "Jagged Edge"
+          ]
+        },
+        {
+          "label": "Wind Dancer",
+          "gems": [
+            "Wind Dancer",
+            "Pin",
+            "Magnified Area I"
+          ]
+        },
+        {
+          "label": "Herald of Plague",
+          "gems": [
+            "Herald of Plague"
+          ]
+        },
+        {
+          "label": "Herald of Blood",
+          "gems": [
+            "Herald of Blood",
+            "Magnified Area II"
+          ]
+        }
+      ],
+      "gear": {
+        "Helmet": {
+          "mods": [
+            "+43 to maximum Energy Shield",
+            "34% increased Energy Shield",
+            "+41 to maximum Life",
+            "15% increased Rarity of Items found",
+            "23% increased Critical Hit Chance",
+            "+28% to Cold Resistance",
+            "+21% to Lightning Resistance"
+          ],
+          "base": "Sorcerous Tiara"
+        },
+        "Body Armour": {
+          "mods": [
+            "+24% to Chaos Resistance",
+            "+225 to maximum Life",
+            "Gain Deflection Rating equal to 8% of Evasion Rating",
+            "+31% to Cold Resistance",
+            "+40 to Evasion Rating",
+            "+13 to maximum Energy Shield",
+            "140% increased Evasion and Energy Shield"
+          ],
+          "base": "Reckoner Jacket"
+        },
+        "Gloves": {
+          "mods": [
+            "11% increased Rarity of Items found",
+            "+100 to maximum Life",
+            "+31% to Lightning Resistance",
+            "Adds 10 to 18 Physical Damage to Attacks",
+            "Adds 20 to 32 Fire Damage",
+            "17% increased Critical Hit Chance"
+          ],
+          "base": "War Wraps"
+        },
+        "Boots": {
+          "mods": [
+            "15% increased Rarity of Items found",
+            "+80 to maximum Life",
+            "+21% to Fire Resistance",
+            "+26% to Lightning Resistance",
+            "+35 to maximum Mana",
+            "25% increased Movement Speed"
+          ],
+          "base": "Wanderer Shoes"
+        },
+        "Amulet": {
+          "mods": [
+            "8% increased Rarity of Items found",
+            "+11 to Spirit",
+            "+21% to Cold Resistance",
+            "+62 to maximum Energy Shield",
+            "6% increased Evasion Rating",
+            "+3 to Level of all Melee Skills"
+          ],
+          "base": "Solar Amulet"
+        },
+        "Belt": {
+          "mods": [
+            "+30 to maximum Life",
+            "+26% to Fire Resistance",
+            "+26% to Cold Resistance",
+            "+16% to Lightning Resistance",
+            "Flasks gain 0.43 charges per Second",
+            "+16 to Armour"
+          ],
+          "base": "Linen Belt"
+        },
+        "Ring 1": {
+          "mods": [
+            "11% increased Rarity of Items found",
+            "+11% to Fire Resistance",
+            "+6% to Cold Resistance",
+            "Adds 5 to 9 Physical Damage to Attacks",
+            "Adds 13 to 21 Fire Damage",
+            "Adds 1 to 3 Cold Damage"
+          ],
+          "base": "Prismatic Ring"
+        },
+        "Ring 2": {
+          "mods": [
+            "6% increased Rarity of Items found",
+            "Adds 1 to 36 Lightning Damage",
+            "+6% to Fire Resistance",
+            "+21% to Cold Resistance",
+            "Adds 7 to 14 Physical Damage to Attacks",
+            "Adds 1 to 3 Cold Damage"
+          ],
+          "base": "Ruby Ring"
+        },
+        "Flask 1": {
+          "mods": [
+            "Gains 0.20 Charges per Second",
+            "83% increased Life Recovered",
+            "Removes 15% of Life Recovered from Mana when used"
+          ],
+          "base": "Transcendent Life Flask"
+        },
+        "Flask 2": {
+          "mods": [
+            "63% increased Amount Recovered",
+            "18% reduced Charges per use"
+          ],
+          "base": "Ultimate Mana Flask"
+        },
+        "Charm 1": {
+          "mods": [
+            "11% reduced Charges per use",
+            "Grants a Power Charge on use"
+          ],
+          "unique": "Breath of the Mountains"
+        },
+        "Charm 2": {
+          "mods": [],
+          "unique": "Nascent Hope"
+        },
+        "Weapon 1": {
+          "mods": [
+            "Adds 29 to 45 Cold Damage",
+            "65% increased Physical Damage",
+            "Leeches 8% of Physical Damage as Mana",
+            "Adds 16 to 28 Physical Damage",
+            "35% increased Critical Hit Chance",
+            "+2 to Level of all Melee Skills"
+          ],
+          "base": "Midnight Dirk"
+        },
+        "Weapon 2": {
+          "mods": [
+            "Adds 1 to 63 Lightning Damage",
+            "110% increased Physical Damage",
+            "Leeches 7% of Physical Damage as Mana",
+            "Adds 7 to 14 Physical Damage",
+            "28% increased Critical Hit Chance",
+            "+2 to Level of all Melee Skills"
+          ],
+          "base": "Cinquedea"
+        },
+        "Weapon 1 Swap": {
+          "mods": [
+            "57% increased Physical Damage",
+            "Adds 40 to 54 Physical Damage",
+            "+187 to Accuracy Rating",
+            "15% increased Light Radius",
+            "21% increased Cooldown Recovery Rate for throwing Traps"
+          ],
+          "base": "Jaw Trap"
+        }
+      },
+      "notes": "This is the endgame version that lets you perform Viper Strike and Shroud really fast so it almost feels like flicker strike!\nWe also incorporate in Herald of Blood through the Midnight Dirk archetype which just makes the AoE clear so much better!\n\nEQUIPMENT\nMandatory Stats/Items\n1) Midnight Dirk - you need at least one dagger with this base so you can apply Bleed to enemies when you ambush with Viper Strike\n2) Spirit - you need +50 spirit across your body/amulet to fit in  Wind Dancer, Ghost Dance, Herald of Plague, Herald of Blood and Jagged Edge.\n3) One affix on ring/gloves/dagger with leech physical damage as mana - using Shroud repeatedly is mana intensive so we need a way of sustaining it!\nGear List\n1) Daggers - we are using one Midnight Dirk to apply bleed and one Cinquedea dagger to extract impale more efficiently. Aim for high physical damage (% physical damage + flat physical damage) along with +levels to Melee skills. Look for increased critical hit chance as well! Other flat damage rolls are not as good as they don't apply to our poison!\n2) Chest piece - EV/ES hybrid. I highly recommend using a Reckoner Jacket as this provides you with Tailwind (Stacking Bonus to skill speed, move speed + evasion) every time you use Shroud! Look for high ES/EV roll with resistances, maximum life, deflection rating is also very good!\n3) Helmet - Pure ES so it synergises with  Subterfuge Mask for more evasion!  As usual look for resistances, maximum life, increased crit chance! If you can add in Deflection Rating as well! Socket Greater Iron Rune!\n4) Boots - Hybrid ES/Evasion - look for resistances/movement speed\n5) Rings - look for tonnes of flat physical damage and also one leech physical damage as mana. Then round out with rarity, resistances\n6) Gloves - flat physical damage, increased critical hit chance, max life. Socket with Courtesan Mannan's Rune of Cruelty for more poison magnitude!\n7) Amulet - we need 50 spirit across chest piece and amulet so I used a Solar Amulet. Look for +levels to Melee skills, evasion/ES, resistances\n8) Belt - ALL 3 resistances, Max Life, Flasks gain X charges per second\nRarity is important to improve drops in PoE2 however it is an expensive stat to fit into the build - so do this when you can without sacrificing too much on survivability/power!\nJewels\nAt least 1 Sapphire with 1-2% max mana on kill is mandatory. Other good stats include critical damage bonus, maximum energy shield, increased magnitude of ailments!\n\nPASSIVE TREE\nAscendancy Choices\nThe Infiltrator is a powerful ascendancy with incredible nodes such as:\nExpert Planning which provides Cooldown Recovery, and plus 1 to Cooldown Use for Non-Instant Skills - this not only works with traps but so many skills in this game benefit from better Cooldown Recovery (e.g Ghost Dance)\nTarget: Maligaro's Workshop - adds Spectral to Impale adding Chaos Explosions and Neurotoxin Crowd Control into your build\nStolen Sight which provides More Evasion, More Accuracy, 30% Increased Crit Chance if a blinded enemy is in our presence - which can be scaled by increasing our Magnitude to Blind!\nThe Grand Heist gives us Maligaro's Perfection - we don't use the skill but the extra impale extract is great!\nYou could very easily do this on an Assassin as well:\nProspero's Blade - lots of useful coins with great affixes\nReaper's Touch - 15% damage bonus\nFirst Blood which grants Bloodstalker. This is incredible for clearing and pairing with Viper Strike\nInto the Shadows for more survivability\nJewels\nTo help with mana effciency I highly recommend getting a Sapphire with 1-2% mana on kill which will really help whilst you are spamming Shroud and Viper Strike!\nOther good stats include critical damage bonus, maximum energy shield, increased magnitude of ailments!"
+    }
+  ]
+}
