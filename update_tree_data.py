@@ -11,6 +11,11 @@ Upgrading to a new game tree is therefore a data drop, not a code change:
     python update_tree_data.py            # what upstream has vs what we have
     python update_tree_data.py 1_0        # fetch that version
     python update_tree_data.py --all      # fetch everything missing
+    python update_tree_data.py --gems     # gem data (names -> metadata paths)
+
+1_0 ships upstream as Lua only, with no tree.json beside it; that is converted
+on the way in (lib/luatable), so release day does not wait for upstream to
+publish the JSON.
 
 No restart needed — the version scan is live and layouts are cached per file.
 Hard-refresh the browser so it drops any layout it cached for that version.
@@ -33,7 +38,21 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("versions", nargs="*", help="versions to fetch, e.g. 1_0")
     ap.add_argument("--all", action="store_true", help="fetch every version we don't have")
+    ap.add_argument("--gems", action="store_true",
+                    help="fetch gem data (needed to import a written guide)")
     args = ap.parse_args()
+
+    if args.gems:
+        try:
+            g = dataupdate.gem_fetch()
+        except dataupdate.UpdateError as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(f"gems: wrote {g['path']} ({g['gems']:,} gems — "
+              f"{g['actives']:,} skills, {g['supports']:,} supports, "
+              f"{g['bytes']:,} bytes)")
+        if not args.versions and not args.all:
+            return 0
 
     status = dataupdate.tree_status()
     want = [v.strip().replace(".", "_") for v in args.versions if v.strip()]
@@ -42,6 +61,9 @@ def main() -> int:
         print(f"local:    {', '.join(status['local']) or '(none)'}")
         print(f"upstream: {', '.join(status['upstream']) or '(unavailable)'}")
         print(f"missing:  {', '.join(status['missing']) or '(none — up to date)'}")
+        g = dataupdate.gem_status()
+        print(f"gems:     {g['count']:,} ({g['fetched_at'][:10]})" if g["have"]
+              else "gems:     (none — fetch with --gems)")
         if status["error"]:
             print(f"\n{status['error']}", file=sys.stderr)
         elif status["missing"]:
@@ -66,7 +88,7 @@ def main() -> int:
         ok += 1
         print(f"  {r['version']}: wrote {r['path']} ({r['bytes']:,} bytes, "
               f"{r['nodes']:,} nodes, {r['groups']:,} groups, "
-              f"{r['string_ids']:,} string ids)")
+              f"{r['string_ids']:,} string ids) from {r['source']}")
     print(f"\n{ok}/{len(want)} fetched — live immediately. "
           f"Hard-refresh the browser to drop any cached layout.")
     return 0 if ok == len(want) else 1

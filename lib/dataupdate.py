@@ -21,12 +21,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from . import gems as _gems
+from . import luatable
 from . import tree as _tree
 
 ROOT = Path(__file__).resolve().parent.parent
 TREE_DIR = ROOT / "data" / "tree"
 FILTER_DIR = ROOT / "filters"
 STOCK_DIR = FILTER_DIR / "stock"
+GEMS_PATH = ROOT / "data" / "gems.json"
 
 # Generic client name on purpose: never put the user or their project in a
 # User-Agent going to a third party.
@@ -35,6 +38,8 @@ GH_HEADERS = {**HEADERS, "Accept": "application/vnd.github+json"}
 
 TREE_REPO = "PathOfBuildingCommunity/PathOfBuilding-PoE2"
 TREE_RAW = f"https://raw.githubusercontent.com/{TREE_REPO}/dev/src/TreeData/{{ver}}/tree.json"
+TREE_LUA = f"https://raw.githubusercontent.com/{TREE_REPO}/dev/src/TreeData/{{ver}}/tree.lua"
+GEMS_LUA = f"https://raw.githubusercontent.com/{TREE_REPO}/dev/src/Data/Gems.lua"
 TREE_API_DIR = f"https://api.github.com/repos/{TREE_REPO}/contents/src/TreeData?ref=dev"
 
 FILTER_REPO = "NeverSinkDev/NeverSink-Filter-for-PoE2"
@@ -44,6 +49,11 @@ FILTER_UPSTREAM_NAME = "NeverSink's filter 2 - {strictness}.filter"
 DEFAULT_STRICTNESS = ["2-SEMI-STRICT", "4-VERY-STRICT"]
 
 STOCK_RE = re.compile(r"^NeverSink-(?P<tag>.+?)-(?P<strictness>\d-[A-Z-]+)\.filter$")
+
+
+def _utc_now() -> str:
+    import time
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
 class UpdateError(RuntimeError):
@@ -66,6 +76,10 @@ def _write_atomic(dest: Path, body: bytes) -> None:
     with tempfile.NamedTemporaryFile("wb", dir=dest.parent, delete=False) as tmp:
         tmp.write(body)
         tmp_path = Path(tmp.name)
+    # NamedTemporaryFile creates 0600 and replace() keeps it; data files are
+    # read by whichever user runs the service, so match the 0644 of everything
+    # else in data/.
+    tmp_path.chmod(0o644)
     tmp_path.replace(dest)
 
 
@@ -111,14 +125,65 @@ def tree_status() -> dict:
     }
 
 
+def _groups_to_array(data: dict) -> None:
+    """Rewrite a Lua-shaped `groups` table into the array tree.py indexes.
+
+    Upstream's Lua writes groups as a 1-based table with a few holes in it,
+    while its published tree.json is a dense 0-based array (lib/tree.py's
+    group_index() relies on that offset). Holes become None, which the
+    renderer already tolerates — `groups[gid] or {}`.
+    """
+    groups = data.get("groups")
+    if not isinstance(groups, dict):
+        return
+    try:
+        keys = [int(k) for k in groups]
+    except (TypeError, ValueError):
+        return
+    if not keys or min(keys) < 1:
+        return
+    data["groups"] = [groups.get(str(i)) for i in range(1, max(keys) + 1)]
+
+
+def _tree_from_lua(version: str) -> tuple[dict, bytes]:
+    """Fetch tree.lua for a version and convert it to our JSON shape.
+
+    1_0 shipped upstream as Lua only — PoB generates tree.json from it later,
+    and release day should not wait for that. Converted trees are byte-for-byte
+    usable in place of a downloaded one: on 0_5, where both exist, the
+    conversion reproduces the published JSON apart from upstream's own drift
+    (see lib/test_luatable.py).
+    """
+    text = _get(TREE_LUA.format(ver=urllib.parse.quote(version))).decode("utf-8")
+    try:
+        data = luatable.loads(text)
+    except luatable.LuaParseError as e:
+        raise UpdateError(f"tree {version}: could not parse tree.lua ({e})") from e
+    if not isinstance(data, dict):
+        raise UpdateError(f"tree {version}: tree.lua is not a table of tree data")
+    _groups_to_array(data)
+    return data, json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
 def tree_fetch(version: str) -> dict:
     """Download one tree version into data/tree/. Returns a summary."""
     version = _tree.normalize_version(version)
     if not version:
         raise UpdateError("no tree version given")
-    body = _get(TREE_RAW.format(ver=urllib.parse.quote(version)))
+    source = "tree.json"
     try:
-        data = json.loads(body.decode("utf-8"))
+        body = _get(TREE_RAW.format(ver=urllib.parse.quote(version)))
+    except UpdateError as json_err:
+        # No tree.json for this version yet (1_0 launched Lua-only).
+        try:
+            data, body = _tree_from_lua(version)
+        except UpdateError:
+            raise json_err from None
+        source = "tree.lua (converted)"
+    else:
+        data = None
+    try:
+        data = json.loads(body.decode("utf-8")) if data is None else data
     except (UnicodeDecodeError, ValueError) as e:
         raise UpdateError(f"tree {version}: not valid JSON ({e})") from e
     # "nodes"/"constants" are objects, "groups" is an array (tree.py indexes it
@@ -137,11 +202,91 @@ def tree_fetch(version: str) -> dict:
     string_ids = sum(1 for v in data["nodes"].values() if v.get("stringId"))
     return {
         "version": version,
+        "source": source,
         "bytes": len(body),
         "nodes": len(data["nodes"]),
         "groups": len(data["groups"]),
         "string_ids": string_ids,
         "path": str(TREE_DIR / f"tree_{version}.json"),
+    }
+
+
+# --------------------------------------------------------------------------
+# Gem data
+# --------------------------------------------------------------------------
+def gem_fetch() -> dict:
+    """Download PoB's generated Gems.lua and write data/gems.json.
+
+    Only the fields the cockpit needs are kept -- the upstream file is 685 KB
+    of per-level scaling we have no use for. `gameId` is stored as `game_id`
+    and the legacy table key is dropped: see lib/gems.py for why the two
+    disagree and why only gameId may ever reach a .build file.
+
+    Not versioned per game patch, because upstream keeps one current file.
+    """
+    text = _get(GEMS_LUA).decode("utf-8")
+    try:
+        raw = luatable.loads(text)
+    except luatable.LuaParseError as e:
+        raise UpdateError(f"could not parse Gems.lua ({e})") from e
+    if not isinstance(raw, dict) or len(raw) < 200:
+        raise UpdateError(
+            f"Gems.lua did not parse to a gem table ({type(raw).__name__}, "
+            f"{len(raw) if hasattr(raw, '__len__') else '?'} entries) "
+            f"-- refusing to overwrite")
+
+    gems: dict[str, dict] = {}
+    collisions = 0
+    for key, g in raw.items():
+        if not isinstance(g, dict):
+            continue
+        name = (g.get("name") or "").strip()
+        game_id = (g.get("gameId") or key or "").strip()
+        if not name or not game_id:
+            continue
+        entry = {
+            "name": name,
+            "game_id": game_id,
+            "type": g.get("gemType") or "",
+            "tags": g.get("tagString") or "",
+            "req_str": int(g.get("reqStr") or 0),
+            "req_dex": int(g.get("reqDex") or 0),
+            "req_int": int(g.get("reqInt") or 0),
+            "max_level": int(g.get("naturalMaxLevel") or 0),
+            "tier": g.get("Tier"),
+        }
+        if g.get("weaponRequirements"):
+            entry["weapons"] = g["weaponRequirements"]
+        if name in gems and gems[name] != entry:
+            collisions += 1
+            continue                     # first spelling wins, deterministically
+        gems[name] = entry
+
+    body = json.dumps(
+        {"source": GEMS_LUA, "fetched_at": _utc_now(), "count": len(gems),
+         "gems": gems},
+        sort_keys=True, indent=1).encode("utf-8")
+    _write_atomic(GEMS_PATH, body)
+    _gems.load.cache_clear()
+    _gems._index.cache_clear()
+    supports = sum(1 for g in gems.values() if g["type"] == "Support")
+    return {
+        "path": str(GEMS_PATH),
+        "bytes": len(body),
+        "gems": len(gems),
+        "supports": supports,
+        "actives": len(gems) - supports,
+        "duplicate_names": collisions,
+    }
+
+
+def gem_status() -> dict:
+    data = _gems.load()
+    return {
+        "have": bool(data.get("gems")),
+        "count": int(data.get("count") or 0),
+        "fetched_at": data.get("fetched_at") or "",
+        "path": str(GEMS_PATH),
     }
 
 
