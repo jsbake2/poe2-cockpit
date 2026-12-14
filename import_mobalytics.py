@@ -16,6 +16,8 @@ import json
 import sys
 from pathlib import Path
 
+import httpx
+
 from lib import guide, mobalytics
 
 ROOT = Path(__file__).resolve().parent
@@ -31,6 +33,11 @@ def main() -> int:
     try:
         html = Path(args.html).read_text(encoding="utf-8") if args.html else mobalytics.fetch(args.url)
         spec = mobalytics.spec_from_html(html, args.url)
+    except httpx.HTTPError as e:
+        # Mobalytics refuses some networks outright (the server's, for one).
+        print(f"error: could not fetch the page ({e}).\n"
+              f"Save it from a browser and pass --html <file>.", file=sys.stderr)
+        return 1
     except (mobalytics.MobalyticsError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
