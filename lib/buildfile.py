@@ -37,7 +37,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from . import pob, tree
+from . import gems, pob, tree
 
 # PoB slot name -> (.build inventory_id, slot_x). The inventory_id vocabulary
 # is an Inventories table id; the game accepts a small fixed set. Armour ids
@@ -225,6 +225,51 @@ def _skills_from_xml(root: ET.Element, skill_set_id: str) -> tuple[list[dict], d
     return out, notes
 
 
+def _skills_from_stored(skills) -> tuple[list[dict], dict]:
+    """Stored gem *names* -> .build `skills`, via the game's gem data.
+
+    The metadata path a .build needs cannot be derived from a display name, so
+    this is a lookup, not a transformation: anything the gem data does not know
+    is counted as unresolved rather than guessed at. Within a group the active
+    gem is the first one whose type is not Support, which is how guides write
+    them and how the game sockets them.
+    """
+    notes = {"disabled_groups": 0, "gems_without_id": 0, "extra_actives": 0}
+    order: list[str] = []
+    by_id: dict[str, dict] = {}
+    for group in skills or []:
+        if not getattr(group, "enabled", True):
+            notes["disabled_groups"] += 1
+            continue
+        actives: list[str] = []
+        supports: list[str] = []
+        for name in (getattr(group, "gems", None) or []):
+            g = gems.find(name)
+            if not g or not g.get("game_id"):
+                notes["gems_without_id"] += 1
+                continue
+            (supports if g.get("type") == "Support" else actives).append(g["game_id"])
+        if not actives:
+            notes["gems_without_id"] += len(supports)
+            continue
+        notes["extra_actives"] += max(0, len(actives) - 1)
+        for pos, gid in enumerate(actives):
+            entry = by_id.get(gid)
+            if entry is None:
+                entry = {"id": gid, "support_skills": []}
+                by_id[gid] = entry
+                order.append(gid)
+            if pos == 0:
+                for s in supports:
+                    if s not in entry["support_skills"]:
+                        entry["support_skills"].append(s)
+    out = []
+    for gid in order:
+        e = by_id[gid]
+        out.append({"id": gid} if not e["support_skills"] else e)
+    return out, notes
+
+
 def _inventory_from_items(items: dict) -> tuple[list[dict], list[str]]:
     """Stored items -> .build `inventory_slots`, plus the slots we had to drop."""
     rows: list[dict] = []
@@ -308,6 +353,12 @@ def export(build, *, variant_id: str = "", author: str = "", link: str = "",
     if include_skills and root is not None:
         skills, skill_notes = _skills_from_xml(
             root, getattr(variant, "skill_set_id", "") or "")
+    elif include_skills:
+        # No PoB XML: a build entered from a written guide (lib/guide.py) has
+        # gem names and nothing else, so resolve them through the game's own
+        # gem data instead of skipping the skills section entirely.
+        skills, skill_notes = _skills_from_stored(
+            getattr(variant, "skills", None) or getattr(build, "skills", None) or [])
 
     inventory, dropped_slots = ([], [])
     if include_items:
@@ -656,9 +707,13 @@ def export_progression(build, *, author: str = "", link: str = "",
     """One `.build` covering every levelling stage, via level_interval.
 
     A passive, gem or gear hint is stamped with the band of the stage it first
-    appears in. Passives and gems then run from that level to the cap, because
-    you keep them; gear hints are per-stage, since the whole point is that the
-    act-2 weapon advice stops showing once the act-4 advice applies.
+    appears in, and runs until the stage it was last seen in -- to the level cap
+    when that is the final stage. So anything the build keeps is simply always
+    on, while anything a later stage drops expires on its own: the act-2 weapon
+    advice stops showing once the act-4 advice applies, and a support gem that
+    gets swapped for its tier-II version stops being advised the moment the
+    replacement arrives. Nothing here can say "unsocket this", so not saying
+    "keep it" is the whole mechanism.
     """
     plan = plan_progression(build, endgame_variant=endgame_variant)
     if not plan["usable"]:
@@ -671,7 +726,26 @@ def export_progression(build, *, author: str = "", link: str = "",
                    include_items=include_items, include_skills=include_skills)
         per_stage.append((st, r))
 
-    # Passives and gems: first stage that has them, from that level onward.
+    # Which stage last advised each thing: that is where its band ends. Without
+    # this pass every entry would run to the level cap and a replaced gem would
+    # be advised alongside its own replacement.
+    last_stage: dict[tuple, int] = {}
+    for idx, (st, r) in enumerate(per_stage):
+        for p in (r["doc"].get("passives") or []):
+            last_stage[("p", p["id"] if isinstance(p, dict) else p)] = idx
+        for sk in (r["doc"].get("skills") or []):
+            last_stage[("s", sk["id"])] = idx
+            for sup in sk.get("support_skills") or []:
+                sid = sup if isinstance(sup, str) else sup.get("id")
+                last_stage[("g", sk["id"], sid)] = idx
+
+    final_idx = len(stages) - 1
+
+    def _upper(key: tuple) -> int:
+        """Top of the band for something last advised in stage `key`."""
+        idx = last_stage.get(key, final_idx)
+        return MAX_LEVEL if idx >= final_idx else stages[idx]["band"][1]
+
     passives: list = []
     seen_p: set[str] = set()
     skills: list[dict] = []
@@ -689,20 +763,29 @@ def export_progression(build, *, author: str = "", link: str = "",
                 continue
             seen_p.add(pid)
             entry = dict(p) if isinstance(p, dict) else {"id": pid}
-            # The opening stage needs no band: it applies from level 0 anyway,
-            # and omitting it keeps the file closer to the hand-written shape.
-            if not first:
-                entry["level_interval"] = [lo, MAX_LEVEL]
+            top = _upper(("p", pid))
+            # The opening stage needs no band when the build keeps the node to
+            # the cap: it applies from level 0 anyway, and omitting it keeps the
+            # file closer to the hand-written shape.
+            if not first or top < MAX_LEVEL:
+                entry["level_interval"] = [lo, top]
             passives.append(pid if set(entry) == {"id"} else entry)
 
         for sk in (doc.get("skills") or []):
             prev = seen_s.get(sk["id"])
             if prev is None:
                 entry = {"id": sk["id"]}
-                if not first:
-                    entry["level_interval"] = [lo, MAX_LEVEL]
-                if sk.get("support_skills"):
-                    entry["support_skills"] = list(sk["support_skills"])
+                top = _upper(("s", sk["id"]))
+                if not first or top < MAX_LEVEL:
+                    entry["level_interval"] = [lo, top]
+                sups = []
+                for sup in sk.get("support_skills") or []:
+                    sid = sup if isinstance(sup, str) else sup.get("id")
+                    stop = _upper(("g", sk["id"], sid))
+                    sups.append(sid if (first and stop >= MAX_LEVEL)
+                                else {"id": sid, "level_interval": [lo, stop]})
+                if sups:
+                    entry["support_skills"] = sups
                 seen_s[sk["id"]] = entry
                 skills.append(entry)
                 continue
@@ -712,9 +795,12 @@ def export_progression(build, *, author: str = "", link: str = "",
             have = {s if isinstance(s, str) else s.get("id")
                     for s in prev.get("support_skills", [])}
             for sup in sk.get("support_skills", []):
-                if sup not in have:
+                sid = sup if isinstance(sup, str) else sup.get("id")
+                if sid not in have:
+                    stop = _upper(("g", sk["id"], sid))
                     prev.setdefault("support_skills", []).append(
-                        sup if first else {"id": sup, "level_interval": [lo, MAX_LEVEL]})
+                        sid if (first and stop >= MAX_LEVEL)
+                        else {"id": sid, "level_interval": [lo, stop]})
 
         for it in (doc.get("inventory_slots") or []):
             key = (it["inventory_id"], it.get("slot_x", 0), it.get("slot_y", 0))

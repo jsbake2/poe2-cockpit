@@ -78,7 +78,13 @@ def _summarise(rep: dict) -> list[str]:
     if rep["disabled_groups"]:
         out.append(f"note          skipped {rep['disabled_groups']} disabled socket group(s)")
     if not rep["had_pob_code"]:
-        out.append("note          no PoB code stored, so no skills could be exported")
+        # A guide build (lib/guide.py) has gem names rather than a PoB export,
+        # which the exporter resolves through the game's gem data -- so "no PoB
+        # code" only costs the weapon-set split, not the skills.
+        out.append("note          no PoB code: gems resolved by name, and no "
+                   "weapon-set split is available"
+                   if rep["skills"] else
+                   "note          no PoB code stored, so no skills could be exported")
     return out
 
 
