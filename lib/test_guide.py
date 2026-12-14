@@ -24,6 +24,8 @@ else:
     from . import buildfile, gems, guide, store, tree, treeplan
 
 TREE_VERSION = "1_0"
+# Past here a build is doing map/endgame content, not campaign levelling.
+ENDGAME_LEVEL = 65
 
 
 def check(name, got, want):
@@ -220,10 +222,31 @@ def test_shipped_guides_resolve_completely():
         print(f"  ({checked} shipped guide(s) resolved and exported clean)")
 
 
+def test_shipped_guides_are_visible_in_the_ui():
+    """A guide must be filed under a phase the user will actually look at.
+
+    The build list filters on `phase`, and the cockpit opens on Endgame. A
+    guide that levels you through the campaign AND into maps filed as
+    "leveling" is in the store, served by the API, and invisible -- which is
+    exactly how the first shipped guide went missing.
+    """
+    for g in guide.available():
+        spec = guide.load_spec(g["path"])
+        phase = str(spec.get("phase") or "leveling")
+        if phase not in ("leveling", "endgame", "both"):
+            raise AssertionError(f"{g['id']}: phase {phase!r} is not a filter the UI has")
+        tops = [st.get("level_to") or 0 for st in spec.get("stages") or []]
+        if tops and max(tops) >= ENDGAME_LEVEL and phase == "leveling":
+            raise AssertionError(
+                f"{g['id']}: stages run to level {max(tops)} but it is filed as "
+                f"'leveling', so it never appears in the Endgame list")
+
+
 def main() -> int:
     for fn in (test_points_at_level, test_resolve_names,
                test_plan_is_connected_and_legal, test_gem_lookup,
-               test_build_from_spec, test_shipped_guides_resolve_completely):
+               test_build_from_spec, test_shipped_guides_resolve_completely,
+               test_shipped_guides_are_visible_in_the_ui):
         fn()
     print("lib.guide tests passed.")
     return 0

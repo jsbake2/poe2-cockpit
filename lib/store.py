@@ -91,7 +91,7 @@ class BuildVariant:
 class Build:
     id: str
     label: str
-    phase: str  # "leveling" | "endgame"
+    phase: str  # "leveling" | "endgame" | "both"
     character_class: str = ""
     ascendancy: str = ""
     main_skill: str = ""

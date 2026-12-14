@@ -602,8 +602,10 @@ async def import_build(request: Request):
         return JSONResponse({"error": "missing 'pob' (paste code or share URL)"}, status_code=400)
     label = (body.get("label") or "").strip()
     phase = (body.get("phase") or "endgame").strip().lower()
-    if phase not in ("leveling", "endgame"):
-        return JSONResponse({"error": "phase must be 'leveling' or 'endgame'"}, status_code=400)
+    if phase not in ("leveling", "endgame", "both"):
+        return JSONResponse(
+            {"error": "phase must be 'leveling', 'endgame' or 'both'"},
+            status_code=400)
 
     # Legacy single-variant body: just a tree_viewer_url.
     # New multi-variant body: a `variants` array where each entry references a
@@ -962,7 +964,7 @@ async def edit_build(build_id: str, request: Request):
         b.tree_viewer_url = new_url.strip()
     if new_label:
         b.label = new_label
-    if new_phase in ("leveling", "endgame"):
+    if new_phase in ("leveling", "endgame", "both"):
         b.phase = new_phase
 
     store.save(s)

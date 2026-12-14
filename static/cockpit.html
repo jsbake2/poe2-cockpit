@@ -1157,7 +1157,9 @@ function renderBuildList() {
   const entries = [];
 
   for (const b of state.builds) {
-    if (b.phase !== state.phase) continue;
+    // A guide build that levels you 1-100 belongs in both dropdowns;
+    // filing it under one phase is how it goes missing from the other.
+    if (b.phase !== state.phase && b.phase !== 'both') continue;
     entries.push({
       kind: 'user',
       value: b.id,

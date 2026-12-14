@@ -4,7 +4,7 @@
   "class": "Shadow",
   "ascendancy": "Infiltrator",
   "tree_version": "1_0",
-  "phase": "leveling",
+  "phase": "both",
   "active_stage": "v5",
   "notes": "Impale-trap Infiltrator for PoE2 1.0. Stack Impales with Shrapnel/Cluster Trap, extract them with Freezing Trap and Dart Traps, consume Freeze with Concussive Trap. Trap weapon grants Shrapnel Trap free; dagger on weapon swap is only there to hold Shroud. Compiled from six day-1-3 guides, then checked node by node against the 1.0 tree and gem data.",
   "scanner_keywords": [
