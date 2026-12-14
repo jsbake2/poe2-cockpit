@@ -318,6 +318,41 @@ Every trap grants Shrapnel Trap. What separates them is the second line *(verifi
 
 **Elements:** Physical scales this build. Cold matters only while levelling on the freeze loop. Lightning is one flat roll to switch on Living Lightning. Avoid investing in fire mods.
 
+### Crafting
+
+*(read off 23 level 93-96 trappers on poe.ninja, 2026-12-14; methods from poe2db and 1.0 crafting guides. The step order is assembled from those rules, not a published recipe.)*
+
+TRAP WEAPON - the whole build's damage.
+On the ladder: item level 71-82 (median 79), quality 20 on all 23, two sockets on 22. Crafted "+3 to Level of all Attack Skills" on 16. A desecrated mod on 18, most often % Physical Damage (9) or Accuracy (7). Runes: Perfect Iron Rune (20% increased Physical Damage each), Greater Iron if you cannot afford Perfect.
+1. Base: item level 82 if you can (top % phys needs 82, top flat phys 75). Lethal, Jaw, Mechanised or Masterwork Trap.
+2. Transmute + Augment until you see % Physical Damage or flat Physical Damage, then Regal.
+3. Exalt the prefixes: you want % phys, flat phys, and the hybrid % phys + Accuracy. Omen of Sinistral Exaltation forces a prefix.
+4. Desecrate: a Preserved or Ancient Jawbone, then reveal at the Well of Souls (Act 2 side quest) and pick the best of three. One desecration per item. Trap-only desecrated mods worth taking: +1 to Trap Limit, +1 Cooldown Use for trap throws, Impale Magnitude.
+5. Perfect Essence of Battle gives the +3 Attack Skills (a suffix; it also levels Dart Traps). It removes one random modifier, so use Omen of Dextral Crystallisation to make it eat a suffix, and do it before your suffixes are worth anything. Do NOT use an Essence of Abrasion earlier: an item holds one crafted mod and this is it.
+6. Fill suffixes: trap cooldown recovery, Trap Limit, mana on kill, Intelligence.
+7. Artificer's Orbs for two sockets, two Iron Runes, quality to 20, Divine. Vaal last, if at all.
+Astrid's Creativity (a rune, on 4 of 23) allows a second crafted mod at the cost of a rune socket - that is how some carry crafted flat phys as well.
+
+"BONDED:" LINES DO NOTHING FOR YOU. They are printed on every rune but only work with the Shaman's Wisdom of the Maji. Ignore them when comparing items.
+
+AMULET: "+ to Level of all Trap Skills" is a normal suffix - +3 needs item level 75. No essence makes it. While levelling: find a +1 amulet at item level 35 or lower, mark the mod with Crimson Silver and reforge at Varric's bench (Act 1 quest Forged in Blood) for +2; an item can be reforged once. Then % maximum Energy Shield (prefix, top tier at 75) and Spirit. 16 of 24 ladder amulets carry a crafted mod (usually global defences or rarity) and 16 a desecrated one.
+
+RINGS: flat Physical Damage to Attacks is a normal prefix, item level 75 for the top tier; essences cannot make it on rings. One ring also wants flat Lightning for Living Lightning. Breach Rings take extra quality, and Uul-Netol's catalyst quality boosts the physical roll - that is the upgrade path once the basics are done. Resistances are usually the crafted or desecrated mod here (20 and 21 of 48).
+
+GLOVES: flat Physical to Attacks (17 of 21), flat Lightning if the ring has none. Rune socket: a Storm Rune or resistance rune.
+
+BODY ARMOUR: evasion/energy shield base, item level 81 for top Deflection ("Gain Deflection Rating equal to % of Evasion Rating", a normal suffix). Desecrated on 18 of 24 - on armour that is always a suffix, usually flat Evasion or Energy Shield. Two Iron Runes (20% increased Armour, Evasion and Energy Shield each).
+
+HELMET: energy shield tiara, Iron Rune. Desecrated on 17 of 24: % Energy Shield or life.
+
+BOOTS: movement speed is a prefix, 35% needs item level 82. Essence of Hysteria guarantees 30%. Rune: Farrul's Rune of the Chase (+5% movement speed, on 9 of 24).
+
+BELT: almost nobody crafts it. Life, resistances, Strength.
+
+ORDER OF SPEND: weapon first, by a distance. Then amulet trap levels, ring and glove flat physical, then defences.
+
+**While levelling.** the trap is nearly all of your damage, so re-craft it at item level 16, 33 and 46, when better % and flat Physical Damage tiers unlock. Transmute + Augment a white trap hoping for a physical prefix, then an Essence of Abrasion makes it Rare with guaranteed flat Physical Damage. A few Exalts, two sockets from Artificer's Orbs, Iron Runes (Greater from level 30). From Act 2 a Gnawed Jawbone adds a desecrated mod - reveal it at the Well of Souls and take the best of three (works on item level 64 or lower). Whetstones are worth it from about 30. An amulet with +1 Trap Skills at item level 35 or lower can be pushed to +2: Crimson Silver on that mod, then reforge at Varric's bench (Act 1 quest Forged in Blood). "Bonded:" lines on runes do nothing for this class.
+
 ### Attribute requirements
 
 Gem requirements in 1.0 are weighted, not flat: a gem is pure-attribute (100), hybrid (50/50) or free. Across the endgame bar the heaviest are **Dex 50 / Int 100** *(verified)* — the Int comes from Frost Bomb, Despair and the cold supports, the Dex from the trap skills themselves, which are all 50/50 Dex-Int. Trap **bases** also want both: Masterwork Trap needs 86 Dex / 100 Int at level 78 *(verified)*.

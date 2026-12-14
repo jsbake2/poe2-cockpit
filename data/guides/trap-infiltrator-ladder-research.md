@@ -87,3 +87,19 @@ Accuracy. On 7: mana on kill.
   T15 reports found are negative (slow bosses), and all sides blame the weapon.
 - The Grand Heist: read as a choice of one reward by poe2db and by usage
   (Cadigan's Masterwork 21% vs the node's 35%), as granting two by one source.
+
+## How the top trappers' gear was made (23 characters, level 93-96)
+
+| Slot | Item level (median) | Crafted mod | Desecrated mod | Fractured mod | Runes |
+|---|---|---|---|---|---|
+| Trap weapon | 71-82 (79) | 22 of 23: +Level of all Attack Skills 16, flat Physical 10 | 18: % Physical 9, Accuracy 7, flat Physical 3, Impale Magnitude 2 | 13 | Perfect Iron 30, Greater Iron 10, Astrid's Creativity 4 |
+| Amulet | 48-82 (79) | 16 of 24: global defences 7, rarity 4 | 16 | 10 | none |
+| Rings | 66-82 (79) | 20 of 48: resistances, rarity | 21 | 13 | none |
+| Gloves | 57-82 (80) | 4 of 24 | 10: flat Lightning 3 | 8 | Storm 4, Greatwolf's Rune of Claws 4, Cadigan's Epiphany 3 |
+| Body armour | 62-86 (80) | 10 of 24: resistances | 18: flat Evasion 13, flat ES 9, % Evasion/ES 7 | 13 | Greater Iron 22, Perfect Iron 20 |
+| Helmet | 34-83 (81) | 8 of 24 | 17: % ES 7, life 6 | 9 | Greater Iron 13, Perfect Iron 6 |
+| Boots | 66-82 (81) | 3 of 24 | 13: movement speed 6, Deflection 3 | 8 | Farrul's Rune of the Chase 9 |
+| Belt | 55-83 (80) | 6 of 24 | 4 | 4 | none |
+
+Quality 20 on every weapon, body armour and helmet. "Bonded:" lines on runes are
+inactive without the Shaman's Wisdom of the Maji, so they are not a stat here.
